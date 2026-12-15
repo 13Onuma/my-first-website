@@ -1,413 +1,1199 @@
-
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Onuma Kanata | Portfolio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onuma Kanata | Portfolio</title>
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-html { scroll-behavior: smooth; }
+        html {
+            scroll-behavior: smooth;
+        }
 
-body {
-    background: #050816;
-    color: #fff;
-    font-family: Arial, "Noto Sans JP", sans-serif;
-    overflow-x: hidden;
-}
+        body {
+            background: #030713;
+            color: #fff;
+            font-family: Arial, "Noto Sans JP", sans-serif;
+            overflow-x: hidden;
+        }
 
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background:
-        radial-gradient(circle at 20% 30%, #0755ff22, transparent 35%),
-        radial-gradient(circle at 80% 70%, #00d9ff18, transparent 35%);
-    pointer-events: none;
-    z-index: -1;
-}
+        /* FUTURE BACKGROUND */
 
-header {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    padding: 22px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #050816cc;
-    backdrop-filter: blur(15px);
-    border-bottom: 1px solid #38bdf833;
-    z-index: 10;
-}
+        .future-background {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse at 50% 100%, #062d5a 0%, transparent 60%),
+                #030713;
+        }
 
-.logo {
-    font-size: 23px;
-    font-weight: bold;
-    color: #38bdf8;
-    letter-spacing: 3px;
-}
+        .grid-background {
+            position: absolute;
+            width: 200%;
+            height: 150%;
+            left: -50%;
+            top: 35%;
+            background-image:
+                linear-gradient(#00c8ff35 1px, transparent 1px),
+                linear-gradient(90deg, #00c8ff35 1px, transparent 1px);
+            background-size: 55px 55px;
+            transform: perspective(450px) rotateX(62deg);
+            transform-origin: center top;
+            animation: gridMove 12s linear infinite;
+            mask-image: linear-gradient(to bottom, transparent, black 25%, black 80%, transparent);
+        }
 
-nav a {
-    color: #cbd5e1;
-    text-decoration: none;
-    margin-left: 25px;
-    font-size: 13px;
-    transition: .3s;
-}
+        @keyframes gridMove {
+            from {
+                background-position: 0 0;
+            }
 
-nav a:hover { color: #38bdf8; }
+            to {
+                background-position: 0 55px;
+            }
+        }
 
-.hero {
-    min-height: 100vh;
-    padding: 140px 10% 80px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 50px;
-}
+        .light-orb {
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: .25;
+        }
 
-.hero-text {
-    max-width: 600px;
-    animation: slideIn 1s ease;
-}
+        .orb1 {
+            background: #0066ff;
+            top: 5%;
+            left: -150px;
+            animation: orbMove1 12s ease-in-out infinite alternate;
+        }
 
-.tag {
-    color: #38bdf8;
-    letter-spacing: 5px;
-    font-size: 13px;
-    margin-bottom: 25px;
-}
+        .orb2 {
+            background: #00d9ff;
+            right: -150px;
+            bottom: 0;
+            animation: orbMove2 15s ease-in-out infinite alternate;
+        }
 
-h1 {
-    font-size: clamp(48px, 8vw, 90px);
-    line-height: 1.1;
-    margin-bottom: 25px;
-}
+        @keyframes orbMove1 {
+            from {
+                transform: translate(0, 0);
+            }
 
-h1 span {
-    color: #38bdf8;
-    text-shadow: 0 0 25px #0ea5e9;
-}
+            to {
+                transform: translate(180px, 180px);
+            }
+        }
 
-.description {
-    color: #94a3b8;
-    line-height: 2;
-    font-size: 16px;
-    margin-bottom: 35px;
-}
+        @keyframes orbMove2 {
+            from {
+                transform: translate(0, 0);
+            }
 
-.button {
-    display: inline-block;
-    padding: 15px 30px;
-    border: 1px solid #38bdf8;
-    color: #38bdf8;
-    text-decoration: none;
-    border-radius: 5px;
-    transition: .3s;
-}
+            to {
+                transform: translate(-180px, -150px);
+            }
+        }
 
-.button:hover {
-    background: #0284c7;
-    color: white;
-    box-shadow: 0 0 30px #0ea5e9;
-}
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 30%, #0755ff22, transparent 35%),
+                radial-gradient(circle at 80% 70%, #00d9ff18, transparent 35%);
+            pointer-events: none;
+            z-index: -1;
+        }
 
-.profile-area {
-    width: 280px;
-    height: 280px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    border: 2px solid #38bdf8;
-    padding: 8px;
-    box-shadow: 0 0 35px #0284c7aa;
-    animation: floating 4s ease-in-out infinite;
-}
+        .background-particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #00eaff;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #00eaff, 0 0 18px #008cff;
+            animation: floatParticle linear infinite;
+        }
 
-.profile-area img {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    object-fit: cover;
-    display: block;
-}
+        @keyframes floatParticle {
+            from {
+                transform: translateY(110vh);
+                opacity: 0;
+            }
 
-section { padding: 100px 10%; }
+            10% {
+                opacity: 1;
+            }
 
-.section-title {
-    font-size: 34px;
-    color: #38bdf8;
-    margin-bottom: 15px;
-}
+            90% {
+                opacity: 1;
+            }
 
-.section-sub {
-    color: #64748b;
-    letter-spacing: 3px;
-    font-size: 12px;
-    margin-bottom: 40px;
-}
+            to {
+                transform: translateY(-10vh);
+                opacity: 0;
+            }
+        }
 
-.about-text {
-    color: #cbd5e1;
-    line-height: 2.2;
-    max-width: 750px;
-}
+        /* HEADER */
 
-/* カード横並び設定 */
-.cards {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 25px;
-}
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #050816cc;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid #38bdf833;
+            z-index: 100;
+        }
 
-.card-link {
-    display: block;
-    text-decoration: none;
-    color: inherit;
-    min-width: 0;
-}
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #38bdf8;
+            letter-spacing: 3px;
+        }
 
-.card {
-    height: 100%;
-    background: #101a35cc;
-    border: 1px solid #1e4770;
-    padding: 30px;
-    border-radius: 12px;
-    transition: .4s;
-}
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 13px;
+            transition: .3s;
+        }
 
-.card:hover {
-    transform: translateY(-10px);
-    border-color: #38bdf8;
-    box-shadow: 0 0 25px #0284c744;
-}
+        nav a:hover {
+            color: #38bdf8;
+        }
 
-.card-icon {
-    font-size: 30px;
-    margin-bottom: 20px;
-}
+        /* HERO */
 
-.card h3 {
-    color: #38bdf8;
-    margin-bottom: 15px;
-}
+        .hero {
+            min-height: 100vh;
+            padding: 140px 10% 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
 
-.card p {
-    color: #94a3b8;
-    line-height: 1.8;
-    font-size: 14px;
-}
+        .hero-text {
+            max-width: 600px;
+            animation: slideIn 1s ease;
+        }
 
-.socials {
-    display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
-}
+        .tag {
+            color: #38bdf8;
+            letter-spacing: 5px;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
 
-.socials a {
-    color: #38bdf8;
-    text-decoration: none;
-    border: 1px solid #1e4770;
-    padding: 14px 25px;
-    border-radius: 6px;
-    transition: .3s;
-}
+        h1 {
+            font-size: clamp(48px, 8vw, 90px);
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
 
-.socials a:hover {
-    background: #0284c7;
-    color: white;
-    box-shadow: 0 0 20px #0284c7;
-}
+        h1 span {
+            color: #38bdf8;
+            text-shadow: 0 0 25px #0ea5e9;
+        }
 
-footer {
+        .description {
+            color: #94a3b8;
+            line-height: 2;
+            font-size: 16px;
+            margin-bottom: 35px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 15px 30px;
+            border: 1px solid #38bdf8;
+            color: #38bdf8;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: .3s;
+        }
+
+        .button:hover {
+            background: #0284c7;
+            color: white;
+            box-shadow: 0 0 30px #0ea5e9;
+        }
+
+        .profile-area {
+            width: 280px;
+            height: 280px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            border: 2px solid #38bdf8;
+            padding: 8px;
+            box-shadow: 0 0 35px #0284c7aa;
+            animation: floating 4s ease-in-out infinite;
+            background: #07152d;
+        }
+
+        .profile-area img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* SECTIONS */
+
+        section {
+            padding: 100px 10%;
+        }
+
+        .section-title {
+            font-size: 34px;
+            color: #38bdf8;
+            margin-bottom: 15px;
+        }
+
+        .section-sub {
+            color: #64748b;
+            letter-spacing: 3px;
+            font-size: 12px;
+            margin-bottom: 40px;
+        }
+
+        .about-text {
+            color: #cbd5e1;
+            line-height: 2.2;
+            max-width: 750px;
+        }
+
+        /* CARDS */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .card-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            min-width: 0;
+        }
+
+        .card {
+            height: 100%;
+            background: #101a35dd;
+            border: 1px solid #1e4770;
+            padding: 30px;
+            border-radius: 12px;
+            transform-style: preserve-3d;
+            transition: transform .2s ease, box-shadow .3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            border-color: #38bdf8;
+            box-shadow:
+                0 0 25px #0284c744,
+                inset 0 0 20px #0284c711;
+        }
+
+        .card-icon {
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #94a3b8;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        /* SNS */
+
+        .socials {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .socials a {
+            color: #38bdf8;
+            text-decoration: none;
+            border: 1px solid #1e4770;
+            padding: 14px 25px;
+            border-radius: 6px;
+            transition: .3s;
+        }
+
+        .socials a:hover {
+            background: #0284c7;
+            color: white;
+            box-shadow: 0 0 20px #0284c7;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+            border-top: 1px solid #1e4770;
+            font-size: 12px;
+        }
+
+        /* SCROLL REVEAL */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(45px);
+            transition: opacity .8s ease, transform .8s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card-reveal {
+            opacity: 0;
+            transform: translateY(45px);
+            transition: opacity .8s ease, transform .8s ease;
+        }
+
+        .card-reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card-reveal:nth-child(2) {
+            transition-delay: .15s;
+        }
+
+        .card-reveal:nth-child(3) {
+            transition-delay: .3s;
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes floating {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-18px);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* CUSTOM CURSOR */
+
+        .cursor-ring {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 45px;
+            height: 45px;
+            border: 2px solid #00f7ff;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 100001;
+            transform: translate(-50%, -50%);
+            box-shadow:
+                0 0 10px #00f7ff,
+                0 0 25px #008cff,
+                inset 0 0 12px #00f7ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition:
+                width .2s ease,
+                height .2s ease,
+                border-color .2s ease,
+                box-shadow .2s ease;
+        }
+
+        .cursor-dot {
+            width: 7px;
+            height: 7px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #00f7ff;
+        }
+
+        .cursor-crosshair {
+            position: absolute;
+            color: #00f7ff;
+            font-size: 28px;
+            font-weight: 200;
+            text-shadow: 0 0 10px #00f7ff;
+            opacity: .8;
+        }
+
+        .cursor-ring.hover {
+            width: 75px;
+            height: 75px;
+            border-color: #ffffff;
+            box-shadow:
+                0 0 15px #00f7ff,
+                0 0 40px #008cff,
+                0 0 65px #0055ff;
+        }
+
+        .mouse-glow {
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: radial-gradient(circle,
+                    rgba(0, 217, 255, .18),
+                    rgba(0, 85, 255, .09) 40%,
+                    transparent 70%);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 9998;
+            left: 0;
+            top: 0;
+        }
+
+        .cursor-particle {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #00f7ff;
+            pointer-events: none;
+            z-index: 100000;
+            box-shadow: 0 0 8px #00f7ff, 0 0 18px #008cff;
+            animation: particleFade .65s ease-out forwards;
+        }
+
+        @keyframes particleFade {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(0) translateY(-20px);
+            }
+        }
+
+        /* PC */
+
+        @media (hover: hover) and (pointer: fine) {
+
+            body,
+            a,
+            button {
+                cursor: none;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (hover: none),
+        (pointer: coarse) {
+
+            .cursor-ring,
+            .mouse-glow {
+                display: none;
+            }
+        }
+
+        @media (max-width: 700px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            nav a {
+                margin-left: 10px;
+                font-size: 11px;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 140px;
+            }
+
+            .profile-area {
+                width: 190px;
+                height: 190px;
+            }
+
+            section {
+                padding: 75px 7%;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-background {
+                background-size: 40px 40px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .reveal,
+            .card-reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+
+        /* PAGE FADE IN */
+
+
+        @keyframes pageFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body {
+                animation: none;
+            }
+        }
+
+        /* LOADING SCREEN */
+
+        .loading-screen {
+            position: fixed;
+            inset: 0;
+            background: #030713;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999999;
+            transition: opacity .8s ease, visibility .8s ease;
+        }
+
+        .loading-content {
+            width: 85%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .loading-sub {
+            color: #38bdf8;
+            letter-spacing: 6px;
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+
+        .loading-content h1 {
+            font-size: clamp(30px, 6vw, 55px);
+            letter-spacing: 4px;
+            margin-bottom: 40px;
+        }
+
+        .loading-content h1 span {
+            color: #38bdf8;
+            text-shadow: 0 0 20px #0ea5e9;
+        }
+
+        .loading-bar {
+            width: 100%;
+            height: 3px;
+            background: #1e4770;
+            overflow: hidden;
+        }
+
+        .loading-progress {
+            width: 0%;
+            height: 100%;
+            background: #00eaff;
+            box-shadow: 0 0 15px #00eaff;
+            animation: loadingProgress 2s ease forwards;
+        }
+
+        .loading-text {
+            color: #64748b;
+            font-size: 11px;
+            letter-spacing: 4px;
+            margin-top: 18px;
+        }
+
+        @keyframes loadingProgress {
+            from {
+                width: 0%;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        .loading-screen.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* DIGITAL CLOCK */
+
+       .digital-clock {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
     text-align: center;
-    padding: 30px;
-    color: #64748b;
-    border-top: 1px solid #1e4770;
-    font-size: 12px;
+    padding: 10px 18px;
+    border: 1px solid #38bdf855;
+    border-radius: 8px;
+    background: #07152acc;
+    box-shadow: 0 0 15px #0284c755;
+}
+        #clock-time {
+            color: #38bdf8;
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-shadow: 0 0 12px #0ea5e9;
+            font-variant-numeric: tabular-nums;
+        }
+
+        #clock-date {
+            color: #94a3b8;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-top: 5px;
+        }
+
+        /* MOBILE CLOCK */
+
+        @media (max-width: 700px) {
+            .digital-clock {
+                right: 5%;
+                padding: 7px 10px;
+            }
+
+            #clock-time {
+                font-size: 17px;
+            }
+
+            #clock-date {
+                font-size: 9px;
+            }
+        }
+
+/* NEON DODGE SECTION */
+
+/* GAME SELECT */
+
+.game-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    max-width: 900px;
+    margin: 0 auto;
 }
 
-.reveal {
-    opacity: 0;
-    transform: translateY(35px);
-    transition: 1s;
+.game-item {
+    padding: 35px 20px;
+    background: #101a35dd;
+    border: 1px solid #1e4770;
+    border-radius: 12px;
+    transition: .3s;
 }
 
-.reveal.show {
-    opacity: 1;
-    transform: translateY(0);
+.game-item:hover {
+    transform: translateY(-8px);
+    border-color: #00eaff;
+    box-shadow: 0 0 30px #00eaff44;
 }
 
-@keyframes floating {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-18px); }
+.game-item .game-title {
+    font-size: 30px;
+    letter-spacing: 4px;
+    margin: 25px 0;
 }
 
-@keyframes slideIn {
-    from { opacity: 0; transform: translateX(-40px); }
-    to { opacity: 1; transform: translateX(0); }
+.game-item p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 25px;
 }
 
 @media (max-width: 700px) {
-    header { padding: 18px 5%; }
-
-    nav a {
-        margin-left: 10px;
-        font-size: 11px;
-    }
-
-    .hero {
-        flex-direction: column-reverse;
-        text-align: center;
-        padding-top: 140px;
-    }
-
-    .profile-area {
-        width: 190px;
-        height: 190px;
-    }
-
-    section { padding: 75px 7%; }
-
-    .cards {
+    .game-list {
         grid-template-columns: 1fr;
     }
 }
-</style>
+
+.game-section {
+    text-align: center;
+    padding: 110px 10%;
+    margin: 30px 0;
+    background: linear-gradient(180deg, transparent, #06204488, transparent);
+    border-top: 1px solid #38bdf833;
+    border-bottom: 1px solid #38bdf833;
+}
+
+.game-sub {
+    color: #38bdf8;
+    font-size: 12px;
+    letter-spacing: 6px;
+    margin-bottom: 20px;
+}
+
+.game-section h2 {
+    font-size: clamp(35px, 6vw, 65px);
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.game-section h2 span {
+    color: #38bdf8;
+    text-shadow: 0 0 20px #0ea5e9;
+}
+
+.game-description {
+    color: #94a3b8;
+    line-height: 2;
+    margin-bottom: 30px;
+}
+
+.game-title {
+    font-size: clamp(25px, 5vw, 45px);
+    font-weight: bold;
+    letter-spacing: 8px;
+    color: #00eaff;
+    text-shadow: 0 0 15px #00eaff, 0 0 35px #008cff;
+    margin-bottom: 35px;
+}
+
+.game-button {
+    display: inline-block;
+    padding: 18px 55px;
+    border: 1px solid #00eaff;
+    border-radius: 5px;
+    color: #00eaff;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 4px;
+    background: #0284c722;
+    box-shadow: 0 0 20px #00eaff55;
+    transition: .3s;
+}
+
+.game-button:hover {
+    background: #0284c7;
+    color: white;
+    box-shadow: 0 0 35px #00eaff;
+    transform: translateY(-5px);
+}
+
+.game-button span {
+    margin-left: 15px;
+}
+
+.game-note {
+    color: #475569;
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-top: 25px;
+}
+
+    </style>
 </head>
 
 <body>
-
-<header>
-    <div class="logo">ONUMA KANATA</div>
-    <nav>
-        <a href="#about">ABOUT</a>
-        <a href="#hobby">HOBBY</a>
-        <a href="#career">CAREER</a>
-        <a href="#sns">SNS</a>
-    </nav>
-</header>
-
-<main>
-    <div class="hero">
-        <div class="hero-text">
-            <p class="tag">WELCOME TO MY PORTFOLIO</p>
-            <h1>HELLO,<br>I'M <span>ONUMA.</span></h1>
-            <p class="description">
-                未来を創るエンジニアを目指して。<br>
-                Technology, Creativity & Challenge.
-            </p>
-            <a href="#about" class="button">EXPLORE MY WORLD →</a>
-        </div>
-
-        <div class="profile-area">
-            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgvp55UmaxLv-21rrgu8mwRs-TSW19aWL39UWr_bDTpRbXvszpUIGj_TceIhOy529RDQ6i1yfjJPMoNTmkBAkkBkoed9pEVedTG9LouftQxwEnYUnNoWW-1Y-UtyHeYBZhX0I9bE4yXDwk/s400/syokuji_imotare_man.png"
-                 alt="プロフィール写真"
-                 onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#075985,#2563eb,#050816)';">
+    <!-- LOADING SCREEN -->
+    <div class="loading-screen">
+        <div class="loading-content">
+            <p class="loading-sub">WELCOME TO MY WORLD</p>
+            <h1>ONUMA <span>KANATA</span></h1>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+            <p class="loading-text">INITIALIZING...</p>
         </div>
     </div>
-</main>
+    <!-- BACKGROUND -->
 
-<section id="about" class="reveal">
-    <h2 class="section-title">ABOUT ME</h2>
-    <p class="section-sub">WHO I AM</p>
-    <p class="about-text">
-        はじめまして、大沼 佳那太です。<br>
-        新しい技術を学び、自分の可能性を広げることが好きです。<br>
-        挑戦することを大切にしながら、エンジニアとして成長していきます。
-    </p>
-</section>
+    <div class="future-background">
+        <div class="grid-background"></div>
+        <div class="light-orb orb1"></div>
+        <div class="light-orb orb2"></div>
+        <div class="particles"></div>
+    </div>
 
-<section id="hobby" class="reveal">
-    <h2 class="section-title">MY HOBBIES</h2>
-    <p class="section-sub">WHAT I LOVE</p>
+    <header>
+        <div class="logo">ONUMA KANATA</div>
+        <nav>
+            <a href="#about">ABOUT</a>
+            <a href="#hobby">HOBBY</a>
+            <a href="#career">CAREER</a>
+            <a href="#sns">SNS</a>
+        </nav>
+        <!-- DIGITAL CLOCK -->
+        <div class="digital-clock">
+            <div id="clock-time">00:00:00</div>
+            <div id="clock-date">2026.12.15</div>
+        </div>
+    </header>
 
-    <div class="cards">
-        <a href="football.html" class="card-link">
-            <div class="card">
+    <main>
+        <div class="hero">
+            <div class="hero-text">
+                <p class="tag">WELCOME TO MY PORTFOLIO</p>
+                <h1>HELLO,<br>I'M <span>ONUMA.</span></h1>
+                <p class="description">
+                    未来を創るエンジニアを目指して。<br>
+                    Technology, Creativity & Challenge.
+                </p>
+                <a href="#about" class="button">EXPLORE MY WORLD →</a>
+            </div>
+
+            <div class="profile-area">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgvp55UmaxLv-21rrgu8mwRs-TSW19aWL39UWr_bDTpRbXvszpUIGj_TceIhOy529RDQ6i1yfjJPMoNTmkBAkkBkoed9pEVedTG9LouftQxwEnYUnNoWW-1Y-UtyHeYBZhX0I9bE4yXDwk/s400/syokuji_imotare_man.png"
+                    alt="プロフィール写真"
+                    onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#075985,#2563eb,#050816)';">
+            </div>
+        </div>
+    </main>
+
+    <section id="about" class="reveal">
+        <h2 class="section-title">ABOUT ME</h2>
+        <p class="section-sub">WHO I AM</p>
+        <p class="about-text">
+            はじめまして、大沼 佳那太です。<br>
+            新しい技術を学び、自分の可能性を広げることが好きです。<br>
+            挑戦することを大切にしながら、エンジニアとして成長していきます。
+        </p>
+    </section>
+
+    <section id="hobby">
+        <h2 class="section-title reveal">MY HOBBIES</h2>
+        <p class="section-sub reveal">WHAT I LOVE</p>
+
+        <div class="cards">
+            <a href="football.html" class="card-link">
+                <div class="card card-reveal">
+                    <div class="card-icon">⚽</div>
+                    <h3>FOOTBALL</h3>
+                    <p>サッカーが好き。チームで目標に向かって努力することを大切にしています。</p>
+                </div>
+            </a>
+
+            <a href="gaming.html" class="card-link">
+                <div class="card card-reveal">
+                    <div class="card-icon">🎮</div>
+                    <h3>GAMING</h3>
+                    <p>ゲームを楽しみながら、戦略やチームワークを考えるのが好きです。</p>
+                </div>
+            </a>
+
+            <a href="ramen.html" class="card-link">
+                <div class="card card-reveal">
+                    <div class="card-icon">🍜</div>
+                    <h3>RAMEN</h3>
+                    <p>いろいろなラーメンを食べ歩くのが好き。お気に入りのお店を探すのが楽しみです。</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section id="career">
+        <h2 class="section-title reveal">MY JOURNEY</h2>
+        <p class="section-sub reveal">GROWTH & CHALLENGE</p>
+
+        <div class="cards">
+            <div class="card card-reveal">
                 <div class="card-icon">⚽</div>
                 <h3>FOOTBALL</h3>
-                <p>サッカーが好き。チームで目標に向かって努力することを大切にしています。</p>
+                <p>大学サッカー部で副キャプテンを経験。チームで目標に挑戦しました。</p>
             </div>
-        </a>
 
-        <a href="gaming.html" class="card-link">
-            <div class="card">
-                <div class="card-icon">🎮</div>
-                <h3>GAMING</h3>
-                <p>ゲームを楽しみながら、戦略やチームワークを考えるのが好きです。</p>
+            <div class="card card-reveal">
+                <div class="card-icon">☁️</div>
+                <h3>AWS</h3>
+                <p>クラウド技術を学び、AWSの知識を身につけるため勉強中。</p>
             </div>
-        </a>
 
-        <a href="ramen.html" class="card-link">
-            <div class="card">
-                <div class="card-icon">🍜</div>
-                <h3>RAMEN</h3>
-                <p>いろいろなラーメンを食べ歩くのが好き。お気に入りのお店を探すのが楽しみです。</p>
+            <div class="card card-reveal">
+                <div class="card-icon">🚀</div>
+                <h3>FUTURE</h3>
+                <p>技術力と人間力を磨き、信頼されるエンジニアを目指します。</p>
             </div>
-        </a>
-    </div>
-</section>
+        </div>
+    </section>
 
-<section id="career" class="reveal">
-    <h2 class="section-title">MY JOURNEY</h2>
-    <p class="section-sub">GROWTH & CHALLENGE</p>
+    <section id="sns">
+        <h2 class="section-title reveal">CONNECT WITH ME</h2>
+        <p class="section-sub reveal">SOCIAL MEDIA</p>
 
-    <div class="cards">
-        <div class="card">
-            <div class="card-icon">⚽</div>
-            <h3>FOOTBALL</h3>
-            <p>大学サッカー部で副キャプテンを経験。チームで目標に挑戦しました。</p>
+        <div class="socials reveal">
+            <a href="https://www.systems-inc.co.jp/" target="_blank">Company ↗</a>
+            <a href="https://www.instagram.com/22knt" target="_blank">Instagram ↗</a>
+            <a href="https://github.com/13onuma" target="_blank">GitHub ↗</a>
+        </div>
+    </section>
+
+    
+<!-- GAME SELECT -->
+<section id="game-section" class="game-section reveal">
+
+    <p class="game-sub">SPECIAL CONTENT</p>
+    <h2>READY TO <span>PLAY?</span></h2>
+
+    <p class="game-description">
+        自分だけのミニゲームに挑戦。<br>
+        好きなゲームを選んでプレイしよう！
+    </p>
+
+    <div class="game-list">
+
+        <!-- NEON DODGE -->
+        <div class="game-item">
+            <div class="game-title">NEON DODGE</div>
+            <p>障害物を避けて最高スコアを目指せ！</p>
+
+            <a href="game.html" class="game-button">
+                PLAY GAME <span>→</span>
+            </a>
         </div>
 
-        <div class="card">
-            <div class="card-icon">☁️</div>
-            <h3>AWS</h3>
-            <p>クラウド技術を学び、AWSの知識を身につけるため勉強中。</p>
+        <!-- NEON 2048 -->
+        <div class="game-item">
+            <div class="game-title">NEON 2048</div>
+            <p>数字を合体させて2048を目指せ！</p>
+
+            <a href="2048.html" class="game-button">
+                PLAY GAME <span>→</span>
+            </a>
         </div>
 
-        <div class="card">
-            <div class="card-icon">🚀</div>
-            <h3>FUTURE</h3>
-            <p>技術力と人間力を磨き、信頼されるエンジニアを目指します。</p>
-        </div>
     </div>
+
+    <p class="game-note">CHOOSE YOUR GAME</p>
+
 </section>
 
-<section id="sns" class="reveal">
-    <h2 class="section-title">CONNECT WITH ME</h2>
-    <p class="section-sub">SOCIAL MEDIA</p>
 
-    <div class="socials">
-        <a href="https://www.systems-inc.co.jp/" target="_blank">Company ↗</a>
-        <a href="https://www.instagram.com/22knt" target="_blank">Instagram ↗</a>
-        <a href="https://github.com/13onuma" target="_blank">GitHub ↗</a>
+    <footer>
+        © 2026 13ONUMA. ALL RIGHTS RESERVED.
+    </footer>
+
+    <!-- CURSOR -->
+
+    <div class="mouse-glow"></div>
+
+    <div class="cursor-ring">
+        <div class="cursor-dot"></div>
+        <div class="cursor-crosshair">+</div>
     </div>
-</section>
 
-<footer>
-    © 2026 13ONUMA. ALL RIGHTS RESERVED.
-</footer>
+    <script>
 
-<script>
-const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("show");
+        /* SCROLL REVEAL */
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.15
+        });
+
+        document.querySelectorAll(".reveal, .card-reveal").forEach(element => {
+            observer.observe(element);
+        });
+
+        /* BACKGROUND PARTICLES */
+
+        const particleArea = document.querySelector(".particles");
+
+        for (let i = 0; i < 35; i++) {
+            const particle = document.createElement("div");
+            particle.className = "background-particle";
+
+            particle.style.left = Math.random() * 100 + "%";
+            particle.style.animationDuration = (8 + Math.random() * 15) + "s";
+            particle.style.animationDelay = (-Math.random() * 20) + "s";
+            particle.style.opacity = Math.random();
+
+            particleArea.appendChild(particle);
         }
-    });
-});
 
-document.querySelectorAll(".reveal").forEach(element => {
-    observer.observe(element);
-});
-</script>
+        /* CURSOR */
+
+        const ring = document.querySelector(".cursor-ring");
+        const glow = document.querySelector(".mouse-glow");
+
+        document.addEventListener("mousemove", (e) => {
+            ring.style.left = e.clientX + "px";
+            ring.style.top = e.clientY + "px";
+
+            glow.style.left = e.clientX + "px";
+            glow.style.top = e.clientY + "px";
+        });
+
+        /* CURSOR PARTICLES */
+
+        let particleCounter = 0;
+
+        document.addEventListener("mousemove", (e) => {
+            particleCounter++;
+
+            if (particleCounter % 2 !== 0) return;
+
+            const particle = document.createElement("div");
+            particle.className = "cursor-particle";
+
+            particle.style.left =
+                (e.clientX + (Math.random() - 0.5) * 20) + "px";
+
+            particle.style.top =
+                (e.clientY + (Math.random() - 0.5) * 20) + "px";
+
+            document.body.appendChild(particle);
+
+            setTimeout(() => particle.remove(), 650);
+        });
+
+        /* HOVER CURSOR */
+
+        const hoverTargets = document.querySelectorAll(
+            "a, button, .card, .profile-area"
+        );
+
+        hoverTargets.forEach(target => {
+            target.addEventListener("mouseenter", () => {
+                ring.classList.add("hover");
+            });
+
+            target.addEventListener("mouseleave", () => {
+                ring.classList.remove("hover");
+            });
+        });
+
+        /* 3D CARD EFFECT */
+
+        const cards = document.querySelectorAll(".card");
+
+        cards.forEach(card => {
+            card.addEventListener("mousemove", (e) => {
+                const rect = card.getBoundingClientRect();
+
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const rotateX = (centerY - y) / 20;
+                const rotateY = (x - centerX) / 20;
+
+                card.style.transform =
+                    `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+            });
+
+            card.addEventListener("mouseleave", () => {
+                card.style.transform =
+                    "perspective(1000px) rotateX(0) rotateY(0)";
+            });
+        });
+        /* LOADING SCREEN */
+
+const loadingScreen = document.querySelector(".loading-screen");
+
+if (sessionStorage.getItem("hasVisitedHome")) {
+
+    // 2回目以降は表示しない
+    loadingScreen.classList.add("hide");
+
+} else {
+
+    // 初回訪問を記録
+    sessionStorage.setItem("hasVisitedHome", "true");
+
+    // 初回だけローディングを表示
+    window.addEventListener("load", () => {
+        setTimeout(() => {
+            loadingScreen.classList.add("hide");
+        }, 2000);
+    });
+
+}
+        /* DIGITAL CLOCK */
+
+        function updateClock() {
+            const now = new Date();
+
+            const hours = String(now.getHours()).padStart(2, "0");
+            const minutes = String(now.getMinutes()).padStart(2, "0");
+            const seconds = String(now.getSeconds()).padStart(2, "0");
+
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, "0");
+            const day = String(now.getDate()).padStart(2, "0");
+
+            document.getElementById("clock-time").textContent =
+                `${hours}:${minutes}:${seconds}`;
+
+            document.getElementById("clock-date").textContent =
+                `${year}.${month}.${day}`;
+        }
+
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
 
 </body>
+
 </html>
