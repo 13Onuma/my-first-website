@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>13ONUMA | Portfolio</title>
+<title>Onuma Kanata | Portfolio</title>
 
 <style>
 * {
@@ -13,9 +13,7 @@
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
     background: #050816;
@@ -64,9 +62,7 @@ nav a {
     transition: .3s;
 }
 
-nav a:hover {
-    color: #38bdf8;
-}
+nav a:hover { color: #38bdf8; }
 
 .hero {
     min-height: 100vh;
@@ -142,9 +138,7 @@ h1 span {
     display: block;
 }
 
-section {
-    padding: 100px 10%;
-}
+section { padding: 100px 10%; }
 
 .section-title {
     font-size: 34px;
@@ -165,13 +159,22 @@ section {
     max-width: 750px;
 }
 
+/* カード横並び設定 */
 .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 25px;
 }
 
+.card-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    min-width: 0;
+}
+
 .card {
+    height: 100%;
     background: #101a35cc;
     border: 1px solid #1e4770;
     padding: 30px;
@@ -252,9 +255,7 @@ footer {
 }
 
 @media (max-width: 700px) {
-    header {
-        padding: 18px 5%;
-    }
+    header { padding: 18px 5%; }
 
     nav a {
         margin-left: 10px;
@@ -272,8 +273,10 @@ footer {
         height: 190px;
     }
 
-    section {
-        padding: 75px 7%;
+    section { padding: 75px 7%; }
+
+    .cards {
+        grid-template-columns: 1fr;
     }
 }
 </style>
@@ -282,7 +285,7 @@ footer {
 <body>
 
 <header>
-    <div class="logo">13ONUMA.</div>
+    <div class="logo">ONUMA KANATA</div>
     <nav>
         <a href="#about">ABOUT</a>
         <a href="#hobby">HOBBY</a>
@@ -326,23 +329,29 @@ footer {
     <p class="section-sub">WHAT I LOVE</p>
 
     <div class="cards">
-        <div class="card">
-            <div class="card-icon">⚽</div>
-            <h3>FOOTBOOL</h3>
-            <p>サッカーが好き。チームで目標に向かって努力することを大切にしています。</p>
-        </div>
+        <a href="football.html" class="card-link">
+            <div class="card">
+                <div class="card-icon">⚽</div>
+                <h3>FOOTBALL</h3>
+                <p>サッカーが好き。チームで目標に向かって努力することを大切にしています。</p>
+            </div>
+        </a>
 
-        <div class="card">
-            <div class="card-icon">🎮</div>
-            <h3>GAMING</h3>
-            <p>ゲームを楽しみながら、戦略やチームワークを考えるのが好きです。</p>
-        </div>
+        <a href="gaming.html" class="card-link">
+            <div class="card">
+                <div class="card-icon">🎮</div>
+                <h3>GAMING</h3>
+                <p>ゲームを楽しみながら、戦略やチームワークを考えるのが好きです。</p>
+            </div>
+        </a>
 
-        <div class="card">
-            <div class="card-icon">💻</div>
-            <h3>TECHNOLOGY</h3>
-            <p>プログラミングや新しいテクノロジーを学ぶことに挑戦しています。</p>
-        </div>
+        <a href="technology.html" class="card-link">
+            <div class="card">
+                <div class="card-icon">💻</div>
+                <h3>TECHNOLOGY</h3>
+                <p>プログラミングや新しいテクノロジーを学ぶことに挑戦しています。</p>
+            </div>
+        </a>
     </div>
 </section>
 
@@ -376,7 +385,7 @@ footer {
     <p class="section-sub">SOCIAL MEDIA</p>
 
     <div class="socials">
-         <a href="https://www.systems-inc.co.jp/" target="_blank">Company ↗</a>
+        <a href="https://www.systems-inc.co.jp/" target="_blank">Company ↗</a>
         <a href="https://www.instagram.com/22knt" target="_blank">Instagram ↗</a>
         <a href="https://github.com/13onuma" target="_blank">GitHub ↗</a>
     </div>
