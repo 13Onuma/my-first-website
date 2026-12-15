@@ -1,0 +1,572 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEON 2048 | ONUMA KANATA</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #030713;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 520px;
+    text-align: center;
+    margin: auto;
+}
+
+h1 {
+    font-size: 64px;
+    letter-spacing: 6px;
+    color: #38bdf8;
+    text-shadow: 0 0 20px #0ea5e9;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #64748b;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+}
+
+.score-area {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    color: #38bdf8;
+    font-size: 17px;
+    letter-spacing: 2px;
+}
+
+#board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 12px;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #0b1b30;
+    padding: 15px;
+    border: 1px solid #0ea5e9;
+    border-radius: 12px;
+    box-shadow: 0 0 30px #0284c755;
+}
+
+.cell {
+    aspect-ratio: 1;
+    background: #13243a;
+    border: 1px solid #1e3a5f;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(20px, 6vw, 42px);
+    font-weight: bold;
+    color: white;
+    transition: 0.15s;
+}
+
+.cell[data-value="2"] {
+    background: #164e63;
+    box-shadow: 0 0 10px #06b6d4;
+}
+
+.cell[data-value="4"] {
+    background: #1e40af;
+    box-shadow: 0 0 10px #3b82f6;
+}
+
+.cell[data-value="8"] {
+    background: #6d28d9;
+    box-shadow: 0 0 12px #a855f7;
+}
+
+.cell[data-value="16"] {
+    background: #9d174d;
+    box-shadow: 0 0 12px #ec4899;
+}
+
+.cell[data-value="32"] {
+    background: #be123c;
+    box-shadow: 0 0 15px #f43f5e;
+}
+
+.cell[data-value="64"] {
+    background: #c2410c;
+    box-shadow: 0 0 15px #f97316;
+}
+
+.cell[data-value="128"],
+.cell[data-value="256"],
+.cell[data-value="512"] {
+    background: #a16207;
+    box-shadow: 0 0 18px #facc15;
+    color: #fff7ae;
+}
+
+.cell[data-value="1024"] {
+    background: #047857;
+    box-shadow: 0 0 20px #10b981;
+    color: #d1fae5;
+}
+
+/* 2048 GOLD EFFECT */
+
+.cell[data-value="2048"] {
+    background: #facc15;
+    color: #030713;
+    box-shadow: 0 0 20px #facc15, 0 0 45px #facc15;
+    animation: tileWin 0.8s infinite alternate;
+}
+
+@keyframes tileWin {
+    from {
+        transform: scale(1);
+        box-shadow: 0 0 20px #facc15;
+    }
+    to {
+        transform: scale(1.06);
+        box-shadow: 0 0 40px #facc15, 0 0 60px #facc15;
+    }
+}
+
+button {
+    margin-top: 25px;
+    padding: 15px 40px;
+    background: #0284c7;
+    color: white;
+    border: 1px solid #38bdf8;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 14px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #0284c7;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #0ea5e9;
+    box-shadow: 0 0 25px #38bdf8;
+    transform: translateY(-3px);
+}
+
+.home-link {
+    display: block;
+    margin-top: 25px;
+    color: #38bdf8;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.home-link:hover {
+    text-shadow: 0 0 10px #38bdf8;
+}
+
+/* GAME OVER */
+
+.game-over {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 7, 19, 0.9);
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.game-over-content {
+    background: #0b1b30;
+    border: 1px solid #38bdf8;
+    border-radius: 12px;
+    padding: 40px 30px;
+    width: 85%;
+    max-width: 350px;
+    box-shadow: 0 0 30px #0284c7;
+}
+
+.game-over h2 {
+    color: #facc15;
+    font-size: 32px;
+    text-shadow: 0 0 15px #facc15;
+    margin-bottom: 20px;
+}
+
+.game-over p {
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+#final-score {
+    font-size: 36px;
+    color: white;
+}
+
+/* YOU WIN */
+
+.win-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 7, 19, 0.85);
+    justify-content: center;
+    align-items: center;
+    z-index: 90;
+}
+
+.win-content {
+    text-align: center;
+    padding: 40px;
+    background: #102a35;
+    border: 2px solid #facc15;
+    border-radius: 15px;
+    box-shadow: 0 0 40px #facc15;
+    animation: winGlow 1s infinite alternate;
+}
+
+.win-content h2 {
+    color: #facc15;
+    font-size: 48px;
+    text-shadow: 0 0 25px #facc15;
+}
+
+.win-content p {
+    color: white;
+    margin-top: 15px;
+    letter-spacing: 3px;
+}
+
+@keyframes winGlow {
+    from {
+        box-shadow: 0 0 20px #facc15;
+        transform: scale(1);
+    }
+    to {
+        box-shadow: 0 0 50px #facc15;
+        transform: scale(1.05);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 500px) {
+    h1 {
+        font-size: 52px;
+    }
+
+    #board {
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .score-area {
+        font-size: 14px;
+    }
+
+    .win-content {
+        padding: 30px 20px;
+    }
+
+    .win-content h2 {
+        font-size: 40px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="game-container">
+
+    <h1>2048</h1>
+    <p class="subtitle">NEON NUMBER PUZZLE</p>
+
+    <div class="score-area">
+        <span>SCORE: <span id="score">0</span></span>
+        <span>BEST: <span id="best">0</span></span>
+    </div>
+
+    <div id="board"></div>
+
+    <button id="new-game">NEW GAME</button>
+
+    <a href="index.html" class="home-link">← BACK TO HOME</a>
+
+</div>
+
+<!-- GAME OVER SCREEN -->
+<div class="game-over" id="game-over">
+    <div class="game-over-content">
+        <h2>GAME OVER</h2>
+        <p>FINAL SCORE</p>
+        <h3 id="final-score">0</h3>
+        <button id="retry-button">RETRY</button>
+    </div>
+</div>
+
+<!-- YOU WIN SCREEN -->
+<div class="win-screen" id="win-screen">
+    <div class="win-content">
+        <h2>YOU WIN!</h2>
+        <p>2048 ACHIEVED!</p>
+        <button id="continue-button">CONTINUE</button>
+    </div>
+</div>
+
+<script>
+const board = document.getElementById("board");
+
+let tiles = Array(16).fill(0);
+let score = 0;
+let gameEnded = false;
+let won = false;
+
+let best = Number(localStorage.getItem("neon2048Best")) || 0;
+
+const scoreText = document.getElementById("score");
+const bestText = document.getElementById("best");
+const gameOverScreen = document.getElementById("game-over");
+const winScreen = document.getElementById("win-screen");
+
+bestText.textContent = best;
+
+// スコア表示
+function updateScore() {
+    scoreText.textContent = score;
+
+    if (score > best) {
+        best = score;
+        localStorage.setItem("neon2048Best", best);
+    }
+
+    bestText.textContent = best;
+}
+
+// マス目を表示
+function drawBoard() {
+    board.innerHTML = "";
+
+    tiles.forEach(value => {
+        const cell = document.createElement("div");
+        cell.className = "cell";
+
+        if (value !== 0) {
+            cell.textContent = value;
+            cell.dataset.value = value;
+        }
+
+        board.appendChild(cell);
+    });
+}
+
+// ランダムな空きマスに数字を追加
+function addTile() {
+    const empty = [];
+
+    tiles.forEach((value, index) => {
+        if (value === 0) {
+            empty.push(index);
+        }
+    });
+
+    if (empty.length === 0) return;
+
+    const randomIndex = empty[
+        Math.floor(Math.random() * empty.length)
+    ];
+
+    tiles[randomIndex] = Math.random() < 0.9 ? 2 : 4;
+}
+
+// ゲーム開始
+function newGame() {
+    tiles = Array(16).fill(0);
+    score = 0;
+    gameEnded = false;
+    won = false;
+
+    gameOverScreen.style.display = "none";
+    winScreen.style.display = "none";
+
+    updateScore();
+
+    addTile();
+    addTile();
+
+    drawBoard();
+}
+
+// ゲームオーバー判定
+function checkGameOver() {
+
+    if (tiles.includes(0)) return false;
+
+    for (let row = 0; row < 4; row++) {
+        for (let col = 0; col < 4; col++) {
+
+            const index = row * 4 + col;
+            const value = tiles[index];
+
+            if (col < 3 && value === tiles[index + 1]) {
+                return false;
+            }
+
+            if (row < 3 && value === tiles[index + 4]) {
+                return false;
+            }
+        }
+    }
+
+    return true;
+}
+
+// ゲームオーバー画面
+function showGameOver() {
+    gameEnded = true;
+
+    document.getElementById("final-score").textContent = score;
+    gameOverScreen.style.display = "flex";
+}
+
+// 勝利画面
+function showWin() {
+    won = true;
+    winScreen.style.display = "flex";
+}
+
+// 数字を移動させる
+function moveTiles(direction) {
+
+    if (gameEnded || winScreen.style.display === "flex") return;
+
+    let moved = false;
+
+    for (let i = 0; i < 4; i++) {
+
+        let indexes = [];
+
+        for (let j = 0; j < 4; j++) {
+            if (direction === "left") indexes.push(i * 4 + j);
+            if (direction === "right") indexes.push(i * 4 + (3 - j));
+            if (direction === "up") indexes.push(j * 4 + i);
+            if (direction === "down") indexes.push((3 - j) * 4 + i);
+        }
+
+        let values = indexes.map(index => tiles[index]);
+        let filtered = values.filter(value => value !== 0);
+        let merged = [];
+
+        for (let j = 0; j < filtered.length; j++) {
+
+            if (
+                filtered[j] === filtered[j + 1] &&
+                filtered[j] !== undefined
+            ) {
+                const newValue = filtered[j] * 2;
+
+                merged.push(newValue);
+                score += newValue;
+
+                j++;
+
+            } else {
+                merged.push(filtered[j]);
+            }
+        }
+
+        while (merged.length < 4) {
+            merged.push(0);
+        }
+
+        indexes.forEach((index, j) => {
+            if (tiles[index] !== merged[j]) {
+                moved = true;
+            }
+
+            tiles[index] = merged[j];
+        });
+    }
+
+    if (moved) {
+        addTile();
+        drawBoard();
+        updateScore();
+
+        // 2048達成判定
+        if (!won && tiles.includes(2048)) {
+            showWin();
+            return;
+        }
+
+        if (checkGameOver()) {
+            showGameOver();
+        }
+    }
+}
+
+// NEW GAMEボタン
+document.getElementById("new-game").addEventListener("click", () => {
+    newGame();
+});
+
+// RETRYボタン
+document.getElementById("retry-button").addEventListener("click", () => {
+    newGame();
+});
+
+// CONTINUEボタン
+document.getElementById("continue-button").addEventListener("click", () => {
+    winScreen.style.display = "none";
+});
+
+// キーボード操作
+document.addEventListener("keydown", event => {
+
+    const keys = [
+        "ArrowUp",
+        "ArrowDown",
+        "ArrowLeft",
+        "ArrowRight"
+    ];
+
+    if (keys.includes(event.key)) {
+        event.preventDefault();
+    }
+
+    let direction = "";
+
+    if (event.key === "ArrowLeft") direction = "left";
+    if (event.key === "ArrowRight") direction = "right";
+    if (event.key === "ArrowUp") direction = "up";
+    if (event.key === "ArrowDown") direction = "down";
+
+    if (direction === "") return;
+
+    moveTiles(direction);
+});
+
+// 初回起動
+newGame();
+
+</script>
+
+</body>
+</html>
