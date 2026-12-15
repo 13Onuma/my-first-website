@@ -1,0 +1,562 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEON REACTION | ONUMA KANATA</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #030713;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        linear-gradient(rgba(0,220,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,220,255,.035) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+}
+
+.container {
+    width: 100%;
+    max-width: 850px;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.logo {
+    color: #00eaff;
+    font-size: 14px;
+    letter-spacing: 5px;
+    margin-bottom: 18px;
+    text-shadow: 0 0 15px #00eaff;
+}
+
+h1 {
+    font-size: clamp(35px, 8vw, 65px);
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+    text-shadow: 0 0 25px rgba(0,234,255,.5);
+}
+
+.subtitle {
+    color: #8295aa;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 35px;
+}
+
+.info {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.info-box {
+    background: rgba(10,25,45,.8);
+    border: 1px solid rgba(0,234,255,.25);
+    border-radius: 10px;
+    padding: 13px 25px;
+    min-width: 120px;
+}
+
+.info-box span {
+    display: block;
+    color: #8194aa;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 7px;
+}
+
+.info-box strong {
+    color: #00eaff;
+    font-size: 23px;
+}
+
+#gameArea {
+    width: 100%;
+    height: 310px;
+    border: 2px solid #00bcd4;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #09172b, #071020);
+    box-shadow: 0 0 25px rgba(0,234,255,.12);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background .2s, border-color .2s, box-shadow .2s;
+    padding: 20px;
+}
+
+#gameArea.waiting {
+    background: linear-gradient(145deg, #32121d, #170912);
+    border-color: #ff3155;
+    box-shadow: 0 0 35px rgba(255,49,85,.25);
+}
+
+#gameArea.ready {
+    background: linear-gradient(145deg, #064c35, #03251d);
+    border-color: #00ff91;
+    box-shadow: 0 0 45px rgba(0,255,145,.4);
+}
+
+#gameArea.finished {
+    background: linear-gradient(145deg, #102b43, #071526);
+    border-color: #00eaff;
+}
+
+#message {
+    font-size: clamp(22px, 5vw, 38px);
+    font-weight: bold;
+    letter-spacing: 2px;
+    line-height: 1.5;
+}
+
+#subMessage {
+    color: #91a6bc;
+    font-size: 13px;
+    margin-top: 12px;
+    letter-spacing: 1px;
+}
+
+#gameArea.ready #message {
+    color: #00ff91;
+    text-shadow: 0 0 25px #00ff91;
+}
+
+#gameArea.waiting #message {
+    color: #ff5570;
+    text-shadow: 0 0 20px #ff3155;
+}
+
+#gameArea.finished #message {
+    color: #00eaff;
+    text-shadow: 0 0 20px #00eaff;
+}
+
+.result {
+    margin-top: 25px;
+    min-height: 85px;
+}
+
+.result-title {
+    color: #8498af;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+#resultTime {
+    color: #00eaff;
+    font-size: 36px;
+    font-weight: bold;
+    text-shadow: 0 0 18px rgba(0,234,255,.5);
+}
+
+#resultDetail {
+    color: #8498af;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+button {
+    border: 1px solid #00eaff;
+    background: transparent;
+    color: #00eaff;
+    padding: 15px 45px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: .25s;
+    margin-top: 20px;
+}
+
+button:hover {
+    background: #00eaff;
+    color: #030713;
+    box-shadow: 0 0 25px rgba(0,234,255,.5);
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+.history {
+    margin-top: 30px;
+    padding: 20px;
+    border: 1px solid rgba(0,234,255,.2);
+    border-radius: 12px;
+    background: rgba(10,25,45,.55);
+}
+
+.history h2 {
+    font-size: 12px;
+    color: #8295aa;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+#historyList {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.history-item {
+    color: #00eaff;
+    font-size: 14px;
+    background: rgba(0,234,255,.07);
+    border-radius: 7px;
+    padding: 10px 14px;
+    min-width: 75px;
+}
+
+.history-item small {
+    display: block;
+    color: #71859a;
+    font-size: 10px;
+    margin-bottom: 5px;
+}
+
+.back {
+    display: inline-block;
+    color: #8195aa;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 30px;
+    transition: .2s;
+}
+
+.back:hover {
+    color: #00eaff;
+}
+
+@media(max-width: 600px) {
+    body {
+        padding: 25px 15px;
+    }
+
+    .subtitle {
+        font-size: 11px;
+    }
+
+    .info {
+        gap: 8px;
+    }
+
+    .info-box {
+        min-width: 95px;
+        padding: 12px 15px;
+    }
+
+    #gameArea {
+        height: 270px;
+    }
+
+    .history {
+        padding: 15px 10px;
+    }
+}
+.button-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.button-group button {
+    margin-top: 0;
+}
+
+.home-button {
+    display: inline-block;
+    border: 1px solid rgba(0,234,255,.4);
+    color: #8195aa;
+    text-decoration: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    transition: .25s;
+}
+
+.home-button:hover {
+    color: #00eaff;
+    border-color: #00eaff;
+    box-shadow: 0 0 20px rgba(0,234,255,.3);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">ONUMA KANATA / MINI GAME</div>
+
+    <h1>NEON REACTION</h1>
+
+    <p class="subtitle">TEST YOUR REACTION SPEED</p>
+
+    <div class="info">
+        <div class="info-box">
+            <span>ROUND</span>
+            <strong id="round">0 / 5</strong>
+        </div>
+
+        <div class="info-box">
+            <span>BEST</span>
+            <strong id="best">---</strong>
+        </div>
+
+        <div class="info-box">
+            <span>AVERAGE</span>
+            <strong id="average">---</strong>
+        </div>
+    </div>
+
+    <div id="gameArea">
+        <div>
+            <div id="message">READY?</div>
+            <div id="subMessage">PRESS START TO BEGIN</div>
+        </div>
+    </div>
+
+    <div class="result">
+        <div class="result-title">YOUR REACTION TIME</div>
+        <div id="resultTime">---</div>
+        <div id="resultDetail">5回の測定に挑戦しよう</div>
+    </div>
+
+  <div class="button-group">
+    <button id="startButton" onclick="startGame()">START</button>
+    <a href="index.html" class="home-button">BACK TO HOME</a>
+</div>
+
+    <div class="history">
+        <h2>REACTION HISTORY</h2>
+        <div id="historyList">
+            <div class="history-item">
+                <small>ROUND 1</small>
+                ---
+            </div>
+            <div class="history-item">
+                <small>ROUND 2</small>
+                ---
+            </div>
+            <div class="history-item">
+                <small>ROUND 3</small>
+                ---
+            </div>
+            <div class="history-item">
+                <small>ROUND 4</small>
+                ---
+            </div>
+            <div class="history-item">
+                <small>ROUND 5</small>
+                ---
+            </div>
+        </div>
+    </div>
+
+ 
+
+</div>
+
+<script>
+const gameArea = document.getElementById("gameArea");
+const message = document.getElementById("message");
+const subMessage = document.getElementById("subMessage");
+const startButton = document.getElementById("startButton");
+
+const roundDisplay = document.getElementById("round");
+const bestDisplay = document.getElementById("best");
+const averageDisplay = document.getElementById("average");
+const resultTime = document.getElementById("resultTime");
+const resultDetail = document.getElementById("resultDetail");
+const historyList = document.getElementById("historyList");
+
+let state = "idle";
+let round = 0;
+let times = [];
+let startTime = 0;
+let timer = null;
+let best = Number(localStorage.getItem("neonReactionBest")) || null;
+
+bestDisplay.textContent = best !== null ? best + " ms" : "---";
+
+function startGame() {
+    clearTimeout(timer);
+
+    round = 0;
+    times = [];
+
+    roundDisplay.textContent = "0 / 5";
+    averageDisplay.textContent = "---";
+    resultTime.textContent = "---";
+    resultDetail.textContent = "5回の測定に挑戦中";
+    startButton.style.display = "none";
+
+    updateHistory();
+    nextRound();
+}
+
+function nextRound() {
+    state = "waiting";
+
+    gameArea.className = "waiting";
+    message.textContent = "WAIT...";
+    subMessage.textContent = "GREENになったらすぐにクリック！";
+
+    const delay = Math.random() * 3000 + 2000;
+
+    timer = setTimeout(() => {
+        state = "ready";
+
+        gameArea.className = "ready";
+        message.textContent = "CLICK NOW!";
+        subMessage.textContent = "TAP / CLICK";
+
+        startTime = performance.now();
+    }, delay);
+}
+
+function handleClick() {
+    if (state === "waiting") {
+        clearTimeout(timer);
+        state = "idle";
+
+        gameArea.className = "";
+        message.textContent = "TOO EARLY!";
+        subMessage.textContent = "フライング！もう一度挑戦しよう";
+
+        resultTime.textContent = "FALSE START";
+        resultDetail.textContent = "反応するのが早すぎた！";
+
+        startButton.textContent = "RETRY";
+        startButton.style.display = "inline-block";
+        return;
+    }
+
+    if (state === "ready") {
+        const reaction = Math.round(performance.now() - startTime);
+
+        times.push(reaction);
+        round++;
+
+        state = "result";
+
+        roundDisplay.textContent = round + " / 5";
+        resultTime.textContent = reaction + " ms";
+
+        gameArea.className = "finished";
+        message.textContent = reaction + " ms";
+
+        if (reaction < 200) {
+            subMessage.textContent = "INCREDIBLE!!";
+        } else if (reaction < 300) {
+            subMessage.textContent = "GREAT!";
+        } else if (reaction < 400) {
+            subMessage.textContent = "GOOD!";
+        } else {
+            subMessage.textContent = "KEEP PRACTICING!";
+        }
+
+        if (best === null || reaction < best) {
+            best = reaction;
+            localStorage.setItem("neonReactionBest", best);
+            bestDisplay.textContent = best + " ms";
+        }
+
+        const average = Math.round(
+            times.reduce((sum, value) => sum + value, 0) / times.length
+        );
+
+        averageDisplay.textContent = average + " ms";
+
+        resultDetail.textContent = round < 5
+            ? "次のラウンドに進もう！"
+            : "5回の測定が終了！";
+
+        updateHistory();
+
+        if (round < 5) {
+            timer = setTimeout(nextRound, 1200);
+        } else {
+            finishGame();
+        }
+    }
+}
+
+function finishGame() {
+    state = "finished";
+
+    const average = Math.round(
+        times.reduce((sum, value) => sum + value, 0) / times.length
+    );
+
+    gameArea.className = "finished";
+    message.textContent = "COMPLETE!";
+    subMessage.textContent = "5 ROUNDS FINISHED";
+
+    resultTime.textContent = average + " ms";
+    resultDetail.textContent = "BEST: " + Math.min(...times) + " ms";
+
+    startButton.textContent = "PLAY AGAIN";
+    startButton.style.display = "inline-block";
+}
+
+function updateHistory() {
+    historyList.innerHTML = "";
+
+    for (let i = 0; i < 5; i++) {
+        const item = document.createElement("div");
+        item.className = "history-item";
+
+        const value = times[i] !== undefined ? times[i] + " ms" : "---";
+
+        item.innerHTML = `
+            <small>ROUND ${i + 1}</small>
+            ${value}
+        `;
+
+        historyList.appendChild(item);
+    }
+}
+
+gameArea.addEventListener("pointerdown", handleClick);
+</script>
+
+</body>
+</html>
