@@ -1,0 +1,841 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PERSONALITY TEST | ONUMA KANATA</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 50% 20%, #10264a 0%, transparent 45%),
+        #030713;
+    color: white;
+    font-family: Arial, "Noto Sans JP", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 30px 15px;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(0, 195, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 195, 255, 0.025) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    max-width: 760px;
+    text-align: center;
+    padding: 45px 30px;
+    border: 1px solid rgba(0, 195, 255, 0.25);
+    background: rgba(5, 14, 32, 0.85);
+    box-shadow: 0 0 50px rgba(0, 150, 255, 0.08);
+    border-radius: 15px;
+}
+
+.sub-title {
+    color: #00c8ff;
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: clamp(35px, 7vw, 65px);
+    letter-spacing: 3px;
+    text-shadow: 0 0 20px #00aaff;
+    margin-bottom: 20px;
+}
+
+.description {
+    color: #aab7cc;
+    line-height: 2;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+button {
+    font-family: inherit;
+}
+
+.primary-btn {
+    padding: 16px 55px;
+    background: transparent;
+    border: 1px solid #00c8ff;
+    color: #00c8ff;
+    font-size: 15px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.primary-btn:hover {
+    background: #00c8ff;
+    color: #030713;
+    box-shadow: 0 0 25px #00c8ff;
+    transform: translateY(-3px);
+}
+
+.back-btn {
+    display: block;
+    margin-top: 35px;
+    color: #8493aa;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    color: #00c8ff;
+}
+
+.screen {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 診断画面 */
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    color: #8ea4c2;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 5px;
+    background: #17243b;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 35px;
+}
+
+.progress-fill {
+    width: 10%;
+    height: 100%;
+    background: #00c8ff;
+    box-shadow: 0 0 12px #00c8ff;
+    transition: width 0.3s;
+}
+
+.question-label {
+    color: #00c8ff;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.question {
+    font-size: clamp(19px, 4vw, 26px);
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.answer-btn {
+    min-height: 75px;
+    padding: 15px;
+    background: rgba(13, 32, 58, 0.8);
+    border: 1px solid rgba(0, 195, 255, 0.25);
+    border-radius: 8px;
+    color: #dceaff;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.answer-btn:hover {
+    border-color: #00c8ff;
+    background: rgba(0, 150, 255, 0.15);
+    color: #00c8ff;
+    transform: translateY(-3px);
+    box-shadow: 0 0 15px rgba(0, 195, 255, 0.15);
+}
+
+/* 結果画面 */
+
+.result-label {
+    color: #00c8ff;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.result-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 15px #00bfff);
+}
+
+.result-type {
+    font-size: clamp(35px, 8vw, 55px);
+    color: #00c8ff;
+    letter-spacing: 3px;
+    text-shadow: 0 0 20px #00bfff;
+    margin-bottom: 10px;
+}
+
+.result-jp {
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.result-catch {
+    color: #aab7cc;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.result-description {
+    text-align: left;
+    line-height: 2;
+    color: #c0cce0;
+    font-size: 14px;
+    background: rgba(0, 195, 255, 0.05);
+    border: 1px solid rgba(0, 195, 255, 0.15);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 25px;
+}
+
+.result-description h3 {
+    color: #00c8ff;
+    font-size: 14px;
+    margin-bottom: 8px;
+    margin-top: 15px;
+}
+
+.result-description h3:first-child {
+    margin-top: 0;
+}
+
+.stats-title {
+    color: #00c8ff;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.stat {
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+.stat-header {
+    display: flex;
+    justify-content: space-between;
+    color: #c4d3e8;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.stat-bar {
+    height: 7px;
+    background: #18263d;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.stat-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #007bff, #00e5ff);
+    border-radius: 10px;
+    box-shadow: 0 0 10px #00c8ff;
+    transition: width 1s ease;
+}
+
+.result-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.result-buttons button {
+    padding: 13px 25px;
+    font-size: 12px;
+}
+
+.secondary-btn {
+    background: transparent;
+    border: 1px solid #536780;
+    color: #b6c6db;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.secondary-btn:hover {
+    border-color: #00c8ff;
+    color: #00c8ff;
+}
+
+@media (max-width: 550px) {
+    .container {
+        padding: 35px 18px;
+    }
+
+    .answers {
+        grid-template-columns: 1fr;
+    }
+
+    .answer-btn {
+        min-height: 60px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- START画面 -->
+    <section id="startScreen" class="screen active">
+
+        <p class="sub-title">DISCOVER YOURSELF</p>
+
+        <h1>PERSONALITY<br>TEST</h1>
+
+        <p class="description">
+            あなたの選択から、隠れた性格タイプを診断。<br>
+            10個の質問に直感で答えて、<br>
+            あなたの本当のタイプを見つけよう。
+        </p>
+
+        <button class="primary-btn" onclick="startTest()">
+            START TEST
+        </button>
+
+        <a href="index.html" class="back-btn">
+            ← BACK TO HOME
+        </a>
+
+    </section>
+
+    <!-- 診断画面 -->
+    <section id="quizScreen" class="screen">
+
+        <p class="sub-title">PERSONALITY ANALYSIS</p>
+
+        <div class="progress-info">
+            <span id="questionNumber">QUESTION 01 / 10</span>
+            <span id="progressPercent">10%</span>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <p class="question-label">CHOOSE YOUR ANSWER</p>
+
+        <h2 class="question" id="questionText"></h2>
+
+        <div class="answers" id="answerArea"></div>
+
+    </section>
+
+    <!-- 結果画面 -->
+    <section id="resultScreen" class="screen">
+
+        <p class="result-label">YOUR PERSONALITY TYPE</p>
+
+        <div class="result-icon" id="resultIcon"></div>
+
+        <h2 class="result-type" id="resultType"></h2>
+
+        <p class="result-jp" id="resultJp"></p>
+
+        <p class="result-catch" id="resultCatch"></p>
+
+        <div class="result-description" id="resultDescription"></div>
+
+        <p class="stats-title">YOUR PERSONALITY STATS</p>
+
+        <div id="statsArea"></div>
+
+        <div class="result-buttons">
+
+            <button class="primary-btn" onclick="retryTest()">
+                RETRY
+            </button>
+
+            <button class="secondary-btn" onclick="goHome()">
+                BACK TO HOME
+            </button>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+
+// =====================================
+// 診断の質問データ
+// =====================================
+
+const questions = [
+
+    {
+        text: "初めての環境に入ったとき、あなたは？",
+        answers: [
+            { text: "自分から積極的に話しかける", type: "leader" },
+            { text: "まず周囲の状況を観察する", type: "strategist" },
+            { text: "周りの人に合わせて行動する", type: "supporter" },
+            { text: "面白そうなことを探しに行く", type: "challenger" }
+        ]
+    },
+
+    {
+        text: "グループで何かをするとき、あなたの役割は？",
+        answers: [
+            { text: "全体をまとめて引っ張る", type: "leader" },
+            { text: "計画や作戦を考える", type: "strategist" },
+            { text: "困っている人をサポートする", type: "supporter" },
+            { text: "新しいアイデアを出す", type: "challenger" }
+        ]
+    },
+
+    {
+        text: "大きな問題が発生したら？",
+        answers: [
+            { text: "すぐに行動して解決を目指す", type: "leader" },
+            { text: "原因を分析して対策を考える", type: "strategist" },
+            { text: "周りと協力して解決する", type: "supporter" },
+            { text: "今までにない方法を試す", type: "challenger" }
+        ]
+    },
+
+    {
+        text: "休日の過ごし方で近いものは？",
+        answers: [
+            { text: "友人と予定を立てて楽しむ", type: "leader" },
+            { text: "自分の時間をゆっくり楽しむ", type: "strategist" },
+            { text: "大切な人と一緒に過ごす", type: "supporter" },
+            { text: "思いつきで新しい場所へ行く", type: "challenger" }
+        ]
+    },
+
+    {
+        text: "あなたが一番大切にしているものは？",
+        answers: [
+            { text: "目標を達成すること", type: "leader" },
+            { text: "納得できる答えを見つけること", type: "strategist" },
+            { text: "人との信頼関係", type: "supporter" },
+            { text: "自由と新しい経験", type: "challenger" }
+        ]
+    },
+
+    {
+        text: "何かに挑戦するとき、あなたは？",
+        answers: [
+            { text: "まず行動して経験を積む", type: "leader" },
+            { text: "成功する方法を考えてから始める", type: "strategist" },
+            { text: "仲間と一緒に取り組む", type: "supporter" },
+            { text: "とりあえずやってみる", type: "challenger" }
+        ]
+    },
+
+    {
+        text: "友人から相談されたときは？",
+        answers: [
+            { text: "具体的な解決策を提案する", type: "leader" },
+            { text: "話を整理して原因を考える", type: "strategist" },
+            { text: "まず相手の気持ちに寄り添う", type: "supporter" },
+            { text: "違う視点からアドバイスする", type: "challenger" }
+        ]
+    },
+
+    {
+        text: "突然予定が変更になったら？",
+        answers: [
+            { text: "すぐに新しい予定を決める", type: "leader" },
+            { text: "変更の理由や影響を考える", type: "strategist" },
+            { text: "周りの希望に合わせる", type: "supporter" },
+            { text: "むしろ新しい展開を楽しむ", type: "challenger" }
+        ]
+    },
+
+    {
+        text: "周りの人から言われることが多いのは？",
+        answers: [
+            { text: "頼りになる・行動力がある", type: "leader" },
+            { text: "冷静・頭の回転が速い", type: "strategist" },
+            { text: "優しい・話しやすい", type: "supporter" },
+            { text: "個性的・発想が面白い", type: "challenger" }
+        ]
+    },
+
+    {
+        text: "将来の自分に一番近いイメージは？",
+        answers: [
+            { text: "多くの人を導く存在", type: "leader" },
+            { text: "専門性を極めた存在", type: "strategist" },
+            { text: "周囲から信頼される存在", type: "supporter" },
+            { text: "自分だけの道を切り開く存在", type: "challenger" }
+        ]
+    }
+
+];
+
+// =====================================
+// 診断結果データ
+// =====================================
+
+const personalities = {
+
+    leader: {
+        icon: "👑",
+        name: "LEADER",
+        jp: "リーダータイプ",
+        catch: "自ら道を切り開き、周囲を導く行動派。",
+        description: `
+            <h3>YOUR PERSONALITY</h3>
+            あなたは目標に向かって積極的に行動できるタイプ。
+            自分の意思を持ち、周囲を巻き込みながら前に進む力があります。
+            困難な状況でも先頭に立って挑戦できることが大きな魅力です。
+
+            <h3>YOUR STRENGTH</h3>
+            行動力・決断力・責任感に優れています。
+            周囲から頼られる場面も多いでしょう。
+
+            <h3>YOUR CHALLENGE</h3>
+            自分だけで抱え込まず、周りの意見を取り入れることも大切です。
+        `,
+        stats: {
+            "行動力": 95,
+            "分析力": 65,
+            "協調性": 70,
+            "挑戦心": 85
+        }
+    },
+
+    strategist: {
+        icon: "🧠",
+        name: "STRATEGIST",
+        jp: "戦略家タイプ",
+        catch: "冷静な分析と判断で、最善の道を見つける思考派。",
+        description: `
+            <h3>YOUR PERSONALITY</h3>
+            あなたは物事を深く考え、状況を冷静に判断できるタイプ。
+            感情だけで動くのではなく、情報を整理して納得できる答えを探します。
+            計画性と観察力があなたの大きな武器です。
+
+            <h3>YOUR STRENGTH</h3>
+            分析力・論理的思考・計画性に優れています。
+            複雑な問題を整理することが得意です。
+
+            <h3>YOUR CHALLENGE</h3>
+            考えすぎて行動が遅くならないよう、小さな一歩を踏み出してみましょう。
+        `,
+        stats: {
+            "行動力": 65,
+            "分析力": 95,
+            "協調性": 70,
+            "挑戦心": 65
+        }
+    },
+
+    supporter: {
+        icon: "🤝",
+        name: "SUPPORTER",
+        jp: "サポータータイプ",
+        catch: "人とのつながりを大切にし、周囲を支える協力派。",
+        description: `
+            <h3>YOUR PERSONALITY</h3>
+            あなたは相手の気持ちを考え、周囲との調和を大切にできるタイプ。
+            人の変化に気づき、自然にサポートできる優しさを持っています。
+            チームに安心感を与える存在です。
+
+            <h3>YOUR STRENGTH</h3>
+            協調性・共感力・コミュニケーション能力に優れています。
+            人と信頼関係を築くことが得意です。
+
+            <h3>YOUR CHALLENGE</h3>
+            周りを優先しすぎず、自分の意見や希望も大切にしましょう。
+        `,
+        stats: {
+            "行動力": 70,
+            "分析力": 65,
+            "協調性": 95,
+            "挑戦心": 65
+        }
+    },
+
+    challenger: {
+        icon: "⚡",
+        name: "CHALLENGER",
+        jp: "チャレンジャータイプ",
+        catch: "好奇心と自由な発想で、新しい可能性を探す冒険派。",
+        description: `
+            <h3>YOUR PERSONALITY</h3>
+            あなたは新しいことに興味を持ち、変化を楽しめるタイプ。
+            決められた道だけでなく、自分なりの方法を見つけることが好きです。
+            独自の発想で周囲に刺激を与えます。
+
+            <h3>YOUR STRENGTH</h3>
+            好奇心・発想力・挑戦心に優れています。
+            新しい環境にも柔軟に対応できます。
+
+            <h3>YOUR CHALLENGE</h3>
+            興味が移りやすいときは、一つのことを最後までやり切る意識を持つとさらに成長できます。
+        `,
+        stats: {
+            "行動力": 85,
+            "分析力": 65,
+            "協調性": 65,
+            "挑戦心": 95
+        }
+    }
+
+};
+
+// =====================================
+// 診断処理
+// =====================================
+
+let currentQuestion = 0;
+
+let scores = {
+    leader: 0,
+    strategist: 0,
+    supporter: 0,
+    challenger: 0
+};
+
+let finalType = "";
+
+function showScreen(screenId) {
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(screenId).classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+// =====================================
+// 診断スタート・リセット
+// =====================================
+
+function startTest() {
+
+    currentQuestion = 0;
+
+    scores = {
+        leader: 0,
+        strategist: 0,
+        supporter: 0,
+        challenger: 0
+    };
+
+    finalType = "";
+
+    showScreen("quizScreen");
+
+    showQuestion();
+
+}
+
+// =====================================
+// 質問表示
+// =====================================
+
+function showQuestion() {
+
+    const question = questions[currentQuestion];
+
+    const number = currentQuestion + 1;
+
+    const percent = Math.round(number / questions.length * 100);
+
+    document.getElementById("questionNumber").textContent =
+        `QUESTION ${String(number).padStart(2, "0")} / 10`;
+
+    document.getElementById("progressPercent").textContent =
+        percent + "%";
+
+    document.getElementById("progressFill").style.width =
+        percent + "%";
+
+    document.getElementById("questionText").textContent =
+        question.text;
+
+    const answerArea = document.getElementById("answerArea");
+
+    answerArea.innerHTML = "";
+
+    question.answers.forEach(answer => {
+
+        const button = document.createElement("button");
+
+        button.className = "answer-btn";
+
+        button.textContent = answer.text;
+
+        button.onclick = () => selectAnswer(answer.type);
+
+        answerArea.appendChild(button);
+
+    });
+
+}
+
+// =====================================
+// 回答処理
+// =====================================
+
+function selectAnswer(type) {
+
+    scores[type]++;
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+
+        showQuestion();
+
+    } else {
+
+        showResult();
+
+    }
+
+}
+
+// =====================================
+// 結果判定・表示
+// =====================================
+
+function showResult() {
+
+    const highestScore = Math.max(...Object.values(scores));
+
+    const candidates = Object.keys(scores).filter(type => {
+        return scores[type] === highestScore;
+    });
+
+    finalType = candidates[
+        Math.floor(Math.random() * candidates.length)
+    ];
+
+    const result = personalities[finalType];
+
+    document.getElementById("resultIcon").textContent =
+        result.icon;
+
+    document.getElementById("resultType").textContent =
+        result.name;
+
+    document.getElementById("resultJp").textContent =
+        result.jp;
+
+    document.getElementById("resultCatch").textContent =
+        result.catch;
+
+    document.getElementById("resultDescription").innerHTML =
+        result.description;
+
+    const statsArea = document.getElementById("statsArea");
+
+    statsArea.innerHTML = "";
+
+    Object.entries(result.stats).forEach(([name, value]) => {
+
+        const stat = document.createElement("div");
+
+        stat.className = "stat";
+
+        stat.innerHTML = `
+            <div class="stat-header">
+                <span>${name}</span>
+                <span>${value}%</span>
+            </div>
+
+            <div class="stat-bar">
+                <div class="stat-fill" style="width:0%"></div>
+            </div>
+        `;
+
+        statsArea.appendChild(stat);
+
+        setTimeout(() => {
+            stat.querySelector(".stat-fill").style.width = value + "%";
+        }, 100);
+
+    });
+
+    showScreen("resultScreen");
+
+}
+
+// =====================================
+// RETRYボタン
+// =====================================
+
+function retryTest() {
+    startTest();
+}
+
+// =====================================
+// BACK TO HOMEボタン
+// =====================================
+
+function goHome() {
+    location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>
