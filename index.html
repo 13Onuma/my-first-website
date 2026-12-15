@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 
@@ -586,7 +587,6 @@
 
         /* PAGE FADE IN */
 
-
         @keyframes pageFadeIn {
             from {
                 opacity: 0;
@@ -682,18 +682,19 @@
 
         /* DIGITAL CLOCK */
 
-       .digital-clock {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    text-align: center;
-    padding: 10px 18px;
-    border: 1px solid #38bdf855;
-    border-radius: 8px;
-    background: #07152acc;
-    box-shadow: 0 0 15px #0284c755;
-}
+        .digital-clock {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            padding: 10px 18px;
+            border: 1px solid #38bdf855;
+            border-radius: 8px;
+            background: #07152acc;
+            box-shadow: 0 0 15px #0284c755;
+        }
+
         #clock-time {
             color: #38bdf8;
             font-size: 25px;
@@ -727,128 +728,133 @@
             }
         }
 
-/* NEON DODGE SECTION */
+        /* GAME SELECT */
 
-/* GAME SELECT */
+        .game-list {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
 
-.game-list {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 30px;
-    max-width: 900px;
-    margin: 0 auto;
-}
+        .game-item {
+            padding: 35px 20px;
+            background: #101a35dd;
+            border: 1px solid #1e4770;
+            border-radius: 12px;
+            transition: .3s;
+        }
 
-.game-item {
-    padding: 35px 20px;
-    background: #101a35dd;
-    border: 1px solid #1e4770;
-    border-radius: 12px;
-    transition: .3s;
-}
+        .game-item:hover {
+            transform: translateY(-8px);
+            border-color: #00eaff;
+            box-shadow: 0 0 30px #00eaff44;
+        }
 
-.game-item:hover {
-    transform: translateY(-8px);
-    border-color: #00eaff;
-    box-shadow: 0 0 30px #00eaff44;
-}
+        .game-item .game-title {
+            font-size: clamp(20px, 2.5vw, 30px);
+            letter-spacing: 3px;
+            margin: 25px 0;
+        }
 
-.game-item .game-title {
-    font-size: 30px;
-    letter-spacing: 4px;
-    margin: 25px 0;
-}
+        .game-item p {
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.8;
+            min-height: 48px;
+            margin-bottom: 25px;
+        }
 
-.game-item p {
-    color: #94a3b8;
-    font-size: 13px;
-    margin-bottom: 25px;
-}
+        .game-section {
+            text-align: center;
+            padding: 110px 10%;
+            margin: 30px 0;
+            background: linear-gradient(180deg, transparent, #06204488, transparent);
+            border-top: 1px solid #38bdf833;
+            border-bottom: 1px solid #38bdf833;
+        }
 
-@media (max-width: 700px) {
-    .game-list {
-        grid-template-columns: 1fr;
-    }
-}
+        .game-sub {
+            color: #38bdf8;
+            font-size: 12px;
+            letter-spacing: 6px;
+            margin-bottom: 20px;
+        }
 
-.game-section {
-    text-align: center;
-    padding: 110px 10%;
-    margin: 30px 0;
-    background: linear-gradient(180deg, transparent, #06204488, transparent);
-    border-top: 1px solid #38bdf833;
-    border-bottom: 1px solid #38bdf833;
-}
+        .game-section h2 {
+            font-size: clamp(35px, 6vw, 65px);
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
 
-.game-sub {
-    color: #38bdf8;
-    font-size: 12px;
-    letter-spacing: 6px;
-    margin-bottom: 20px;
-}
+        .game-section h2 span {
+            color: #38bdf8;
+            text-shadow: 0 0 20px #0ea5e9;
+        }
 
-.game-section h2 {
-    font-size: clamp(35px, 6vw, 65px);
-    letter-spacing: 4px;
-    margin-bottom: 20px;
-}
+        .game-description {
+            color: #94a3b8;
+            line-height: 2;
+            margin-bottom: 30px;
+        }
 
-.game-section h2 span {
-    color: #38bdf8;
-    text-shadow: 0 0 20px #0ea5e9;
-}
+        .game-title {
+            font-size: clamp(25px, 5vw, 45px);
+            font-weight: bold;
+            letter-spacing: 8px;
+            color: #00eaff;
+            text-shadow: 0 0 15px #00eaff, 0 0 35px #008cff;
+            margin-bottom: 35px;
+        }
 
-.game-description {
-    color: #94a3b8;
-    line-height: 2;
-    margin-bottom: 30px;
-}
+        .game-button {
+            display: inline-block;
+            padding: 18px 25px;
+            border: 1px solid #00eaff;
+            border-radius: 5px;
+            color: #00eaff;
+            text-decoration: none;
+            font-weight: bold;
+            letter-spacing: 2px;
+            background: #0284c722;
+            box-shadow: 0 0 20px #00eaff55;
+            transition: .3s;
+        }
 
-.game-title {
-    font-size: clamp(25px, 5vw, 45px);
-    font-weight: bold;
-    letter-spacing: 8px;
-    color: #00eaff;
-    text-shadow: 0 0 15px #00eaff, 0 0 35px #008cff;
-    margin-bottom: 35px;
-}
+        .game-button:hover {
+            background: #0284c7;
+            color: white;
+            box-shadow: 0 0 35px #00eaff;
+            transform: translateY(-5px);
+        }
 
-.game-button {
-    display: inline-block;
-    padding: 18px 55px;
-    border: 1px solid #00eaff;
-    border-radius: 5px;
-    color: #00eaff;
-    text-decoration: none;
-    font-weight: bold;
-    letter-spacing: 4px;
-    background: #0284c722;
-    box-shadow: 0 0 20px #00eaff55;
-    transition: .3s;
-}
+        .game-button span {
+            margin-left: 10px;
+        }
 
-.game-button:hover {
-    background: #0284c7;
-    color: white;
-    box-shadow: 0 0 35px #00eaff;
-    transform: translateY(-5px);
-}
+        .game-note {
+            color: #475569;
+            font-size: 10px;
+            letter-spacing: 5px;
+            margin-top: 25px;
+        }
 
-.game-button span {
-    margin-left: 15px;
-}
+        @media (max-width: 700px) {
+            .game-list {
+                grid-template-columns: 1fr;
+            }
 
-.game-note {
-    color: #475569;
-    font-size: 10px;
-    letter-spacing: 5px;
-    margin-top: 25px;
-}
+            .game-item .game-title {
+                font-size: 30px;
+            }
+        }
 
     </style>
 </head>
 
 <body>
+
     <!-- LOADING SCREEN -->
     <div class="loading-screen">
         <div class="loading-content">
@@ -860,8 +866,8 @@
             <p class="loading-text">INITIALIZING...</p>
         </div>
     </div>
-    <!-- BACKGROUND -->
 
+    <!-- BACKGROUND -->
     <div class="future-background">
         <div class="grid-background"></div>
         <div class="light-orb orb1"></div>
@@ -871,12 +877,14 @@
 
     <header>
         <div class="logo">ONUMA KANATA</div>
+
         <nav>
             <a href="#about">ABOUT</a>
             <a href="#hobby">HOBBY</a>
             <a href="#career">CAREER</a>
             <a href="#sns">SNS</a>
         </nav>
+
         <!-- DIGITAL CLOCK -->
         <div class="digital-clock">
             <div id="clock-time">00:00:00</div>
@@ -886,27 +894,37 @@
 
     <main>
         <div class="hero">
+
             <div class="hero-text">
                 <p class="tag">WELCOME TO MY PORTFOLIO</p>
+
                 <h1>HELLO,<br>I'M <span>ONUMA.</span></h1>
+
                 <p class="description">
                     未来を創るエンジニアを目指して。<br>
                     Technology, Creativity & Challenge.
                 </p>
-                <a href="#about" class="button">EXPLORE MY WORLD →</a>
+
+                <a href="#about" class="button">
+                    EXPLORE MY WORLD →
+                </a>
             </div>
 
             <div class="profile-area">
-                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgvp55UmaxLv-21rrgu8mwRs-TSW19aWL39UWr_bDTpRbXvszpUIGj_TceIhOy529RDQ6i1yfjJPMoNTmkBAkkBkoed9pEVedTG9LouftQxwEnYUnNoWW-1Y-UtyHeYBZhX0I9bE4yXDwk/s400/syokuji_imotare_man.png"
+                <img
+                    src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgvp55UmaxLv-21rrgu8mwRs-TSW19aWL39UWr_bDTpRbXvszpUIGj_TceIhOy529RDQ6i1yfjJPMoNTmkBAkkBkoed9pEVedTG9LouftQxwEnYUnNoWW-1Y-UtyHeYBZhX0I9bE4yXDwk/s400/syokuji_imotare_man.png"
                     alt="プロフィール写真"
                     onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#075985,#2563eb,#050816)';">
             </div>
+
         </div>
     </main>
 
+    <!-- ABOUT -->
     <section id="about" class="reveal">
         <h2 class="section-title">ABOUT ME</h2>
         <p class="section-sub">WHO I AM</p>
+
         <p class="about-text">
             はじめまして、大沼 佳那太です。<br>
             新しい技術を学び、自分の可能性を広げることが好きです。<br>
@@ -914,11 +932,13 @@
         </p>
     </section>
 
+    <!-- HOBBIES -->
     <section id="hobby">
         <h2 class="section-title reveal">MY HOBBIES</h2>
         <p class="section-sub reveal">WHAT I LOVE</p>
 
         <div class="cards">
+
             <a href="football.html" class="card-link">
                 <div class="card card-reveal">
                     <div class="card-icon">⚽</div>
@@ -942,14 +962,17 @@
                     <p>いろいろなラーメンを食べ歩くのが好き。お気に入りのお店を探すのが楽しみです。</p>
                 </div>
             </a>
+
         </div>
     </section>
 
+    <!-- CAREER -->
     <section id="career">
         <h2 class="section-title reveal">MY JOURNEY</h2>
         <p class="section-sub reveal">GROWTH & CHALLENGE</p>
 
         <div class="cards">
+
             <div class="card card-reveal">
                 <div class="card-icon">⚽</div>
                 <h3>FOOTBALL</h3>
@@ -967,9 +990,11 @@
                 <h3>FUTURE</h3>
                 <p>技術力と人間力を磨き、信頼されるエンジニアを目指します。</p>
             </div>
+
         </div>
     </section>
 
+    <!-- SNS -->
     <section id="sns">
         <h2 class="section-title reveal">CONNECT WITH ME</h2>
         <p class="section-sub reveal">SOCIAL MEDIA</p>
@@ -981,53 +1006,71 @@
         </div>
     </section>
 
-    
-<!-- GAME SELECT -->
-<section id="game-section" class="game-section reveal">
+    <!-- GAME SELECT -->
+    <section id="game-section" class="game-section reveal">
 
-    <p class="game-sub">SPECIAL CONTENT</p>
-    <h2>READY TO <span>PLAY?</span></h2>
+        <p class="game-sub">SPECIAL CONTENT</p>
 
-    <p class="game-description">
-        自分だけのミニゲームに挑戦。<br>
-        好きなゲームを選んでプレイしよう！
-    </p>
+        <h2>READY TO <span>PLAY?</span></h2>
 
-    <div class="game-list">
+        <p class="game-description">
+            自分だけのミニゲームや性格診断に挑戦。<br>
+            好きなコンテンツを選んで楽しもう！
+        </p>
 
-        <!-- NEON DODGE -->
-        <div class="game-item">
-            <div class="game-title">NEON DODGE</div>
-            <p>障害物を避けて最高スコアを目指せ！</p>
+        <div class="game-list">
 
-            <a href="game.html" class="game-button">
-                PLAY GAME <span>→</span>
-            </a>
+            <!-- NEON DODGE -->
+            <div class="game-item">
+                <div class="game-title">NEON DODGE</div>
+
+                <p>
+                    障害物を避けて最高スコアを目指せ！
+                </p>
+
+                <a href="game.html" class="game-button">
+                    PLAY GAME <span>→</span>
+                </a>
+            </div>
+
+            <!-- NEON 2048 -->
+            <div class="game-item">
+                <div class="game-title">NEON 2048</div>
+
+                <p>
+                    数字を合体させて2048を目指せ！
+                </p>
+
+                <a href="2048.html" class="game-button">
+                    PLAY GAME <span>→</span>
+                </a>
+            </div>
+
+            <!-- PERSONALITY TEST -->
+            <div class="game-item">
+                <div class="game-title">PERSONALITY</div>
+
+                <p>
+                    10個の質問に答えて、自分の性格タイプを診断しよう！
+                </p>
+
+                <a href="personality.html" class="game-button">
+                    START TEST <span>→</span>
+                </a>
+            </div>
+
         </div>
 
-        <!-- NEON 2048 -->
-        <div class="game-item">
-            <div class="game-title">NEON 2048</div>
-            <p>数字を合体させて2048を目指せ！</p>
+        <p class="game-note">CHOOSE YOUR CONTENT</p>
 
-            <a href="2048.html" class="game-button">
-                PLAY GAME <span>→</span>
-            </a>
-        </div>
+    </section>
 
-    </div>
-
-    <p class="game-note">CHOOSE YOUR GAME</p>
-
-</section>
-
-
+    <!-- FOOTER -->
     <footer>
         © 2026 13ONUMA. ALL RIGHTS RESERVED.
     </footer>
 
     <!-- CURSOR -->
-
     <div class="mouse-glow"></div>
 
     <div class="cursor-ring">
@@ -1054,12 +1097,14 @@
             observer.observe(element);
         });
 
+
         /* BACKGROUND PARTICLES */
 
         const particleArea = document.querySelector(".particles");
 
         for (let i = 0; i < 35; i++) {
             const particle = document.createElement("div");
+
             particle.className = "background-particle";
 
             particle.style.left = Math.random() * 100 + "%";
@@ -1070,29 +1115,35 @@
             particleArea.appendChild(particle);
         }
 
+
         /* CURSOR */
 
         const ring = document.querySelector(".cursor-ring");
         const glow = document.querySelector(".mouse-glow");
 
         document.addEventListener("mousemove", (e) => {
+
             ring.style.left = e.clientX + "px";
             ring.style.top = e.clientY + "px";
 
             glow.style.left = e.clientX + "px";
             glow.style.top = e.clientY + "px";
+
         });
+
 
         /* CURSOR PARTICLES */
 
         let particleCounter = 0;
 
         document.addEventListener("mousemove", (e) => {
+
             particleCounter++;
 
             if (particleCounter % 2 !== 0) return;
 
             const particle = document.createElement("div");
+
             particle.className = "cursor-particle";
 
             particle.style.left =
@@ -1104,15 +1155,18 @@
             document.body.appendChild(particle);
 
             setTimeout(() => particle.remove(), 650);
+
         });
+
 
         /* HOVER CURSOR */
 
         const hoverTargets = document.querySelectorAll(
-            "a, button, .card, .profile-area"
+            "a, button, .card, .profile-area, .game-item"
         );
 
         hoverTargets.forEach(target => {
+
             target.addEventListener("mouseenter", () => {
                 ring.classList.add("hover");
             });
@@ -1120,14 +1174,18 @@
             target.addEventListener("mouseleave", () => {
                 ring.classList.remove("hover");
             });
+
         });
+
 
         /* 3D CARD EFFECT */
 
         const cards = document.querySelectorAll(".card");
 
         cards.forEach(card => {
+
             card.addEventListener("mousemove", (e) => {
+
                 const rect = card.getBoundingClientRect();
 
                 const x = e.clientX - rect.left;
@@ -1141,38 +1199,46 @@
 
                 card.style.transform =
                     `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+
             });
 
             card.addEventListener("mouseleave", () => {
+
                 card.style.transform =
                     "perspective(1000px) rotateX(0) rotateY(0)";
+
             });
+
         });
+
+
         /* LOADING SCREEN */
 
-const loadingScreen = document.querySelector(".loading-screen");
+        const loadingScreen = document.querySelector(".loading-screen");
 
-if (sessionStorage.getItem("hasVisitedHome")) {
+        if (sessionStorage.getItem("hasVisitedHome")) {
 
-    // 2回目以降は表示しない
-    loadingScreen.classList.add("hide");
-
-} else {
-
-    // 初回訪問を記録
-    sessionStorage.setItem("hasVisitedHome", "true");
-
-    // 初回だけローディングを表示
-    window.addEventListener("load", () => {
-        setTimeout(() => {
             loadingScreen.classList.add("hide");
-        }, 2000);
-    });
 
-}
+        } else {
+
+            sessionStorage.setItem("hasVisitedHome", "true");
+
+            window.addEventListener("load", () => {
+
+                setTimeout(() => {
+                    loadingScreen.classList.add("hide");
+                }, 2000);
+
+            });
+
+        }
+
+
         /* DIGITAL CLOCK */
 
         function updateClock() {
+
             const now = new Date();
 
             const hours = String(now.getHours()).padStart(2, "0");
@@ -1188,10 +1254,13 @@ if (sessionStorage.getItem("hasVisitedHome")) {
 
             document.getElementById("clock-date").textContent =
                 `${year}.${month}.${day}`;
+
         }
 
         updateClock();
+
         setInterval(updateClock, 1000);
+
     </script>
 
 </body>
