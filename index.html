@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Portfolio</title>
+<title>13ONUMA | Portfolio</title>
 
 <style>
 * {
@@ -18,154 +18,262 @@ html {
 }
 
 body {
-    background: #071426;
-    color: #eaf3ff;
-    font-family: Arial, sans-serif;
-    line-height: 1.7;
+    background: #050816;
+    color: #fff;
+    font-family: Arial, "Noto Sans JP", sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 30%, #0755ff22, transparent 35%),
+        radial-gradient(circle at 80% 70%, #00d9ff18, transparent 35%);
+    pointer-events: none;
+    z-index: -1;
 }
 
 header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 22px 8%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 24px 8%;
-    border-bottom: 1px solid #1c3555;
+    background: #050816cc;
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #38bdf833;
+    z-index: 10;
 }
 
 .logo {
-    color: #42baff;
-    font-size: 22px;
+    font-size: 23px;
     font-weight: bold;
+    color: #38bdf8;
     letter-spacing: 3px;
 }
 
 nav a {
-    color: #b8cce3;
+    color: #cbd5e1;
     text-decoration: none;
-    margin-left: 24px;
+    margin-left: 25px;
     font-size: 13px;
+    transition: .3s;
 }
 
 nav a:hover {
-    color: #42baff;
+    color: #38bdf8;
 }
 
 .hero {
-    min-height: 75vh;
+    min-height: 100vh;
+    padding: 140px 10% 80px;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 80px 12%;
-    background:
-        radial-gradient(circle at 80% 40%, #123b68 0%, transparent 35%);
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.hero-text {
+    max-width: 600px;
+    animation: slideIn 1s ease;
 }
 
 .tag {
-    color: #42baff;
-    letter-spacing: 4px;
+    color: #38bdf8;
+    letter-spacing: 5px;
     font-size: 13px;
+    margin-bottom: 25px;
 }
 
 h1 {
-    font-size: clamp(42px, 8vw, 76px);
-    line-height: 1.15;
-    margin: 20px 0;
+    font-size: clamp(48px, 8vw, 90px);
+    line-height: 1.1;
+    margin-bottom: 25px;
 }
 
 h1 span {
-    color: #42baff;
+    color: #38bdf8;
+    text-shadow: 0 0 25px #0ea5e9;
 }
 
-.hero p {
-    color: #a8bdd5;
-    max-width: 500px;
+.description {
+    color: #94a3b8;
+    line-height: 2;
+    font-size: 16px;
+    margin-bottom: 35px;
 }
 
 .button {
     display: inline-block;
-    margin-top: 30px;
-    padding: 12px 28px;
-    border: 1px solid #42baff;
-    border-radius: 5px;
-    color: #42baff;
+    padding: 15px 30px;
+    border: 1px solid #38bdf8;
+    color: #38bdf8;
     text-decoration: none;
-    width: fit-content;
-    transition: 0.3s;
+    border-radius: 5px;
+    transition: .3s;
 }
 
 .button:hover {
-    background: #42baff;
-    color: #071426;
+    background: #0284c7;
+    color: white;
+    box-shadow: 0 0 30px #0ea5e9;
+}
+
+.profile-area {
+    width: 280px;
+    height: 280px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 2px solid #38bdf8;
+    padding: 8px;
+    box-shadow: 0 0 35px #0284c7aa;
+    animation: floating 4s ease-in-out infinite;
+}
+
+.profile-area img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
 }
 
 section {
-    padding: 80px 12%;
+    padding: 100px 10%;
 }
 
 .section-title {
-    color: #42baff;
-    letter-spacing: 3px;
-    font-size: 13px;
+    font-size: 34px;
+    color: #38bdf8;
+    margin-bottom: 15px;
 }
 
-h2 {
-    font-size: 32px;
-    margin: 10px 0 30px;
+.section-sub {
+    color: #64748b;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 40px;
+}
+
+.about-text {
+    color: #cbd5e1;
+    line-height: 2.2;
+    max-width: 750px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
 }
 
 .card {
-    background: #10243c;
-    border: 1px solid #1c4267;
-    border-radius: 12px;
+    background: #101a35cc;
+    border: 1px solid #1e4770;
     padding: 30px;
-    margin-top: 20px;
+    border-radius: 12px;
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: #38bdf8;
+    box-shadow: 0 0 25px #0284c744;
+}
+
+.card-icon {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    color: #38bdf8;
+    margin-bottom: 15px;
 }
 
 .card p {
-    color: #b8cce3;
+    color: #94a3b8;
+    line-height: 1.8;
+    font-size: 14px;
 }
 
-.skills {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+.socials {
+    display: flex;
     gap: 15px;
+    flex-wrap: wrap;
 }
 
-.skill {
-    padding: 22px;
-    text-align: center;
-    background: #10243c;
-    border: 1px solid #1c4267;
-    border-radius: 10px;
-    color: #42baff;
+.socials a {
+    color: #38bdf8;
+    text-decoration: none;
+    border: 1px solid #1e4770;
+    padding: 14px 25px;
+    border-radius: 6px;
+    transition: .3s;
+}
+
+.socials a:hover {
+    background: #0284c7;
+    color: white;
+    box-shadow: 0 0 20px #0284c7;
 }
 
 footer {
     text-align: center;
     padding: 30px;
-    color: #718ba8;
-    border-top: 1px solid #1c3555;
+    color: #64748b;
+    border-top: 1px solid #1e4770;
     font-size: 12px;
 }
 
-@media (max-width: 600px) {
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: 1s;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-40px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 700px) {
     header {
-        flex-direction: column;
-        gap: 15px;
+        padding: 18px 5%;
     }
 
     nav a {
-        margin: 0 8px;
+        margin-left: 10px;
         font-size: 11px;
     }
 
     .hero {
-        min-height: 65vh;
-        padding: 60px 8%;
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 140px;
+    }
+
+    .profile-area {
+        width: 190px;
+        height: 190px;
     }
 
     section {
-        padding: 60px 8%;
+        padding: 75px 7%;
     }
 }
 </style>
@@ -174,62 +282,123 @@ footer {
 <body>
 
 <header>
-    <div class="logo">PORTFOLIO.</div>
+    <div class="logo">13ONUMA.</div>
     <nav>
         <a href="#about">ABOUT</a>
-        <a href="#skills">SKILLS</a>
-        <a href="#goals">GOALS</a>
+        <a href="#hobby">HOBBY</a>
+        <a href="#career">CAREER</a>
+        <a href="#sns">SNS</a>
     </nav>
 </header>
 
-<div class="hero">
-    <div class="tag">WELCOME TO MY WORLD</div>
-    <h1>HELLO,<br> I'M <span>YOUR NAME.</span></h1>
-    <p>
-        Exploring technology.<br>
-        Learning, creating and challenging myself
-        to build something new.
+<main>
+    <div class="hero">
+        <div class="hero-text">
+            <p class="tag">WELCOME TO MY PORTFOLIO</p>
+            <h1>HELLO,<br>I'M <span>ONUMA.</span></h1>
+            <p class="description">
+                未来を創るエンジニアを目指して。<br>
+                Technology, Creativity & Challenge.
+            </p>
+            <a href="#about" class="button">EXPLORE MY WORLD →</a>
+        </div>
+
+        <div class="profile-area">
+            <img src="c:\Users\k-onuma\Downloads\Image.jpg"
+                 alt="プロフィール写真"
+                 onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#075985,#2563eb,#050816)';">
+        </div>
+    </div>
+</main>
+
+<section id="about" class="reveal">
+    <h2 class="section-title">ABOUT ME</h2>
+    <p class="section-sub">WHO I AM</p>
+    <p class="about-text">
+        はじめまして、大沼 佳那太です。<br>
+        新しい技術を学び、自分の可能性を広げることが好きです。<br>
+        挑戦することを大切にしながら、エンジニアとして成長していきます。
     </p>
-    <a href="#about" class="button">EXPLORE MORE →</a>
-</div>
+</section>
 
-<section id="about">
-    <div class="section-title">01 / ABOUT</div>
-    <h2>Who I Am.</h2>
-    <div class="card">
-        <p>
-            はじめまして。プロフィールをご覧いただきありがとうございます。<br>
-            現在、プログラミングやWeb制作を勉強中です。<br>
-            新しい技術を学びながら、自分の可能性を広げています。
-        </p>
+<section id="hobby" class="reveal">
+    <h2 class="section-title">MY HOBBIES</h2>
+    <p class="section-sub">WHAT I LOVE</p>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-icon">⚽</div>
+            <h3>FOOTBOOL</h3>
+            <p>サッカーが好き。チームで目標に向かって努力することを大切にしています。</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🎮</div>
+            <h3>GAMING</h3>
+            <p>ゲームを楽しみながら、戦略やチームワークを考えるのが好きです。</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">💻</div>
+            <h3>TECHNOLOGY</h3>
+            <p>プログラミングや新しいテクノロジーを学ぶことに挑戦しています。</p>
+        </div>
     </div>
 </section>
 
-<section id="skills">
-    <div class="section-title">02 / SKILLS</div>
-    <h2>What I'm Learning.</h2>
-    <div class="skills">
-        <div class="skill">JAVA</div>
-        <div class="skill">HTML</div>
-        <div class="skill">CSS</div>
-        <div class="skill">WEB DESIGN</div>
+<section id="career" class="reveal">
+    <h2 class="section-title">MY JOURNEY</h2>
+    <p class="section-sub">GROWTH & CHALLENGE</p>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-icon">⚽</div>
+            <h3>FOOTBALL</h3>
+            <p>大学サッカー部で副キャプテンを経験。チームで目標に挑戦しました。</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">☁️</div>
+            <h3>AWS</h3>
+            <p>クラウド技術を学び、AWSの知識を身につけるため勉強中。</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🚀</div>
+            <h3>FUTURE</h3>
+            <p>技術力と人間力を磨き、信頼されるエンジニアを目指します。</p>
+        </div>
     </div>
 </section>
 
-<section id="goals">
-    <div class="section-title">03 / GOALS</div>
-    <h2>My Vision.</h2>
-    <div class="card">
-        <p>
-            目標は、技術力と人間力を兼ね備えたエンジニアになること。<br>
-            小さな挑戦を積み重ね、自分の手で価値あるものを作っていきます。
-        </p>
+<section id="sns" class="reveal">
+    <h2 class="section-title">CONNECT WITH ME</h2>
+    <p class="section-sub">SOCIAL MEDIA</p>
+
+    <div class="socials">
+         <a href="https://www.systems-inc.co.jp/" target="_blank">Company ↗</a>
+        <a href="https://www.instagram.com/22knt" target="_blank">Instagram ↗</a>
+        <a href="https://github.com/13onuma" target="_blank">GitHub ↗</a>
     </div>
 </section>
 
 <footer>
-    © 2026 MY PORTFOLIO. ALL RIGHTS RESERVED.
+    © 2026 13ONUMA. ALL RIGHTS RESERVED.
 </footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+    });
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+</script>
 
 </body>
 </html>
