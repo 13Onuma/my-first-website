@@ -541,15 +541,51 @@
             }
         }
 
-        @media (max-width: 700px) {
-            header {
-                padding: 18px 5%;
-            }
+       @media (max-width: 700px) {
+    header {
+        padding: 15px 5%;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-rows: auto auto;
+        gap: 12px;
+    }
 
-            nav a {
-                margin-left: 10px;
-                font-size: 11px;
-            }
+    .logo {
+        font-size: 17px;
+        letter-spacing: 2px;
+    }
+
+    nav {
+        grid-column: 1 / 3;
+        grid-row: 2;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    nav a {
+        margin-left: 0;
+        font-size: 11px;
+    }
+
+    .digital-clock {
+        position: static;
+        grid-column: 2;
+        grid-row: 1;
+        transform: none;
+        padding: 5px 9px;
+    }
+
+    #clock-time {
+        font-size: 16px;
+        letter-spacing: 1px;
+    }
+
+    #clock-date {
+        font-size: 8px;
+        letter-spacing: 1px;
+        margin-top: 3px;
+    }
 
             .hero {
                 flex-direction: column-reverse;
@@ -711,22 +747,7 @@
             margin-top: 5px;
         }
 
-        /* MOBILE CLOCK */
-
-        @media (max-width: 700px) {
-            .digital-clock {
-                right: 5%;
-                padding: 7px 10px;
-            }
-
-            #clock-time {
-                font-size: 17px;
-            }
-
-            #clock-date {
-                font-size: 9px;
-            }
-        }
+        
 
         /* GAME SELECT */
 
