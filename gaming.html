@@ -13,24 +13,127 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    background: #020817;
+    background: #030713;
     color: #e2e8f0;
     font-family: Arial, sans-serif;
     overflow-x: hidden;
 }
 
+/* FUTURE BACKGROUND */
+
+.future-background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 50% 100%, #062d5a 0%, transparent 60%),
+        #030713;
+}
+
+.grid-background {
+    position: absolute;
+    width: 200%;
+    height: 150%;
+    left: -50%;
+    top: 35%;
+    background-image:
+        linear-gradient(#00c8ff35 1px, transparent 1px),
+        linear-gradient(90deg, #00c8ff35 1px, transparent 1px);
+    background-size: 55px 55px;
+    transform: perspective(450px) rotateX(62deg);
+    transform-origin: center top;
+    animation: gridMove 12s linear infinite;
+    mask-image: linear-gradient(to bottom, transparent, black 25%, black 80%, transparent);
+}
+
+@keyframes gridMove {
+    from { background-position: 0 0; }
+    to { background-position: 0 55px; }
+}
+
+.light-orb {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .25;
+}
+
+.orb1 {
+    background: #0066ff;
+    top: 5%;
+    left: -150px;
+    animation: orbMove1 12s ease-in-out infinite alternate;
+}
+
+.orb2 {
+    background: #00d9ff;
+    right: -150px;
+    bottom: 0;
+    animation: orbMove2 15s ease-in-out infinite alternate;
+}
+
+@keyframes orbMove1 {
+    from { transform: translate(0, 0); }
+    to { transform: translate(180px, 180px); }
+}
+
+@keyframes orbMove2 {
+    from { transform: translate(0, 0); }
+    to { transform: translate(-180px, -150px); }
+}
+
+.background-particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #00eaff;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #00eaff, 0 0 18px #008cff;
+    animation: floatParticle linear infinite;
+}
+
+@keyframes floatParticle {
+    from {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    to {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+/* HEADER */
+
 header {
-    padding: 25px 8%;
-    border-bottom: 1px solid #1e3a5f;
+    position: sticky;
+    top: 0;
+    padding: 22px 8%;
+    border-bottom: 1px solid #38bdf833;
+    background: #050816cc;
+    backdrop-filter: blur(15px);
+    z-index: 100;
 }
 
 .logo {
     color: #38bdf8;
-    font-size: 20px;
+    font-size: 23px;
     font-weight: bold;
     letter-spacing: 3px;
 }
+
+/* MAIN */
 
 main {
     max-width: 1100px;
@@ -55,6 +158,8 @@ h1 span {
     max-width: 750px;
 }
 
+/* SECTION */
+
 .section-title {
     color: #38bdf8;
     font-size: 25px;
@@ -62,39 +167,8 @@ h1 span {
     letter-spacing: 2px;
 }
 
-.cards {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 25px;
-}
+/* GAME PHOTOS */
 
-.card {
-    background: #0f1d35;
-    border: 1px solid #1e40af;
-    border-radius: 12px;
-    padding: 30px;
-    transition: 0.3s;
-}
-
-.card:hover {
-    transform: translateY(-8px);
-    border-color: #38bdf8;
-    box-shadow: 0 0 25px #0284c755;
-}
-
-.card h3 {
-    color: #38bdf8;
-    margin-bottom: 15px;
-    font-size: 20px;
-}
-
-.card p {
-    color: #94a3b8;
-    line-height: 1.8;
-    font-size: 14px;
-}
-
-/* ゲーム画像3枚を横並び */
 .game-photo-container {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -124,13 +198,52 @@ h1 span {
     border: 2px solid #38bdf8;
     border-radius: 12px;
     box-shadow: 0 0 20px #0284c755;
-    transition: 0.4s;
+    transition: .4s;
 }
 
 .game-photo:hover {
     transform: scale(1.04);
     box-shadow: 0 0 30px #38bdf8;
 }
+
+/* CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #101a35dd;
+    border: 1px solid #1e4770;
+    border-radius: 12px;
+    padding: 30px;
+    backdrop-filter: blur(10px);
+    transform-style: preserve-3d;
+    transition: transform .2s ease, box-shadow .3s ease, opacity .8s ease;
+}
+
+.card:hover {
+    border-color: #38bdf8;
+    box-shadow:
+        0 0 25px #0284c755,
+        inset 0 0 20px #0284c711;
+}
+
+.card h3 {
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.card p {
+    color: #94a3b8;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* BACK BUTTON */
 
 .back-button {
     display: inline-block;
@@ -140,7 +253,7 @@ h1 span {
     border: 1px solid #38bdf8;
     border-radius: 30px;
     text-decoration: none;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .back-button:hover {
@@ -149,13 +262,157 @@ h1 span {
     box-shadow: 0 0 20px #38bdf8;
 }
 
+/* FOOTER */
+
 footer {
     text-align: center;
     padding: 30px;
     color: #64748b;
-    border-top: 1px solid #1e3a5f;
+    border-top: 1px solid #1e4770;
     font-size: 12px;
 }
+
+/* SCROLL ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card-reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity .8s ease, transform .8s ease, box-shadow .3s ease;
+}
+
+.card-reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card-reveal:nth-child(2) {
+    transition-delay: .15s;
+}
+
+.card-reveal:nth-child(3) {
+    transition-delay: .3s;
+}
+
+/* CURSOR */
+
+.cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 45px;
+    height: 45px;
+    border: 2px solid #00f7ff;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 100001;
+    transform: translate(-50%, -50%);
+    box-shadow:
+        0 0 10px #00f7ff,
+        0 0 25px #008cff,
+        inset 0 0 12px #00f7ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+        width .2s ease,
+        height .2s ease,
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+.cursor-dot {
+    width: 7px;
+    height: 7px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #00f7ff;
+}
+
+.cursor-crosshair {
+    position: absolute;
+    color: #00f7ff;
+    font-size: 28px;
+    font-weight: 200;
+    text-shadow: 0 0 10px #00f7ff;
+    opacity: .8;
+}
+
+.cursor-ring.hover {
+    width: 75px;
+    height: 75px;
+    border-color: #fff;
+    box-shadow:
+        0 0 15px #00f7ff,
+        0 0 40px #008cff,
+        0 0 65px #0055ff;
+}
+
+.mouse-glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(0, 217, 255, .18),
+        rgba(0, 85, 255, .09) 40%,
+        transparent 70%
+    );
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 9998;
+    left: 0;
+    top: 0;
+}
+
+.cursor-particle {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #00f7ff;
+    pointer-events: none;
+    z-index: 100000;
+    box-shadow: 0 0 8px #00f7ff, 0 0 18px #008cff;
+    animation: particleFade .65s ease-out forwards;
+}
+
+@keyframes particleFade {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0) translateY(-20px);
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    body, a, button {
+        cursor: none;
+    }
+}
+
+@media (hover: none), (pointer: coarse) {
+    .cursor-ring,
+    .mouse-glow {
+        display: none;
+    }
+}
+
+/* MOBILE */
 
 @media (max-width: 700px) {
     main {
@@ -178,11 +435,52 @@ footer {
         font-size: 10px;
         letter-spacing: 0;
     }
+
+    .grid-background {
+        background-size: 40px 40px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .card-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+/* PAGE FADE IN */
+
+
+@keyframes pageFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body {
+        animation: none;
+    }
 }
 </style>
 </head>
 
 <body>
+
+<!-- BACKGROUND -->
+
+<div class="future-background">
+    <div class="grid-background"></div>
+    <div class="light-orb orb1"></div>
+    <div class="light-orb orb2"></div>
+    <div class="particles"></div>
+</div>
 
 <header>
     <div class="logo">ONUMA KANATA</div>
@@ -190,12 +488,13 @@ footer {
 
 <main>
 
-    <h1>MY <span>GAMING</span> LIFE</h1>
+    <h1 class="reveal">MY <span>GAMING</span> LIFE</h1>
 
-    <!-- ゲーム画像3枚 -->
+    <!-- GAME PHOTOS -->
+
     <div class="game-photo-container">
 
-        <div class="game-photo-area">
+        <div class="game-photo-area reveal">
             <p class="game-photo-label">APEX LEGENDS</p>
             <img
                 src="https://wallpapers.com/images/hd/apex-background-g7d4jcvd2e1amr45.jpg"
@@ -203,7 +502,7 @@ footer {
                 class="game-photo">
         </div>
 
-        <div class="game-photo-area">
+        <div class="game-photo-area reveal">
             <p class="game-photo-label">FIFA</p>
             <img
                 src="https://image.gamer.ne.jp/game/100006/1000060271/1.jpg"
@@ -211,7 +510,7 @@ footer {
                 class="game-photo">
         </div>
 
-        <div class="game-photo-area">
+        <div class="game-photo-area reveal">
             <p class="game-photo-label">MINECRAFT</p>
             <img
                 src="https://digitane.jp/online/wp-content/uploads/2023/08/%E3%83%9E%E3%82%A4%E3%83%B3%E3%82%AF%E3%83%A9%E3%83%95%E3%83%88Java%E7%89%88-1024x522.png"
@@ -221,11 +520,11 @@ footer {
 
     </div>
 
-    <h2 class="section-title">MY FAVORITE GAMES</h2>
+    <h2 class="section-title reveal">MY FAVORITE GAMES</h2>
 
     <div class="cards">
 
-        <div class="card">
+        <div class="card card-reveal">
             <h3>APEX LEGENDS</h3>
             <p>
                 仲間との連携や状況判断が重要なバトルロイヤルゲーム。
@@ -233,7 +532,7 @@ footer {
             </p>
         </div>
 
-        <div class="card">
+        <div class="card card-reveal">
             <h3>FIFA</h3>
             <p>
                 実在するサッカー選手を11人操作して他のPlayerと
@@ -242,7 +541,7 @@ footer {
             </p>
         </div>
 
-        <div class="card">
+        <div class="card card-reveal">
             <h3>MINECRAFT</h3>
             <p>
                 遊び方が様々で、家を建築したり、作物を育てたり、
@@ -252,14 +551,14 @@ footer {
 
     </div>
 
-    <h2 class="section-title">GAMING IS MY RESET</h2>
+    <h2 class="section-title reveal">GAMING IS MY RESET</h2>
 
-    <p class="intro">
+    <p class="intro reveal">
         仕事や勉強に集中するためにも、趣味の時間を大切にしています。
         ゲームを通じて気分をリフレッシュし、また新しいことに挑戦しています。
     </p>
 
-    <a href="index.html" class="back-button">
+    <a href="index.html" class="back-button reveal">
         ← BACK TO HOME
     </a>
 
@@ -268,6 +567,131 @@ footer {
 <footer>
     © 2026 ONUMA KANATA
 </footer>
+
+<!-- CURSOR -->
+
+<div class="mouse-glow"></div>
+
+<div class="cursor-ring">
+    <div class="cursor-dot"></div>
+    <div class="cursor-crosshair">+</div>
+</div>
+
+<script>
+
+/* SCROLL REVEAL */
+
+const gamingObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            gamingObserver.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.15
+});
+
+document.querySelectorAll(".reveal, .card-reveal").forEach(element => {
+    gamingObserver.observe(element);
+});
+
+/* BACKGROUND PARTICLES */
+
+const gamingParticleArea = document.querySelector(".particles");
+
+for (let i = 0; i < 35; i++) {
+    const particle = document.createElement("div");
+    particle.className = "background-particle";
+
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.animationDuration = (8 + Math.random() * 15) + "s";
+    particle.style.animationDelay = (-Math.random() * 20) + "s";
+    particle.style.opacity = Math.random();
+
+    gamingParticleArea.appendChild(particle);
+}
+
+/* CURSOR */
+
+const gamingRing = document.querySelector(".cursor-ring");
+const gamingGlow = document.querySelector(".mouse-glow");
+
+document.addEventListener("mousemove", (e) => {
+    gamingRing.style.left = e.clientX + "px";
+    gamingRing.style.top = e.clientY + "px";
+
+    gamingGlow.style.left = e.clientX + "px";
+    gamingGlow.style.top = e.clientY + "px";
+});
+
+/* CURSOR PARTICLES */
+
+let gamingParticleCounter = 0;
+
+document.addEventListener("mousemove", (e) => {
+    gamingParticleCounter++;
+
+    if (gamingParticleCounter % 2 !== 0) return;
+
+    const particle = document.createElement("div");
+    particle.className = "cursor-particle";
+
+    particle.style.left =
+        (e.clientX + (Math.random() - 0.5) * 20) + "px";
+
+    particle.style.top =
+        (e.clientY + (Math.random() - 0.5) * 20) + "px";
+
+    document.body.appendChild(particle);
+
+    setTimeout(() => particle.remove(), 650);
+});
+
+/* HOVER CURSOR */
+
+const gamingHoverTargets = document.querySelectorAll(
+    "a, button, .card, .game-photo"
+);
+
+gamingHoverTargets.forEach(target => {
+    target.addEventListener("mouseenter", () => {
+        gamingRing.classList.add("hover");
+    });
+
+    target.addEventListener("mouseleave", () => {
+        gamingRing.classList.remove("hover");
+    });
+});
+
+/* 3D CARD EFFECT */
+
+const gamingCards = document.querySelectorAll(".card");
+
+gamingCards.forEach(card => {
+    card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = (centerY - y) / 20;
+        const rotateY = (x - centerX) / 20;
+
+        card.style.transform =
+            `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+    });
+
+    card.addEventListener("mouseleave", () => {
+        card.style.transform =
+            "perspective(1000px) rotateX(0) rotateY(0)";
+    });
+});
+
+</script>
 
 </body>
 </html>
