@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Gaming | ONUMA KANATA</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #020817;
+    color: #e2e8f0;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+header {
+    padding: 25px 8%;
+    border-bottom: 1px solid #1e3a5f;
+}
+
+.logo {
+    color: #38bdf8;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 80px 25px;
+}
+
+h1 {
+    font-size: clamp(40px, 6vw, 65px);
+    color: white;
+    margin-bottom: 35px;
+    text-shadow: 0 0 20px #0284c7;
+}
+
+h1 span {
+    color: #38bdf8;
+}
+
+.intro {
+    color: #94a3b8;
+    line-height: 2;
+    max-width: 750px;
+}
+
+.section-title {
+    color: #38bdf8;
+    font-size: 25px;
+    margin: 65px 0 25px;
+    letter-spacing: 2px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #0f1d35;
+    border: 1px solid #1e40af;
+    border-radius: 12px;
+    padding: 30px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #38bdf8;
+    box-shadow: 0 0 25px #0284c755;
+}
+
+.card h3 {
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.card p {
+    color: #94a3b8;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* ゲーム画像3枚を横並び */
+.game-photo-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    margin: 25px 0 45px;
+}
+
+.game-photo-area {
+    min-width: 0;
+    text-align: center;
+}
+
+.game-photo-label {
+    color: #38bdf8;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.game-photo {
+    width: 100%;
+    height: 160px;
+    display: block;
+    object-fit: cover;
+    border: 2px solid #38bdf8;
+    border-radius: 12px;
+    box-shadow: 0 0 20px #0284c755;
+    transition: 0.4s;
+}
+
+.game-photo:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 30px #38bdf8;
+}
+
+.back-button {
+    display: inline-block;
+    margin-top: 60px;
+    padding: 14px 30px;
+    color: #38bdf8;
+    border: 1px solid #38bdf8;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.back-button:hover {
+    background: #38bdf8;
+    color: #020817;
+    box-shadow: 0 0 20px #38bdf8;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #64748b;
+    border-top: 1px solid #1e3a5f;
+    font-size: 12px;
+}
+
+@media (max-width: 700px) {
+    main {
+        padding: 55px 20px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .game-photo-container {
+        gap: 8px;
+    }
+
+    .game-photo {
+        height: 90px;
+    }
+
+    .game-photo-label {
+        font-size: 10px;
+        letter-spacing: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ONUMA KANATA</div>
+</header>
+
+<main>
+
+    <h1>MY <span>GAMING</span> LIFE</h1>
+
+    <!-- ゲーム画像3枚 -->
+    <div class="game-photo-container">
+
+        <div class="game-photo-area">
+            <p class="game-photo-label">APEX LEGENDS</p>
+            <img
+                src="https://wallpapers.com/images/hd/apex-background-g7d4jcvd2e1amr45.jpg"
+                alt="Apex Legendsのゲーム画像"
+                class="game-photo">
+        </div>
+
+        <div class="game-photo-area">
+            <p class="game-photo-label">FIFA</p>
+            <img
+                src="https://image.gamer.ne.jp/game/100006/1000060271/1.jpg"
+                alt="FIFAのゲーム画像"
+                class="game-photo">
+        </div>
+
+        <div class="game-photo-area">
+            <p class="game-photo-label">MINECRAFT</p>
+            <img
+                src="https://digitane.jp/online/wp-content/uploads/2023/08/%E3%83%9E%E3%82%A4%E3%83%B3%E3%82%AF%E3%83%A9%E3%83%95%E3%83%88Java%E7%89%88-1024x522.png"
+                alt="Minecraftのゲーム画像"
+                class="game-photo">
+        </div>
+
+    </div>
+
+    <h2 class="section-title">MY FAVORITE GAMES</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>APEX LEGENDS</h3>
+            <p>
+                仲間との連携や状況判断が重要なバトルロイヤルゲーム。
+                チームで勝利を目指すところが魅力です。
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>FIFA</h3>
+            <p>
+                実在するサッカー選手を11人操作して他のPlayerと
+                勝負します。自分の好きな選手を操作し点を決めた時が
+                とても嬉しいです。
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>MINECRAFT</h3>
+            <p>
+                遊び方が様々で、家を建築したり、作物を育てたり、
+                ドラゴンを倒しに行くなどやれることが多く飽きないゲームです。
+            </p>
+        </div>
+
+    </div>
+
+    <h2 class="section-title">GAMING IS MY RESET</h2>
+
+    <p class="intro">
+        仕事や勉強に集中するためにも、趣味の時間を大切にしています。
+        ゲームを通じて気分をリフレッシュし、また新しいことに挑戦しています。
+    </p>
+
+    <a href="index.html" class="back-button">
+        ← BACK TO HOME
+    </a>
+
+</main>
+
+<footer>
+    © 2026 ONUMA KANATA
+</footer>
+
+</body>
+</html>
