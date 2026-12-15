@@ -18,35 +18,122 @@ html {
 }
 
 body {
-    background: #050816;
+    background: #030713;
     color: white;
     font-family: Arial, "Noto Sans JP", sans-serif;
     overflow-x: hidden;
 }
 
-body::before {
-    content: "";
+/* FUTURE BACKGROUND */
+
+.future-background {
     position: fixed;
     inset: 0;
-    background:
-        radial-gradient(circle at 20% 30%, #0755ff22, transparent 35%),
-        radial-gradient(circle at 80% 70%, #00d9ff18, transparent 35%);
-    pointer-events: none;
     z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 50% 100%, #062d5a 0%, transparent 60%),
+        #030713;
 }
 
+.grid-background {
+    position: absolute;
+    width: 200%;
+    height: 150%;
+    left: -50%;
+    top: 35%;
+    background-image:
+        linear-gradient(#00c8ff35 1px, transparent 1px),
+        linear-gradient(90deg, #00c8ff35 1px, transparent 1px);
+    background-size: 55px 55px;
+    transform: perspective(450px) rotateX(62deg);
+    transform-origin: center top;
+    animation: gridMove 12s linear infinite;
+    mask-image: linear-gradient(to bottom, transparent, black 25%, black 80%, transparent);
+}
+
+@keyframes gridMove {
+    from { background-position: 0 0; }
+    to { background-position: 0 55px; }
+}
+
+.light-orb {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .25;
+}
+
+.orb1 {
+    background: #0066ff;
+    top: 5%;
+    left: -150px;
+    animation: orbMove1 12s ease-in-out infinite alternate;
+}
+
+.orb2 {
+    background: #00d9ff;
+    right: -150px;
+    bottom: 0;
+    animation: orbMove2 15s ease-in-out infinite alternate;
+}
+
+@keyframes orbMove1 {
+    from { transform: translate(0, 0); }
+    to { transform: translate(180px, 180px); }
+}
+
+@keyframes orbMove2 {
+    from { transform: translate(0, 0); }
+    to { transform: translate(-180px, -150px); }
+}
+
+.background-particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #00eaff;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #00eaff, 0 0 18px #008cff;
+    animation: floatParticle linear infinite;
+}
+
+@keyframes floatParticle {
+    from {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    to {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+/* HEADER */
+
 header {
-    padding: 25px 8%;
+    position: sticky;
+    top: 0;
+    padding: 22px 8%;
     border-bottom: 1px solid #38bdf833;
     background: #050816cc;
+    backdrop-filter: blur(15px);
+    z-index: 100;
 }
 
 .logo {
     color: #38bdf8;
-    font-size: 22px;
+    font-size: 23px;
     font-weight: bold;
     letter-spacing: 3px;
 }
+
+/* HERO */
 
 .hero {
     min-height: 75vh;
@@ -85,21 +172,18 @@ h1 span {
     line-height: 2;
 }
 
-.hero-image {
-    width: 420px;
-    max-width: 100%;
-    height: 300px;
-    border: 2px solid #38bdf8;
-    border-radius: 15px;
-    overflow: hidden;
-    box-shadow: 0 0 35px #0284c766;
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
-.hero-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
+/* SECTIONS */
 
 section {
     padding: 80px 10%;
@@ -118,6 +202,8 @@ section {
     margin-bottom: 40px;
 }
 
+/* RAMEN CARDS */
+
 .cards {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -125,17 +211,20 @@ section {
 }
 
 .card {
-    background: #101a35cc;
+    background: #101a35dd;
     border: 1px solid #1e4770;
     padding: 25px;
     border-radius: 12px;
-    transition: .4s;
+    backdrop-filter: blur(10px);
+    transform-style: preserve-3d;
+    transition: transform .2s ease, box-shadow .3s ease, opacity .8s ease;
 }
 
 .card:hover {
-    transform: translateY(-8px);
     border-color: #38bdf8;
-    box-shadow: 0 0 25px #0284c744;
+    box-shadow:
+        0 0 25px #0284c755,
+        inset 0 0 20px #0284c711;
 }
 
 .card h3 {
@@ -155,7 +244,15 @@ section {
     object-fit: cover;
     border-radius: 8px;
     border: 1px solid #38bdf855;
+    transition: .4s;
 }
+
+.ramen-image:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 25px #38bdf8;
+}
+
+/* FAVORITE SECTION */
 
 .favorite {
     text-align: center;
@@ -163,12 +260,14 @@ section {
     background: #101a3588;
     border-top: 1px solid #1e4770;
     border-bottom: 1px solid #1e4770;
+    backdrop-filter: blur(10px);
 }
 
 .favorite h2 {
     color: #38bdf8;
     font-size: 30px;
     margin-bottom: 25px;
+    text-shadow: 0 0 15px #0284c7;
 }
 
 .favorite p {
@@ -176,22 +275,26 @@ section {
     line-height: 2;
 }
 
+/* BACK BUTTON */
+
 .back {
     display: inline-block;
     margin-top: 40px;
     padding: 15px 30px;
     color: #38bdf8;
     border: 1px solid #38bdf8;
-    border-radius: 5px;
+    border-radius: 30px;
     text-decoration: none;
     transition: .3s;
 }
 
 .back:hover {
-    background: #0284c7;
-    color: white;
+    background: #38bdf8;
+    color: #020817;
     box-shadow: 0 0 25px #0284c7;
 }
+
+/* FOOTER */
 
 footer {
     text-align: center;
@@ -201,16 +304,136 @@ footer {
     font-size: 12px;
 }
 
-@keyframes slideIn {
-    from {
-        opacity: 0;
-        transform: translateX(-40px);
-    }
-    to {
+/* SCROLL REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card-reveal:nth-child(2) {
+    transition-delay: .15s;
+}
+
+.card-reveal:nth-child(3) {
+    transition-delay: .3s;
+}
+
+/* CURSOR */
+
+.cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 45px;
+    height: 45px;
+    border: 2px solid #00f7ff;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 100001;
+    transform: translate(-50%, -50%);
+    box-shadow:
+        0 0 10px #00f7ff,
+        0 0 25px #008cff,
+        inset 0 0 12px #00f7ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+        width .2s ease,
+        height .2s ease,
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+.cursor-dot {
+    width: 7px;
+    height: 7px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #00f7ff;
+}
+
+.cursor-crosshair {
+    position: absolute;
+    color: #00f7ff;
+    font-size: 28px;
+    font-weight: 200;
+    text-shadow: 0 0 10px #00f7ff;
+    opacity: .8;
+}
+
+.cursor-ring.hover {
+    width: 75px;
+    height: 75px;
+    border-color: #fff;
+    box-shadow:
+        0 0 15px #00f7ff,
+        0 0 40px #008cff,
+        0 0 65px #0055ff;
+}
+
+.mouse-glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(0, 217, 255, .18),
+        rgba(0, 85, 255, .09) 40%,
+        transparent 70%
+    );
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 9998;
+    left: 0;
+    top: 0;
+}
+
+.cursor-particle {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #00f7ff;
+    pointer-events: none;
+    z-index: 100000;
+    box-shadow: 0 0 8px #00f7ff, 0 0 18px #008cff;
+    animation: particleFade .65s ease-out forwards;
+}
+
+@keyframes particleFade {
+    0% {
         opacity: 1;
-        transform: translateX(0);
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0) translateY(-20px);
     }
 }
+
+@media (hover: hover) and (pointer: fine) {
+    body, a, button {
+        cursor: none;
+    }
+}
+
+@media (hover: none), (pointer: coarse) {
+    .cursor-ring,
+    .mouse-glow {
+        display: none;
+    }
+}
+
+/* MOBILE */
 
 @media (max-width: 700px) {
     .hero {
@@ -230,17 +453,59 @@ footer {
     .cards {
         grid-template-columns: 1fr;
     }
+
+    .grid-background {
+        background-size: 40px 40px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+/* PAGE FADE IN */
+
+
+@keyframes pageFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body {
+        animation: none;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<!-- BACKGROUND -->
+
+<div class="future-background">
+    <div class="grid-background"></div>
+    <div class="light-orb orb1"></div>
+    <div class="light-orb orb2"></div>
+    <div class="particles"></div>
+</div>
+
 <header>
     <div class="logo">ONUMA KANATA</div>
 </header>
 
 <main>
+
+    <!-- HERO -->
 
     <div class="hero">
         <div class="hero-text">
@@ -254,14 +519,17 @@ footer {
         </div>
     </div>
 
+    <!-- RAMEN COLLECTION -->
+
     <section>
-        <h2 class="section-title">MY FAVORITE RAMEN</h2>
-        <p class="section-sub">RAMEN COLLECTION</p>
+        <h2 class="section-title reveal">MY FAVORITE RAMEN</h2>
+        <p class="section-sub reveal">RAMEN COLLECTION</p>
 
         <div class="cards">
 
             <!-- 1つ目：ラーメンONE -->
-            <div class="card">
+
+            <div class="card card-reveal">
                 <img class="ramen-image"
                      src="https://aihome.biz/wp-content/uploads/2025/09/temp_1756721805541.png"
                      alt="ラーメンONE">
@@ -272,7 +540,8 @@ footer {
             </div>
 
             <!-- 2つ目：麺龍 -->
-            <div class="card">
+
+            <div class="card card-reveal">
                 <img class="ramen-image"
                      src="https://images.miil.me/j/146880f2-55ee-11e8-94ca-22000aa90559.jpg"
                      alt="麺龍">
@@ -284,7 +553,8 @@ footer {
             </div>
 
             <!-- 3つ目：かず家 -->
-            <div class="card">
+
+            <div class="card card-reveal">
                 <img class="ramen-image"
                      src="https://th.bing.com/th/id/OIP.bHzqK1kvdW21x4uVDqazIQHaEK?w=432&h=243&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
                      alt="かず家">
@@ -298,7 +568,9 @@ footer {
         </div>
     </section>
 
-    <div class="favorite">
+    <!-- FAVORITE -->
+
+    <div class="favorite reveal">
         <h2>RAMEN IS MY HAPPINESS.</h2>
         <p>
             新しいお店を見つけたり、いつものお気に入りを食べたり。<br>
@@ -314,6 +586,131 @@ footer {
 <footer>
     © 2026 13ONUMA. ALL RIGHTS RESERVED.
 </footer>
+
+<!-- CURSOR -->
+
+<div class="mouse-glow"></div>
+
+<div class="cursor-ring">
+    <div class="cursor-dot"></div>
+    <div class="cursor-crosshair">+</div>
+</div>
+
+<script>
+
+/* SCROLL REVEAL */
+
+const ramenObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            ramenObserver.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.15
+});
+
+document.querySelectorAll(".reveal, .card-reveal").forEach(element => {
+    ramenObserver.observe(element);
+});
+
+/* BACKGROUND PARTICLES */
+
+const ramenParticleArea = document.querySelector(".particles");
+
+for (let i = 0; i < 35; i++) {
+    const particle = document.createElement("div");
+    particle.className = "background-particle";
+
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.animationDuration = (8 + Math.random() * 15) + "s";
+    particle.style.animationDelay = (-Math.random() * 20) + "s";
+    particle.style.opacity = Math.random();
+
+    ramenParticleArea.appendChild(particle);
+}
+
+/* CURSOR */
+
+const ramenRing = document.querySelector(".cursor-ring");
+const ramenGlow = document.querySelector(".mouse-glow");
+
+document.addEventListener("mousemove", (e) => {
+    ramenRing.style.left = e.clientX + "px";
+    ramenRing.style.top = e.clientY + "px";
+
+    ramenGlow.style.left = e.clientX + "px";
+    ramenGlow.style.top = e.clientY + "px";
+});
+
+/* CURSOR PARTICLES */
+
+let ramenParticleCounter = 0;
+
+document.addEventListener("mousemove", (e) => {
+    ramenParticleCounter++;
+
+    if (ramenParticleCounter % 2 !== 0) return;
+
+    const particle = document.createElement("div");
+    particle.className = "cursor-particle";
+
+    particle.style.left =
+        (e.clientX + (Math.random() - 0.5) * 20) + "px";
+
+    particle.style.top =
+        (e.clientY + (Math.random() - 0.5) * 20) + "px";
+
+    document.body.appendChild(particle);
+
+    setTimeout(() => particle.remove(), 650);
+});
+
+/* HOVER CURSOR */
+
+const ramenHoverTargets = document.querySelectorAll(
+    "a, button, .card, .ramen-image"
+);
+
+ramenHoverTargets.forEach(target => {
+    target.addEventListener("mouseenter", () => {
+        ramenRing.classList.add("hover");
+    });
+
+    target.addEventListener("mouseleave", () => {
+        ramenRing.classList.remove("hover");
+    });
+});
+
+/* 3D CARD EFFECT */
+
+const ramenCards = document.querySelectorAll(".card");
+
+ramenCards.forEach(card => {
+    card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = (centerY - y) / 20;
+        const rotateY = (x - centerX) / 20;
+
+        card.style.transform =
+            `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+    });
+
+    card.addEventListener("mouseleave", () => {
+        card.style.transform =
+            "perspective(1000px) rotateX(0) rotateY(0)";
+    });
+});
+
+</script>
 
 </body>
 </html>
