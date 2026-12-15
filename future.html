@@ -1,0 +1,1809 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FUTURE PREDICTOR | ONUMA KANATA</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
+
+:root {
+    --cyan: #00eaff;
+    --blue: #087cff;
+    --purple: #a855f7;
+    --gold: #ffd166;
+    --bg: #030713;
+    --panel: rgba(7, 19, 40, .88);
+    --muted: #8198b0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: #eafaff;
+    font-family: 'Noto Sans JP', sans-serif;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 4px;
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(rgba(0,234,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,234,255,.035) 1px, transparent 1px);
+    background-size: 45px 45px;
+    mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+.ambient {
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(150px);
+    opacity: .12;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.ambient.one {
+    background: #006eff;
+    top: 10%;
+    left: -150px;
+}
+
+.ambient.two {
+    background: #8b32ff;
+    right: -180px;
+    bottom: 0;
+}
+
+.container {
+    width: min(920px, 92%);
+    margin: auto;
+    position: relative;
+    z-index: 1;
+    padding-bottom: 65px;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 23px 0;
+    border-bottom: 1px solid rgba(0,234,255,.17);
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--cyan);
+    letter-spacing: 2px;
+}
+
+.system-status {
+    font-family: 'Orbitron', sans-serif;
+    color: #5effb8;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 24px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.back:hover {
+    color: var(--cyan);
+}
+
+.hero {
+    text-align: center;
+    padding: 48px 0 30px;
+}
+
+.eyebrow {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cyan);
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-bottom: 16px;
+}
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(27px, 6vw, 55px);
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-shadow: 0 0 25px rgba(0,234,255,.4);
+}
+
+.subtitle {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    margin-top: 13px;
+}
+
+.orb-area {
+    width: 220px;
+    height: 220px;
+    margin: 28px auto 0;
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+
+.orbit {
+    position: absolute;
+    border: 1px solid rgba(0,234,255,.32);
+    border-radius: 50%;
+}
+
+.orbit.one {
+    width: 190px;
+    height: 190px;
+    animation: rotate 18s linear infinite;
+}
+
+.orbit.two {
+    width: 220px;
+    height: 220px;
+    border-style: dashed;
+    animation: rotate 28s linear infinite reverse;
+}
+
+.orbit.three {
+    width: 155px;
+    height: 155px;
+    border-color: rgba(168,85,247,.4);
+    animation: rotate 12s linear infinite;
+}
+
+.orbit::after {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: var(--cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--cyan);
+    top: 15%;
+    left: 12%;
+}
+
+.crystal {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 35% 28%, #e8ffff, #00cfff 18%, #0752a7 48%, #080e2c 75%);
+    box-shadow: 0 0 35px rgba(0,234,255,.8),
+                0 0 90px rgba(0,120,255,.3),
+                inset -15px -10px 30px rgba(0,0,0,.5);
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes float {
+    50% { transform: translateY(-10px) scale(1.06); }
+}
+
+.panel {
+    max-width: 700px;
+    margin: auto;
+    padding: 30px;
+    border: 1px solid rgba(0,234,255,.2);
+    border-radius: 14px;
+    background: var(--panel);
+    box-shadow: 0 0 45px rgba(0,100,255,.08);
+    backdrop-filter: blur(12px);
+}
+
+.panel-heading {
+    color: var(--cyan);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 24px;
+}
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+    animation: appear .45s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.start-screen {
+    text-align: center;
+    padding: 15px 0 10px;
+}
+
+.start-screen h2 {
+    font-size: 22px;
+    margin-bottom: 17px;
+}
+
+.description {
+    color: #94a9bd;
+    line-height: 2.1;
+    font-size: 13px;
+    margin: 18px 0 27px;
+}
+
+.main-button {
+    display: inline-block;
+    padding: 15px 34px;
+    color: white;
+    background: linear-gradient(110deg, #00bfff, #075eff);
+    border: 0;
+    border-radius: 5px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    box-shadow: 0 0 25px rgba(0,174,255,.25);
+    transition: .25s;
+    cursor: pointer;
+}
+
+.main-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 35px rgba(0,174,255,.55);
+}
+
+.secondary-button {
+    padding: 13px 22px;
+    color: var(--cyan);
+    background: transparent;
+    border: 1px solid rgba(0,234,255,.4);
+    border-radius: 5px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.secondary-button:hover {
+    background: rgba(0,234,255,.1);
+    border-color: var(--cyan);
+}
+
+.quiz-top {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    margin-bottom: 15px;
+}
+
+.progress {
+    height: 4px;
+    background: #182b42;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 28px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--blue), var(--cyan));
+    box-shadow: 0 0 12px var(--cyan);
+    transition: .4s;
+}
+
+.question {
+    display: none;
+}
+
+.question.active {
+    display: block;
+    animation: appear .4s ease;
+}
+
+.question h2 {
+    font-size: 19px;
+    margin: 12px 0 22px;
+}
+
+.question-sub {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.answer {
+    min-height: 65px;
+    padding: 13px;
+    background: rgba(0,234,255,.035);
+    color: #dffaff;
+    border: 1px solid rgba(0,234,255,.22);
+    border-radius: 7px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.answer:hover {
+    background: rgba(0,234,255,.13);
+    border-color: var(--cyan);
+    transform: translateY(-3px);
+    box-shadow: 0 0 18px rgba(0,234,255,.12);
+}
+
+.loading-screen {
+    text-align: center;
+    padding: 35px 0;
+}
+
+.loading-title {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cyan);
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.loading-percent {
+    font-family: 'Orbitron', sans-serif;
+    color: white;
+    font-size: 48px;
+    margin: 23px 0;
+    text-shadow: 0 0 25px var(--cyan);
+}
+
+.loading-track {
+    max-width: 390px;
+    height: 5px;
+    background: #15283e;
+    margin: auto;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.loading-fill {
+    height: 100%;
+    width: 0;
+    background: var(--cyan);
+    box-shadow: 0 0 15px var(--cyan);
+}
+
+.loading-message {
+    min-height: 22px;
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.loading-orb {
+    width: 85px;
+    height: 85px;
+    border: 2px solid var(--cyan);
+    border-radius: 50%;
+    margin: 25px auto;
+    box-shadow: 0 0 25px var(--cyan), inset 0 0 25px rgba(0,234,255,.4);
+    animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.15); opacity: .55; }
+}
+
+@keyframes scan {
+    to { transform: translateX(100%); }
+}
+
+.result-screen {
+    text-align: center;
+}
+
+.result-label {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cyan);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.result-rarity {
+    display: inline-block;
+    margin-top: 17px;
+    padding: 6px 15px;
+    border: 1px solid rgba(0,234,255,.35);
+    color: var(--cyan);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    border-radius: 20px;
+}
+
+.result-rarity.rare {
+    color: var(--gold);
+    border-color: var(--gold);
+    box-shadow: 0 0 15px rgba(255,209,102,.25);
+}
+
+.result-rarity.legendary {
+    color: #e3a2ff;
+    border-color: #b75bff;
+    box-shadow: 0 0 20px rgba(183,91,255,.4);
+}
+
+.result-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(24px, 5vw, 39px);
+    margin: 22px 0 13px;
+    text-shadow: 0 0 22px rgba(0,234,255,.55);
+}
+
+.result-name.rare {
+    color: var(--gold);
+    text-shadow: 0 0 25px rgba(255,209,102,.6);
+}
+
+.result-name.legendary {
+    color: #e6b1ff;
+    text-shadow: 0 0 30px #a855f7;
+}
+
+.result-description {
+    color: #a8bfd0;
+    font-size: 13px;
+    line-height: 2.1;
+    margin: 20px auto;
+    max-width: 510px;
+}
+
+.future-message {
+    padding: 19px;
+    margin: 22px 0;
+    border: 1px solid rgba(168,85,247,.35);
+    border-radius: 9px;
+    background: rgba(168,85,247,.06);
+    text-align: left;
+}
+
+.future-message h3 {
+    color: #c99aff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.future-message p {
+    font-size: 13px;
+    line-height: 2;
+    color: #e6d9ff;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 25px 0;
+    text-align: left;
+}
+
+.stat {
+    padding: 15px;
+    background: rgba(0,234,255,.04);
+    border: 1px solid rgba(0,234,255,.15);
+    border-radius: 7px;
+}
+
+.stat-name {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.stat-stars {
+    margin-top: 9px;
+    color: var(--gold);
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.lucky-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 22px 0;
+}
+
+.lucky-item {
+    background: rgba(0,234,255,.035);
+    border: 1px dashed rgba(0,234,255,.3);
+    padding: 14px;
+    border-radius: 7px;
+}
+
+.lucky-item span {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-bottom: 7px;
+}
+
+.lucky-item strong {
+    color: var(--cyan);
+    font-size: 13px;
+}
+
+.result-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.history {
+    max-width: 700px;
+    margin: 20px auto 0;
+    padding: 20px;
+    border: 1px solid rgba(0,234,255,.15);
+    border-radius: 10px;
+    background: rgba(7,19,40,.55);
+}
+
+.history-title {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cyan);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 13px;
+}
+
+.history-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.history-item {
+    color: #a8bfd0;
+    border: 1px solid rgba(0,234,255,.15);
+    padding: 7px 10px;
+    border-radius: 5px;
+    font-size: 10px;
+}
+
+footer {
+    text-align: center;
+    color: #536b82;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 45px;
+}
+
+.disclaimer {
+    text-align: center;
+    color: #566b7f;
+    font-size: 10px;
+    margin-top: 14px;
+    line-height: 1.8;
+}
+
+#flash {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0;
+    background: white;
+}
+
+#flash.active {
+    animation: flash .7s ease;
+}
+
+@keyframes flash {
+    0% { opacity: 0; }
+    20% { opacity: .8; }
+    100% { opacity: 0; }
+}
+
+@media(max-width:550px) {
+    .container { width: 92%; }
+    .panel { padding: 22px 16px; }
+    .answers { grid-template-columns: 1fr; }
+    .answer { min-height: 52px; }
+    .orb-area { transform: scale(.85); margin: 15px auto; }
+    .stats, .lucky-box { grid-template-columns: 1fr 1fr; }
+    .result-buttons button { width: 100%; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+.back-home {
+    position: fixed;
+    top: 25px;
+    left: 25px;
+    z-index: 1000;
+    padding: 12px 22px;
+    color: #00eaff;
+    text-decoration: none;
+    border: 1px solid #00eaff66;
+    border-radius: 6px;
+    background: #07152dcc;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.back-home:hover {
+    background: #0284c7;
+    color: white;
+    box-shadow: 0 0 25px #00eaff88;
+}
+.result-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.save-button {
+    width: 100%;
+    max-width: 300px;
+}
+
+.result-sub-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.result-sub-buttons button,
+.home-result-button {
+    flex: 1;
+    max-width: 200px;
+    text-align: center;
+}
+
+.home-result-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+@media(max-width:550px) {
+    .result-sub-buttons {
+        gap: 8px;
+    }
+
+    .result-sub-buttons button,
+    .home-result-button {
+        padding: 13px 8px;
+        font-size: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+    
+
+<canvas id="particles"></canvas>
+<div class="ambient one"></div>
+<div class="ambient two"></div>
+<div id="flash"></div>
+
+<div class="container">
+
+<header>
+    <div class="logo">ONUMA SYSTEMS</div>
+    <div class="system-status">● SYSTEM ONLINE</div>
+</header>
+
+<a href="index.html" class="back">← BACK TO HOME</a>
+
+<section class="hero">
+    <div class="eyebrow">NEXT GENERATION TECHNOLOGY</div>
+    <h1>FUTURE PREDICTOR</h1>
+    <p class="subtitle">YOUR DESTINY IS WAITING TO BE DISCOVERED</p>
+
+    <div class="orb-area">
+        <div class="orbit one"></div>
+        <div class="orbit two"></div>
+        <div class="orbit three"></div>
+        <div class="crystal"></div>
+    </div>
+</section>
+
+<div class="panel">
+
+    <!-- START -->
+    <section class="screen start-screen active" id="startScreen">
+        <div class="panel-heading">PREDICTION SYSTEM v2.0</div>
+        <h2>未来予測システムへようこそ。</h2>
+
+        <p class="description">
+            あなたの回答から未来の可能性を解析します。<br>
+            仕事、恋愛、金運、そして人生。<br>
+            未来の自分からメッセージが届くかもしれません。<br><br>
+            ただし、予測システムは時々暴走します。
+        </p>
+
+        <button class="main-button" onclick="startTest()">
+            START PREDICTION
+        </button>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="screen" id="quizScreen">
+
+        <div class="panel-heading">PERSONALITY DATA ANALYSIS</div>
+
+        <div class="quiz-top">
+            <span id="questionCount">QUESTION 01 / 08</span>
+            <span>DATA SCANNING</span>
+        </div>
+
+        <div class="progress">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div id="questionArea"></div>
+
+    </section>
+
+    <!-- LOADING -->
+    <section class="screen loading-screen" id="loadingScreen">
+        <div class="loading-title">ANALYZING YOUR DESTINY...</div>
+
+        <div class="loading-orb"></div>
+
+        <div class="loading-percent" id="loadingPercent">0%</div>
+
+        <div class="loading-track">
+            <div class="loading-fill" id="loadingFill"></div>
+        </div>
+
+        <div class="loading-message" id="loadingMessage">
+            未来データを取得中...
+        </div>
+    </section>
+
+    <!-- RESULT -->
+    <section class="screen result-screen" id="resultScreen">
+
+        <div class="result-label" id="resultLabel">
+            PREDICTION COMPLETE
+        </div>
+
+        <div class="result-rarity" id="resultRarity">
+            COMMON FUTURE
+        </div>
+
+        <h2 class="result-name" id="resultName"></h2>
+
+        <p class="result-description" id="resultDescription"></p>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-name">WORK / CAREER</div>
+                <div class="stat-stars" id="workStat"></div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-name">LOVE / RELATIONSHIP</div>
+                <div class="stat-stars" id="loveStat"></div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-name">MONEY / LUCK</div>
+                <div class="stat-stars" id="moneyStat"></div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-name">LIFE / ADVENTURE</div>
+                <div class="stat-stars" id="lifeStat"></div>
+            </div>
+        </div>
+
+        <div class="future-message">
+            <h3>MESSAGE FROM YOUR FUTURE SELF</h3>
+            <p id="futureMessage"></p>
+        </div>
+
+        <div class="lucky-box">
+            <div class="lucky-item">
+                <span>LUCKY ITEM</span>
+                <strong id="luckyItem"></strong>
+            </div>
+
+            <div class="lucky-item">
+                <span>LUCKY NUMBER</span>
+                <strong id="luckyNumber"></strong>
+            </div>
+        </div>
+
+        <div class="result-buttons">
+    <button class="main-button save-button" onclick="saveResult()">
+        SAVE RESULT
+    </button>
+
+    <div class="result-sub-buttons">
+        <button class="secondary-button" onclick="retryTest()">
+            TRY AGAIN
+        </button>
+
+        <a href="index.html" class="secondary-button home-result-button">
+            BACK TO HOME
+        </a>
+    </div>
+</div>
+
+    </section>
+
+</div>
+
+<div class="history" id="historyBox">
+    <div class="history-title">YOUR PREDICTION HISTORY</div>
+    <div class="history-list" id="historyList">
+        <span class="history-item">NO DATA YET</span>
+    </div>
+</div>
+
+<p class="disclaimer">
+    ※本コンテンツは娯楽目的のランダムな未来予測です。<br>
+    実際の未来や運勢を保証するものではありません。
+</p>
+
+<footer>
+    FUTURE PREDICTOR SYSTEM // ONUMA KANATA
+</footer>
+
+</div>
+
+<script>
+/* =================================
+   QUESTIONS
+================================= */
+
+const questions = [
+    {
+        title: "もし突然100万円を手に入れたら？",
+        sub: "あなたの金銭感覚を解析します。",
+        options: [
+            "旅行に行く",
+            "貯金・投資する",
+            "好きなものを買う",
+            "とりあえず寝る"
+        ]
+    },
+    {
+        title: "理想の休日は？",
+        sub: "生活スタイルを解析します。",
+        options: [
+            "遠くへ出かける",
+            "家でゆっくりする",
+            "友達と遊ぶ",
+            "予定を決めずに過ごす"
+        ]
+    },
+    {
+        title: "突然宇宙人に遭遇したら？",
+        sub: "未知への対応能力を解析します。",
+        options: [
+            "友達になる",
+            "逃げる",
+            "写真を撮る",
+            "とりあえず挨拶"
+        ]
+    },
+    {
+        title: "人生で一番大切なのは？",
+        sub: "価値観を解析します。",
+        options: [
+            "お金",
+            "自由",
+            "人とのつながり",
+            "睡眠"
+        ]
+    },
+    {
+        title: "突然世界がゾンビだらけになったら？",
+        sub: "サバイバル能力を解析します。",
+        options: [
+            "リーダーになる",
+            "安全な場所へ逃げる",
+            "仲間を集める",
+            "とりあえず様子を見る"
+        ]
+    },
+    {
+        title: "未来の自分に一つ聞くなら？",
+        sub: "未来への期待を解析します。",
+        options: [
+            "お金持ちになった？",
+            "幸せに暮らしてる？",
+            "夢は叶った？",
+            "ちゃんと寝てる？"
+        ]
+    },
+    {
+        title: "もし一つだけ能力を得られるなら？",
+        sub: "潜在能力を解析します。",
+        options: [
+            "時間を止める",
+            "瞬間移動",
+            "未来を予知する",
+            "空を飛ぶ"
+        ]
+    },
+    {
+        title: "あなたが一番欲しいものは？",
+        sub: "人生の方向性を解析します。",
+        options: [
+            "圧倒的な成功",
+            "自由な時間",
+            "最高の仲間",
+            "平穏な毎日"
+        ]
+    }
+];
+
+
+/* =================================
+   PREDICTIONS
+================================= */
+
+const predictions = [
+
+    {
+        name: "THE BILLIONAIRE",
+        rarity: "COMMON",
+        description: "あなたは将来、大きな成功を手にする可能性があります。突然のチャンスをつかみ、想像以上の結果を残すかもしれません。ただし、成功した後も財布の管理は忘れずに。",
+        message: "あの時、挑戦してよかった。迷ったら一歩踏み出してみろ。未来は思っているより面白い。",
+        item: "高級腕時計",
+        work: 5, love: 3, money: 5, life: 4
+    },
+
+    {
+        name: "THE LEGEND",
+        rarity: "COMMON",
+        description: "あなたは周囲の人から一目置かれる存在になるでしょう。何気ない努力が大きな結果につながり、いつしか伝説と呼ばれるようになるかもしれません。",
+        message: "自分を信じろ。今の小さな積み重ねが、未来の大きな自信になる。",
+        item: "青いスニーカー",
+        work: 5, love: 4, money: 4, life: 5
+    },
+
+    {
+        name: "THE MYSTERY",
+        rarity: "COMMON",
+        description: "あなたの未来は謎に包まれています。予測システムでも完全には解析できません。もしかすると、あなた自身が未来を変える存在なのかもしれません。",
+        message: "答えが見つからない時もある。でも、それが人生の面白さだ。",
+        item: "謎の鍵",
+        work: 3, love: 4, money: 3, life: 5
+    },
+
+    {
+        name: "THE SLEEPING KING",
+        rarity: "COMMON",
+        description: "あなたは将来、睡眠の重要性を世界に広める人物になるでしょう。最高の枕を開発し、世界中の人々に快眠を届ける未来が見えます。",
+        message: "無理するな。睡眠は最強の自己投資だ。あと5分だけ寝てもいい。",
+        item: "最高級まくら",
+        work: 3, love: 4, money: 4, life: 5
+    },
+
+    {
+        name: "THE ENTREPRENEUR",
+        rarity: "COMMON",
+        description: "あなたは新しいアイデアを形にする人物になるでしょう。小さな思いつきが、いつしか多くの人を驚かせるサービスへと成長するかもしれません。",
+        message: "完璧を待つな。まず作れ。未来は行動した人に近づいてくる。",
+        item: "銀色のノートPC",
+        work: 5, love: 3, money: 5, life: 4
+    },
+
+    {
+        name: "THE TRAVELER",
+        rarity: "COMMON",
+        description: "あなたの未来には、まだ見ぬ景色が待っています。世界中を旅し、多くの出会いを経験するでしょう。パスポートの期限には気をつけて。",
+        message: "知らない場所へ行ってみろ。そこで出会う人が、人生を変えるかもしれない。",
+        item: "旅人のバックパック",
+        work: 4, love: 4, money: 3, life: 5
+    },
+
+    {
+        name: "THE GENIUS",
+        rarity: "COMMON",
+        description: "あなたの才能が突然開花する未来を検出しました。周囲から天才と呼ばれる日が来るかもしれません。ただし、本人は最後まで自覚していないようです。",
+        message: "自分には無理だと思うな。まだ使っていない能力が眠っている。",
+        item: "謎のUSBメモリ",
+        work: 5, love: 3, money: 4, life: 4
+    },
+
+    {
+        name: "THE PEACEFUL",
+        rarity: "COMMON",
+        description: "あなたは穏やかで幸せな未来を手にするでしょう。大きな成功だけが幸せではありません。好きな人と笑い合う日々こそ、最高の宝物になるようです。",
+        message: "幸せは遠くにあるものじゃない。今あるものも大切にしろ。",
+        item: "お気に入りのマグカップ",
+        work: 3, love: 5, money: 3, life: 5
+    },
+
+    {
+        name: "THE GAMER KING",
+        rarity: "COMMON",
+        description: "あなたはゲームの世界で圧倒的な存在になるでしょう。気づけば世界ランキング上位。なお、現実世界の睡眠時間は少し減っているようです。",
+        message: "現実もゲームも楽しめ。人生にはコンティニューがないからな。",
+        item: "伝説のゲームパッド",
+        work: 3, love: 3, money: 4, life: 5
+    },
+
+    {
+        name: "THE RAMEN MASTER",
+        rarity: "COMMON",
+        description: "あなたは究極のラーメンを追い求める人物になるでしょう。全国の名店を巡り、いつしか自分だけの一杯を完成させる未来が見えます。",
+        message: "人生もラーメンも、最後まで味わい尽くせ。",
+        item: "黄金のレンゲ",
+        work: 4, love: 4, money: 4, life: 5
+    },
+
+    {
+        name: "THE SPACE EMPEROR",
+        rarity: "RARE",
+        description: "衝撃の未来を検出。あなたは宇宙帝国の皇帝になる可能性があります。地球の支配については慎重にご検討ください。",
+        message: "宇宙は広い。だが、まずは自分の部屋を片付けろ。",
+        item: "銀河の王冠",
+        work: 5, love: 5, money: 5, life: 5
+    },
+
+    {
+        name: "THE CHOSEN ONE",
+        rarity: "RARE",
+        description: "極めて珍しい未来を検出しました。あなたには世界を変える可能性があります。なお、予測システムでも具体的な方法は不明です。",
+        message: "君ならできる。たぶん。いや、きっとできる。",
+        item: "伝説のUSB",
+        work: 5, love: 5, money: 5, life: 5
+    },
+
+    {
+        name: "THE TIME TRAVELER",
+        rarity: "RARE",
+        description: "あなたは時間を超える存在になるようです。過去の自分にアドバイスを送り、未来の自分から返信を受け取るでしょう。",
+        message: "過去を後悔するな。未来から見れば、すべてが必要な経験だった。",
+        item: "時空の懐中時計",
+        work: 5, love: 4, money: 4, life: 5
+    },
+
+    {
+        name: "THE DRAGON RIDER",
+        rarity: "RARE",
+        description: "あなたの未来には伝説のドラゴンが登場します。なぜかドラゴンに気に入られ、空を自由に飛び回る日々が始まるでしょう。",
+        message: "大きな夢を持て。常識に縛られる必要はない。",
+        item: "ドラゴンの鱗",
+        work: 4, love: 5, money: 4, life: 5
+    },
+
+    {
+        name: "THE INTERNET STAR",
+        rarity: "RARE",
+        description: "あなたの投稿が世界中で話題になる未来を検出しました。フォロワー数は急増。通知が止まらなくなる可能性があります。",
+        message: "誰かと比べるな。自分らしさを大切にしろ。",
+        item: "光るスマートフォン",
+        work: 5, love: 4, money: 5, life: 4
+    },
+
+    {
+        name: "THE LEGENDARY CHEF",
+        rarity: "RARE",
+        description: "あなたは料理界の頂点に立つ未来を持っています。謎の食材を組み合わせ、誰も見たことのない料理を生み出すでしょう。",
+        message: "失敗を恐れるな。最高のレシピは挑戦から生まれる。",
+        item: "伝説のフライパン",
+        work: 5, love: 4, money: 5, life: 5
+    },
+
+    {
+        name: "THE GALAXY HERO",
+        rarity: "LEGENDARY",
+        description: "銀河規模の未来が検出されました。あなたは宇宙を救う英雄になるようです。地球代表として、どうかよろしくお願いします。",
+        message: "君が思うより、君には大きな可能性がある。恐れず進め。",
+        item: "銀河の剣",
+        work: 5, love: 5, money: 5, life: 5
+    },
+
+    {
+        name: "THE IMMORTAL",
+        rarity: "LEGENDARY",
+        description: "未来データが異常値を示しています。あなたは永遠に生きる可能性があります。なお、退屈しないための趣味を探す必要がありそうです。",
+        message: "限られた時間だからこそ、今を大切にしろ。",
+        item: "不老不死の薬",
+        work: 5, love: 5, money: 5, life: 5
+    },
+
+    {
+        name: "THE GOD MODE",
+        rarity: "LEGENDARY",
+        description: "解析不能。未来のすべての可能性があなたに集中しています。あなたはもはや予測する側の存在なのかもしれません。",
+        message: "未来は誰かに決められるものではない。君自身が作るものだ。",
+        item: "創造主の指輪",
+        work: 5, love: 5, money: 5, life: 5
+    },
+
+    {
+        name: "THE POTATO",
+        rarity: "COMMON",
+        description: "衝撃の解析結果。あなたは将来、じゃがいもになる可能性があります。なぜこの結果が出たのか、システムにも理解できません。",
+        message: "形が変わっても、自分らしさを忘れるな。あと芽には気をつけろ。",
+        item: "黄金のじゃがいも",
+        work: 1, love: 5, money: 3, life: 5
+    },
+
+    {
+        name: "THE CAT EMPEROR",
+        rarity: "RARE",
+        description: "世界中の猫があなたを認める未来が見えます。あなたは猫の王として君臨し、毎日大量の猫に囲まれるでしょう。",
+        message: "人間関係も大事だが、猫との関係も大切にしろ。",
+        item: "猫の王冠",
+        work: 4, love: 5, money: 4, life: 5
+    },
+
+    {
+        name: "THE PROFESSIONAL NAPPER",
+        rarity: "COMMON",
+        description: "あなたは昼寝のプロフェッショナルになるでしょう。世界中のベッドを研究し、最高の睡眠環境を作り上げる未来が見えます。",
+        message: "休むことも仕事の一つだ。罪悪感を持たずに休め。",
+        item: "雲のクッション",
+        work: 3, love: 4, money: 3, life: 5
+    },
+
+    {
+        name: "THE ALIEN FRIEND",
+        rarity: "RARE",
+        description: "宇宙人との友好関係を築く未来を検出しました。地球と宇宙の架け橋となり、銀河交流大使に任命されるかもしれません。",
+        message: "違いを恐れるな。新しい出会いは世界を広げる。",
+        item: "宇宙人の名刺",
+        work: 5, love: 5, money: 4, life: 5
+    },
+
+    {
+        name: "THE LUCKY DUCK",
+        rarity: "COMMON",
+        description: "あなたは驚異的な幸運を持っています。道を歩けば小銭を拾い、抽選に当たり、なぜかいつも席が空いているでしょう。",
+        message: "幸運は意外と身近にある。小さなチャンスを見逃すな。",
+        item: "幸運のアヒル",
+        work: 4, love: 4, money: 5, life: 5
+    },
+
+    {
+        name: "THE FINAL BOSS",
+        rarity: "RARE",
+        description: "あなたは未来でラスボスとして登場します。世界中の勇者があなたに挑戦するでしょう。弱点は、たぶんプリンです。",
+        message: "強くなれ。でも、たまには誰かに頼ってもいい。",
+        item: "ラスボスのマント",
+        work: 5, love: 4, money: 5, life: 5
+    },
+
+    {
+        name: "THE CLOUD WALKER",
+        rarity: "COMMON",
+        description: "あなたは雲の上を歩く未来を手にします。自由で穏やかな毎日。たまに雲から落ちないよう注意してください。",
+        message: "焦らなくていい。自分のペースで進め。",
+        item: "空色のブーツ",
+        work: 3, love: 5, money: 3, life: 5
+    },
+
+    {
+        name: "THE SECRET AGENT",
+        rarity: "RARE",
+        description: "あなたは秘密組織にスカウトされる未来があります。世界の危機を救う任務が待っています。コードネームはまだ決まっていません。",
+        message: "冷静さを忘れるな。大切な場面ほど落ち着いて行動しろ。",
+        item: "暗号化メガネ",
+        work: 5, love: 3, money: 4, life: 5
+    },
+
+    {
+        name: "THE KING OF MEMES",
+        rarity: "RARE",
+        description: "あなたはインターネット文化の象徴になります。あなたの何気ない一言が世界中でミーム化する未来が見えます。",
+        message: "笑いを忘れるな。面白いことは人生を豊かにする。",
+        item: "伝説のキーボード",
+        work: 4, love: 4, money: 5, life: 5
+    },
+
+    {
+        name: "THE OCEAN MASTER",
+        rarity: "COMMON",
+        description: "海の生き物たちと心を通わせる未来が見えます。伝説の巨大魚との出会いが、あなたの人生を変えるかもしれません。",
+        message: "知らない世界に飛び込め。そこには新しい発見がある。",
+        item: "深海の宝石",
+        work: 4, love: 4, money: 4, life: 5
+    },
+
+    {
+        name: "THE CHOCOLATE KING",
+        rarity: "COMMON",
+        description: "あなたはチョコレート帝国を築く未来を持っています。世界中の甘党があなたのもとへ集まるでしょう。",
+        message: "好きなものを大切にしろ。情熱は人生を動かす。",
+        item: "黄金のチョコレート",
+        work: 4, love: 5, money: 4, life: 5
+    }
+
+];
+
+
+/* =================================
+   STATE
+================================= */
+
+let currentQuestion = 0;
+let answers = [];
+let currentResult = null;
+let analysisTimer = null;
+let history = [];
+
+try {
+    history = JSON.parse(
+        localStorage.getItem("futurePredictorHistory") || "[]"
+    );
+
+    if (!Array.isArray(history)) history = [];
+} catch {
+    history = [];
+}
+
+const loadingMessages = [
+    "未来データを取得中...",
+    "時間軸との接続を確立...",
+    "並行世界をスキャン中...",
+    "運命の確率を計算中...",
+    "未来の自分と通信中...",
+    "予測結果を生成中..."
+];
+
+
+/* =================================
+   SCREEN CONTROL
+================================= */
+
+function showScreen(id) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+}
+
+
+/* =================================
+   START QUIZ
+================================= */
+
+function startTest() {
+    if (analysisTimer) {
+        clearInterval(analysisTimer);
+        analysisTimer = null;
+    }
+
+    currentQuestion = 0;
+    answers = [];
+    currentResult = null;
+
+    renderQuestion();
+    showScreen("quizScreen");
+}
+
+function renderQuestion() {
+    const question = questions[currentQuestion];
+
+    document.getElementById("questionCount").textContent =
+        `QUESTION ${String(currentQuestion + 1).padStart(2, "0")} / 08`;
+
+    document.getElementById("progressFill").style.width =
+        (currentQuestion / questions.length * 100) + "%";
+
+    const area = document.getElementById("questionArea");
+
+    area.innerHTML = `
+        <div class="question-sub">${question.sub}</div>
+        <div class="question active">
+            <h2>${question.title}</h2>
+            <div class="answers">
+                ${question.options.map((option, index) => `
+                    <button class="answer" data-answer="${index}">
+                        ${option}
+                    </button>
+                `).join("")}
+            </div>
+        </div>
+    `;
+
+    area.querySelectorAll(".answer").forEach(button => {
+        button.addEventListener("click", () => {
+            answer(Number(button.dataset.answer));
+        });
+    });
+}
+
+function answer(value) {
+    answers.push(value);
+    currentQuestion++;
+
+    document.getElementById("progressFill").style.width =
+        (currentQuestion / questions.length * 100) + "%";
+
+    if (currentQuestion < questions.length) {
+        renderQuestion();
+    } else {
+        startAnalysis();
+    }
+}
+
+
+/* =================================
+   ANALYSIS ANIMATION
+================================= */
+
+function startAnalysis() {
+    showScreen("loadingScreen");
+
+    let progress = 0;
+
+    const percent = document.getElementById("loadingPercent");
+    const fill = document.getElementById("loadingFill");
+    const message = document.getElementById("loadingMessage");
+
+    let messageIndex = 0;
+
+    analysisTimer = setInterval(() => {
+
+        progress += Math.floor(Math.random() * 5) + 2;
+
+        if (progress >= 100) progress = 100;
+
+        percent.textContent = progress + "%";
+        fill.style.width = progress + "%";
+
+        const nextIndex = Math.min(
+            Math.floor(progress / 17),
+            loadingMessages.length - 1
+        );
+
+        if (nextIndex !== messageIndex) {
+            messageIndex = nextIndex;
+            message.textContent = loadingMessages[messageIndex];
+        }
+
+        if (progress >= 100) {
+            clearInterval(analysisTimer);
+            analysisTimer = null;
+
+            setTimeout(showResult, 700);
+        }
+
+    }, 140);
+}
+
+
+/* =================================
+   PREDICTION ENGINE
+================================= */
+
+function choosePrediction() {
+
+    const random = Math.random();
+
+    let rarity;
+
+    if (random < 0.005) {
+        rarity = "LEGENDARY";
+    } else if (random < 0.08) {
+        rarity = "RARE";
+    } else {
+        rarity = "COMMON";
+    }
+
+    let candidates = predictions.filter(
+        prediction => prediction.rarity === rarity
+    );
+
+    const score = answers.reduce((sum, value) => sum + value, 0);
+
+    const index = (score + Math.floor(Math.random() * candidates.length))
+        % candidates.length;
+
+    return candidates[index];
+}
+
+
+/* =================================
+   RESULT
+================================= */
+
+function showResult() {
+
+    currentResult = choosePrediction();
+
+    const result = currentResult;
+
+    const rarityElement = document.getElementById("resultRarity");
+    const nameElement = document.getElementById("resultName");
+
+    rarityElement.textContent = result.rarity + " FUTURE";
+    rarityElement.className = "result-rarity " +
+        result.rarity.toLowerCase();
+
+    nameElement.textContent = result.name;
+    nameElement.className = "result-name " +
+        result.rarity.toLowerCase();
+
+    document.getElementById("resultLabel").textContent =
+        result.rarity === "LEGENDARY"
+        ? "★★★ LEGENDARY FUTURE DETECTED ★★★"
+        : result.rarity === "RARE"
+        ? "★ RARE FUTURE DETECTED ★"
+        : "PREDICTION COMPLETE";
+
+    document.getElementById("resultDescription").textContent =
+        result.description;
+
+    document.getElementById("futureMessage").textContent =
+        result.message;
+
+    document.getElementById("luckyItem").textContent =
+        result.item;
+
+    document.getElementById("luckyNumber").textContent =
+        Math.floor(Math.random() * 99) + 1;
+
+    setStars("workStat", result.work);
+    setStars("loveStat", result.love);
+    setStars("moneyStat", result.money);
+    setStars("lifeStat", result.life);
+
+    if (result.rarity === "LEGENDARY") {
+        document.getElementById("flash").classList.remove("active");
+        void document.getElementById("flash").offsetWidth;
+        document.getElementById("flash").classList.add("active");
+    }
+
+    saveHistory(result.name);
+    renderHistory();
+
+    showScreen("resultScreen");
+}
+
+function setStars(id, value) {
+    document.getElementById(id).textContent =
+        "★".repeat(value) + "☆".repeat(5 - value);
+}
+
+
+/* =================================
+   HISTORY
+================================= */
+
+function saveHistory(name) {
+    history.unshift({
+        name,
+        date: new Date().toLocaleDateString("ja-JP")
+    });
+
+    history = history.slice(0, 5);
+
+    try {
+        localStorage.setItem(
+            "futurePredictorHistory",
+            JSON.stringify(history)
+        );
+    } catch {
+        // Storage unavailable: current session still works.
+    }
+}
+
+function renderHistory() {
+    const list = document.getElementById("historyList");
+
+    if (!history.length) {
+        list.innerHTML =
+            '<span class="history-item">NO DATA YET</span>';
+        return;
+    }
+
+    list.innerHTML = history.map(item => `
+        <span class="history-item">
+            ${escapeHTML(item.name)}
+        </span>
+    `).join("");
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+
+/* =================================
+   SAVE RESULT AS IMAGE
+================================= */
+
+async function saveResult() {
+
+    if (!currentResult) return;
+
+    const button = document.querySelector(
+        "#resultScreen .main-button"
+    );
+
+    button.disabled = true;
+    button.textContent = "GENERATING...";
+
+    try {
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = 1200;
+        canvas.height = 1500;
+
+        const gradient = ctx.createLinearGradient(0, 0, 1200, 1500);
+        gradient.addColorStop(0, "#06162f");
+        gradient.addColorStop(1, "#030713");
+
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, 1200, 1500);
+
+        ctx.strokeStyle = "rgba(0,234,255,.35)";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(35, 35, 1130, 1430);
+
+        ctx.textAlign = "center";
+
+        ctx.fillStyle = "#00eaff";
+        ctx.font = "bold 28px Arial";
+        ctx.fillText("ONUMA SYSTEMS", 600, 120);
+
+        ctx.font = "bold 65px Arial";
+        ctx.fillText("FUTURE PREDICTOR", 600, 235);
+
+        ctx.font = "24px Arial";
+        ctx.fillStyle = "#8faec5";
+        ctx.fillText("YOUR FUTURE HAS BEEN PREDICTED", 600, 290);
+
+        ctx.fillStyle = currentResult.rarity === "LEGENDARY"
+            ? "#d8a4ff"
+            : currentResult.rarity === "RARE"
+            ? "#ffd166"
+            : "#00eaff";
+
+        ctx.font = "bold 32px Arial";
+        ctx.fillText(currentResult.rarity + " FUTURE", 600, 450);
+
+        ctx.font = "bold 55px Arial";
+        ctx.fillText(currentResult.name, 600, 560);
+
+        ctx.fillStyle = "#d5e9f5";
+        ctx.font = "26px Arial";
+
+        wrapText(
+            ctx,
+            currentResult.description,
+            600,
+            680,
+            900,
+            48
+        );
+
+        ctx.fillStyle = "#c99aff";
+        ctx.font = "bold 25px Arial";
+        ctx.fillText("MESSAGE FROM YOUR FUTURE SELF", 600, 1030);
+
+        ctx.fillStyle = "#e6d9ff";
+        ctx.font = "25px Arial";
+
+        wrapText(
+            ctx,
+            currentResult.message,
+            600,
+            1100,
+            900,
+            45
+        );
+
+        ctx.fillStyle = "#00eaff";
+        ctx.font = "bold 26px Arial";
+        ctx.fillText("LUCKY ITEM : " + currentResult.item, 600, 1300);
+
+        ctx.fillStyle = "#718ba3";
+        ctx.font = "20px Arial";
+        ctx.fillText("ENTERTAINMENT ONLY / ONUMA KANATA", 600, 1400);
+
+        const blob = await new Promise(resolve => {
+            canvas.toBlob(resolve, "image/png");
+        });
+
+        if (!blob) throw new Error("Image generation failed");
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "future-prediction.png";
+        link.click();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    } catch (error) {
+        alert("画像を保存できませんでした。もう一度お試しください。");
+    } finally {
+        button.disabled = false;
+        button.textContent = "SAVE RESULT";
+    }
+}
+
+function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+    const words = String(text).split("");
+    let line = "";
+    let currentY = y;
+
+    for (const char of words) {
+        const test = line + char;
+
+        if (ctx.measureText(test).width > maxWidth && line) {
+            ctx.fillText(line, x, currentY);
+            line = char;
+            currentY += lineHeight;
+        } else {
+            line = test;
+        }
+    }
+
+    if (line) ctx.fillText(line, x, currentY);
+}
+
+
+/* =================================
+   RETRY
+================================= */
+
+function retryTest() {
+    startTest();
+}
+
+
+/* =================================
+   BACKGROUND PARTICLES
+================================= */
+
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth * devicePixelRatio;
+    canvas.height = window.innerHeight * devicePixelRatio;
+
+    ctx.setTransform(
+        devicePixelRatio, 0, 0,
+        devicePixelRatio, 0, 0
+    );
+
+    createParticles();
+}
+
+function createParticles() {
+    const count = Math.min(
+        70,
+        Math.floor(window.innerWidth / 16)
+    );
+
+    particles = [];
+
+    for (let i = 0; i < count; i++) {
+        particles.push({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            size: Math.random() * 2 + .5,
+            speed: Math.random() * .5 + .1,
+            opacity: Math.random() * .6 + .2
+        });
+    }
+}
+
+function animateParticles() {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+    particles.forEach(p => {
+        p.y -= p.speed;
+
+        if (p.y < -5) {
+            p.y = window.innerHeight + 5;
+            p.x = Math.random() * window.innerWidth;
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(0,234,255,${p.opacity})`;
+        ctx.fill();
+    });
+
+    requestAnimationFrame(animateParticles);
+}
+
+window.addEventListener("resize", resizeCanvas);
+
+resizeCanvas();
+animateParticles();
+renderHistory();
+
+</script>
+
+</body>
+</html>
