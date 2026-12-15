@@ -1,19 +1,235 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <title>初めてのWebサイト</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #071426;
+    color: #eaf3ff;
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 8%;
+    border-bottom: 1px solid #1c3555;
+}
+
+.logo {
+    color: #42baff;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+nav a {
+    color: #b8cce3;
+    text-decoration: none;
+    margin-left: 24px;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: #42baff;
+}
+
+.hero {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 12%;
+    background:
+        radial-gradient(circle at 80% 40%, #123b68 0%, transparent 35%);
+}
+
+.tag {
+    color: #42baff;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+h1 {
+    font-size: clamp(42px, 8vw, 76px);
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+h1 span {
+    color: #42baff;
+}
+
+.hero p {
+    color: #a8bdd5;
+    max-width: 500px;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 28px;
+    border: 1px solid #42baff;
+    border-radius: 5px;
+    color: #42baff;
+    text-decoration: none;
+    width: fit-content;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background: #42baff;
+    color: #071426;
+}
+
+section {
+    padding: 80px 12%;
+}
+
+.section-title {
+    color: #42baff;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+h2 {
+    font-size: 32px;
+    margin: 10px 0 30px;
+}
+
+.card {
+    background: #10243c;
+    border: 1px solid #1c4267;
+    border-radius: 12px;
+    padding: 30px;
+    margin-top: 20px;
+}
+
+.card p {
+    color: #b8cce3;
+}
+
+.skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.skill {
+    padding: 22px;
+    text-align: center;
+    background: #10243c;
+    border: 1px solid #1c4267;
+    border-radius: 10px;
+    color: #42baff;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #718ba8;
+    border-top: 1px solid #1c3555;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 8px;
+        font-size: 11px;
+    }
+
+    .hero {
+        min-height: 65vh;
+        padding: 60px 8%;
+    }
+
+    section {
+        padding: 60px 8%;
+    }
+}
+</style>
 </head>
+
 <body>
-    <h1>こんにちは！</h1>
-    <p>これが僕の初めてのWebサイトです。</p>
 
-    <h2>プロフィール</h2>
-    <p>趣味：サッカー、ゲーム</p>
-    <p>目標：プログラミングを習得する！</p>
+<header>
+    <div class="logo">PORTFOLIO.</div>
+    <nav>
+        <a href="#about">ABOUT</a>
+        <a href="#skills">SKILLS</a>
+        <a href="#goals">GOALS</a>
+    </nav>
+</header>
 
-    <button onclick="alert('ようこそ！')">
-        クリックしてね！
-    </button>
+<div class="hero">
+    <div class="tag">WELCOME TO MY WORLD</div>
+    <h1>HELLO,<br> I'M <span>YOUR NAME.</span></h1>
+    <p>
+        Exploring technology.<br>
+        Learning, creating and challenging myself
+        to build something new.
+    </p>
+    <a href="#about" class="button">EXPLORE MORE →</a>
+</div>
+
+<section id="about">
+    <div class="section-title">01 / ABOUT</div>
+    <h2>Who I Am.</h2>
+    <div class="card">
+        <p>
+            はじめまして。プロフィールをご覧いただきありがとうございます。<br>
+            現在、プログラミングやWeb制作を勉強中です。<br>
+            新しい技術を学びながら、自分の可能性を広げています。
+        </p>
+    </div>
+</section>
+
+<section id="skills">
+    <div class="section-title">02 / SKILLS</div>
+    <h2>What I'm Learning.</h2>
+    <div class="skills">
+        <div class="skill">JAVA</div>
+        <div class="skill">HTML</div>
+        <div class="skill">CSS</div>
+        <div class="skill">WEB DESIGN</div>
+    </div>
+</section>
+
+<section id="goals">
+    <div class="section-title">03 / GOALS</div>
+    <h2>My Vision.</h2>
+    <div class="card">
+        <p>
+            目標は、技術力と人間力を兼ね備えたエンジニアになること。<br>
+            小さな挑戦を積み重ね、自分の手で価値あるものを作っていきます。
+        </p>
+    </div>
+</section>
+
+<footer>
+    © 2026 MY PORTFOLIO. ALL RIGHTS RESERVED.
+</footer>
+
 </body>
 </html>
