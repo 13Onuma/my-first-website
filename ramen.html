@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Ramen Life | Onuma Kanata</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #050816;
+    color: white;
+    font-family: Arial, "Noto Sans JP", sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 30%, #0755ff22, transparent 35%),
+        radial-gradient(circle at 80% 70%, #00d9ff18, transparent 35%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+header {
+    padding: 25px 8%;
+    border-bottom: 1px solid #38bdf833;
+    background: #050816cc;
+}
+
+.logo {
+    color: #38bdf8;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.hero {
+    min-height: 75vh;
+    padding: 100px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.hero-text {
+    max-width: 550px;
+    animation: slideIn 1s ease;
+}
+
+.tag {
+    color: #38bdf8;
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(45px, 7vw, 75px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+h1 span {
+    color: #38bdf8;
+    text-shadow: 0 0 25px #0ea5e9;
+}
+
+.hero-text p.description {
+    color: #94a3b8;
+    line-height: 2;
+}
+
+.hero-image {
+    width: 420px;
+    max-width: 100%;
+    height: 300px;
+    border: 2px solid #38bdf8;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 35px #0284c766;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+section {
+    padding: 80px 10%;
+}
+
+.section-title {
+    color: #38bdf8;
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.section-sub {
+    color: #64748b;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 40px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #101a35cc;
+    border: 1px solid #1e4770;
+    padding: 25px;
+    border-radius: 12px;
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #38bdf8;
+    box-shadow: 0 0 25px #0284c744;
+}
+
+.card h3 {
+    color: #38bdf8;
+    margin: 15px 0;
+}
+
+.card p {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.ramen-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #38bdf855;
+}
+
+.favorite {
+    text-align: center;
+    padding: 70px 10%;
+    background: #101a3588;
+    border-top: 1px solid #1e4770;
+    border-bottom: 1px solid #1e4770;
+}
+
+.favorite h2 {
+    color: #38bdf8;
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.favorite p {
+    color: #cbd5e1;
+    line-height: 2;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 15px 30px;
+    color: #38bdf8;
+    border: 1px solid #38bdf8;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.back:hover {
+    background: #0284c7;
+    color: white;
+    box-shadow: 0 0 25px #0284c7;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #64748b;
+    border-top: 1px solid #1e4770;
+    font-size: 12px;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media (max-width: 700px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 70px 7%;
+    }
+
+    .hero-image {
+        height: 220px;
+    }
+
+    section {
+        padding: 60px 7%;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ONUMA KANATA</div>
+</header>
+
+<main>
+
+    <div class="hero">
+        <div class="hero-text">
+            <p class="tag">MY FAVORITE FOOD</p>
+            <h1>MY<br><span>RAMEN</span><br>LIFE.</h1>
+            <p class="description">
+                一杯のラーメンにこだわりを。<br>
+                味・香り・スープ、すべてを楽しむ。<br>
+                最高の一杯を探すラーメン巡り。
+            </p>
+        </div>
+    </div>
+
+    <section>
+        <h2 class="section-title">MY FAVORITE RAMEN</h2>
+        <p class="section-sub">RAMEN COLLECTION</p>
+
+        <div class="cards">
+
+            <!-- 1つ目：ラーメンONE -->
+            <div class="card">
+                <img class="ramen-image"
+                     src="https://aihome.biz/wp-content/uploads/2025/09/temp_1756721805541.png"
+                     alt="ラーメンONE">
+                <h3>ラーメンONE</h3>
+                <p>
+                    実家から徒歩5分のところにあるお店。昔から通っており今まで食べてきた油そばでNo1
+                </p>
+            </div>
+
+            <!-- 2つ目：麺龍 -->
+            <div class="card">
+                <img class="ramen-image"
+                     src="https://images.miil.me/j/146880f2-55ee-11e8-94ca-22000aa90559.jpg"
+                     alt="麺龍">
+                <h3>麺龍</h3>
+                <p>
+                    高校時代に部活帰りに沢山通っていたお店。店主は強面だが味は絶品で帰りに「美味しかったです」と
+                    伝えると若干嬉しそうな顔をする
+                </p>
+            </div>
+
+            <!-- 3つ目：かず家 -->
+            <div class="card">
+                <img class="ramen-image"
+                     src="https://th.bing.com/th/id/OIP.bHzqK1kvdW21x4uVDqazIQHaEK?w=432&h=243&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                     alt="かず家">
+                <h3>かず家</h3>
+                <p>
+                    4月に東京に引っ越してきてから一番感動したラーメン。家形で濃厚なスープ。
+                    家からも近く、夜中までやっているためお世話になっている
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="favorite">
+        <h2>RAMEN IS MY HAPPINESS.</h2>
+        <p>
+            新しいお店を見つけたり、いつものお気に入りを食べたり。<br>
+            ラーメンには何度でも食べたくなる魅力があります。<br>
+            これからも自分だけのお気に入りの一杯を探していきます。
+        </p>
+
+        <a href="index.html" class="back">← BACK TO HOME</a>
+    </div>
+
+</main>
+
+<footer>
+    © 2026 13ONUMA. ALL RIGHTS RESERVED.
+</footer>
+
+</body>
+</html>
