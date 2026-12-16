@@ -1,0 +1,907 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DAILY CHALLENGE | ONUMA KANATA</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #030713;
+    color: #eafaff;
+    font-family: 'Noto Sans JP', sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(0,234,255,.12), transparent 35%),
+        radial-gradient(circle at 80% 80%, rgba(125,70,255,.12), transparent 35%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.container {
+    width: 90%;
+    max-width: 950px;
+    margin: auto;
+    padding: 65px 0;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.sub-title {
+    color: #00eaff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    letter-spacing: 5px;
+}
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(30px, 6vw, 48px);
+    margin: 12px 0;
+    text-shadow: 0 0 25px rgba(0,234,255,.5);
+}
+
+header p {
+    color: #8295aa;
+    font-size: 13px;
+}
+
+.panel {
+    background: rgba(10,22,43,.85);
+    border: 1px solid rgba(0,234,255,.2);
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 0 30px rgba(0,234,255,.04);
+}
+
+.section-label {
+    color: #00eaff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.stat {
+    background: rgba(0,234,255,.05);
+    border: 1px solid rgba(0,234,255,.15);
+    border-radius: 12px;
+    padding: 17px 10px;
+    text-align: center;
+}
+
+.stat-label {
+    color: #8295aa;
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    color: #00eaff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.level-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 10px;
+}
+
+.level-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+}
+
+.exp-text {
+    font-size: 11px;
+    color: #00eaff;
+}
+
+.progress-bg {
+    height: 10px;
+    background: #15243b;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #00aaff, #00ffee);
+    border-radius: 20px;
+    box-shadow: 0 0 15px #00eaff;
+    transition: width .5s;
+}
+
+.mission-card {
+    border: 1px solid rgba(0,234,255,.25);
+    border-radius: 14px;
+    padding: 25px;
+    background: linear-gradient(135deg, rgba(0,234,255,.08), rgba(100,50,255,.08));
+}
+
+.mission-type {
+    color: #00eaff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.mission-title {
+    font-size: 22px;
+    margin: 15px 0 10px;
+}
+
+.mission-description {
+    color: #91a5bb;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.mission-exp {
+    color: #00eaff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    margin-top: 17px;
+}
+
+button, .home-button {
+    border: none;
+    cursor: pointer;
+    border-radius: 30px;
+    padding: 13px 22px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: .25s;
+    text-decoration: none;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-button {
+    background: #00eaff;
+    color: #03101c;
+    box-shadow: 0 0 20px rgba(0,234,255,.25);
+}
+
+.main-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px rgba(0,234,255,.55);
+}
+
+.secondary-button, .home-button {
+    background: transparent;
+    border: 1px solid rgba(0,234,255,.35);
+    color: #9bc5d3;
+}
+
+.secondary-button:hover, .home-button:hover {
+    border-color: #00eaff;
+    color: #00eaff;
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.random-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.random-box p {
+    color: #8295aa;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    background: rgba(0,234,255,.04);
+    border-radius: 9px;
+    border: 1px solid rgba(0,234,255,.1);
+}
+
+.history-title {
+    font-size: 13px;
+}
+
+.history-date {
+    color: #8295aa;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.history-exp {
+    color: #00eaff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.empty {
+    text-align: center;
+    color: #667c92;
+    font-size: 12px;
+    padding: 20px 0;
+}
+
+.data-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+footer {
+    text-align: center;
+    color: #52677d;
+    font-size: 10px;
+    margin-top: 35px;
+    letter-spacing: 2px;
+}
+
+.notice {
+    color: #8195aa;
+    font-size: 11px;
+    line-height: 1.8;
+    margin-top: 14px;
+}
+
+#toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translate(-50%, 20px);
+    background: #00eaff;
+    color: #03101c;
+    padding: 13px 22px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    opacity: 0;
+    pointer-events: none;
+    transition: .3s;
+    z-index: 10;
+    white-space: nowrap;
+}
+
+#toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+@media(max-width:600px) {
+    .container {
+        padding: 40px 0;
+    }
+
+    .panel {
+        padding: 19px;
+    }
+
+    .stats {
+        gap: 7px;
+    }
+
+    .stat {
+        padding: 13px 5px;
+    }
+
+    .stat-value {
+        font-size: 18px;
+    }
+
+    .mission-title {
+        font-size: 18px;
+    }
+
+    .random-box {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .random-box button {
+        width: 100%;
+    }
+
+    .button-row button,
+    .data-buttons button {
+        flex: 1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <div class="sub-title">PERSONAL GROWTH SYSTEM</div>
+    <h1>DAILY CHALLENGE</h1>
+    <p>小さな挑戦を積み重ねて、自分を成長させよう。</p>
+</header>
+
+<section class="panel">
+    <div class="section-label">MY STATUS</div>
+
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-label">LEVEL</div>
+            <div class="stat-value" id="level">1</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label">TOTAL EXP</div>
+            <div class="stat-value" id="totalExp">0</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label">STREAK</div>
+            <div class="stat-value" id="streak">0</div>
+        </div>
+    </div>
+
+    <div class="level-info">
+        <div class="level-name" id="levelName">BEGINNER</div>
+        <div class="exp-text" id="expText">0 / 100 EXP</div>
+    </div>
+
+    <div class="progress-bg">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="section-label">TODAY'S CHALLENGE</div>
+
+    <div class="mission-card">
+        <div class="mission-type" id="dailyType">DAILY MISSION</div>
+        <h2 class="mission-title" id="dailyTitle">読み込み中...</h2>
+        <p class="mission-description" id="dailyDescription"></p>
+        <div class="mission-exp" id="dailyExp"></div>
+    </div>
+
+    <div class="button-row">
+        <button class="main-button" id="dailyComplete" onclick="completeMission('daily')">
+            COMPLETE
+        </button>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="section-label">RANDOM CHALLENGE</div>
+
+    <div class="random-box">
+        <p>ボタンを押して新しいミッションを引こう。<br>普段やらないことにも挑戦してみよう！</p>
+        <button class="secondary-button" onclick="drawRandomMission()">
+            DRAW MISSION ↻
+        </button>
+    </div>
+
+    <div class="mission-card" id="randomCard" style="margin-top:20px; display:none;">
+        <div class="mission-type">RANDOM MISSION</div>
+        <h2 class="mission-title" id="randomTitle"></h2>
+        <p class="mission-description" id="randomDescription"></p>
+        <div class="mission-exp" id="randomExp"></div>
+        <div class="button-row">
+            <button class="main-button" id="randomComplete" onclick="completeMission('random')">
+                COMPLETE
+            </button>
+        </div>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="section-label">CHALLENGE HISTORY</div>
+    <div class="history-list" id="historyList"></div>
+</section>
+
+<section class="panel">
+    <div class="section-label">DATA MANAGEMENT</div>
+
+    <div class="data-buttons">
+        <button class="secondary-button" onclick="exportData()">
+            EXPORT DATA
+        </button>
+
+        <button class="secondary-button" onclick="document.getElementById('importFile').click()">
+            IMPORT DATA
+        </button>
+
+        <input type="file" id="importFile" accept=".json,application/json" hidden onchange="importData(event)">
+    </div>
+
+    <p class="notice">
+        データはこのブラウザに自動保存されます。<br>
+        別の端末へ移す場合はEXPORT DATAで保存し、移行先でIMPORT DATAを使用してください。
+    </p>
+</section>
+
+<div style="text-align:center;">
+    <a href="index.html" class="home-button">← BACK TO HOME</a>
+</div>
+
+<footer>
+    ONUMA KANATA | DAILY CHALLENGE SYSTEM
+</footer>
+
+</div>
+
+<div id="toast"></div>
+
+<script>
+const STORAGE_KEY = "onumaDailyChallenge";
+
+
+const missions = [
+    // FITNESS
+    {type:"FITNESS",title:"腕立て伏せ20回",description:"自分のペースで腕立て伏せに挑戦！",exp:20},
+    {type:"FITNESS",title:"スクワット30回",description:"下半身をしっかり動かしてみよう！",exp:20},
+    {type:"FITNESS",title:"30分間散歩しよう",description:"外の空気を吸いながら気軽に歩こう。",exp:20},
+    {type:"FITNESS",title:"ストレッチを5分しよう",description:"体をゆっくり伸ばしてリフレッシュ！",exp:15},
+    {type:"FITNESS",title:"プランク30秒",description:"無理のない範囲で体幹トレーニング！",exp:20},
+    {type:"FITNESS",title:"いつもより多く歩こう",description:"普段より少しだけ歩く距離を増やしてみよう。",exp:20},
+    {type:"FITNESS",title:"ラジオ体操をしよう",description:"久しぶりにラジオ体操をやってみよう！",exp:15},
+    {type:"FITNESS",title:"好きな曲で踊ろう",description:"好きな音楽を流して自由に体を動かそう。",exp:25},
+
+    // FUN
+    {type:"FUN",title:"利き手と逆の手で文字を書こう",description:"自分の名前を反対の手で書いてみよう！",exp:20},
+    {type:"FUN",title:"変顔をして写真を撮ろう",description:"思い切った変顔を撮影してみよう。",exp:20},
+    {type:"FUN",title:"早口言葉に挑戦",description:"早口言葉を3回連続で成功させよう！",exp:20},
+    {type:"FUN",title:"10秒間全力で笑ってみよう",description:"理由はなくてもOK！とにかく笑ってみよう。",exp:15},
+    {type:"FUN",title:"自分にあだ名をつけよう",description:"今日だけの面白いあだ名を考えてみよう。",exp:15},
+    {type:"FUN",title:"好きな曲を熱唱しよう",description:"誰もいない場所で思いっきり歌おう！",exp:20},
+    {type:"FUN",title:"紙飛行機を作ろう",description:"よく飛ぶ紙飛行機を作ってみよう。",exp:20},
+    {type:"FUN",title:"じゃんけんで3連勝しよう",description:"誰かとじゃんけん勝負！",exp:20},
+    {type:"FUN",title:"利き目を調べてみよう",description:"簡単な方法で自分の利き目を確認しよう。",exp:15},
+
+    // FOOD
+    {type:"FOOD",title:"自分で一品料理を作ろう",description:"簡単な料理でもOK！自分で作ってみよう。",exp:30},
+    {type:"FOOD",title:"果物を一つ食べよう",description:"好きな果物を選んで食べてみよう。",exp:15},
+    {type:"FOOD",title:"新しいお菓子を試そう",description:"いつも買わないお菓子を選んでみよう。",exp:20},
+    {type:"FOOD",title:"料理の写真を撮ろう",description:"今日食べたものをおしゃれに撮影！",exp:15},
+    {type:"FOOD",title:"好きな料理ランキングBEST3",description:"自分の好きな料理を3つ選ぼう。",exp:15},
+    {type:"FOOD",title:"いつもと違う味付けに挑戦",description:"普段の料理に新しい味付けを試そう。",exp:20},
+    {type:"FOOD",title:"誰かに料理を振る舞おう",description:"家族や友達に料理を作ってみよう。",exp:30},
+
+    // ADVENTURE
+    {type:"ADVENTURE",title:"知らない道を歩いてみよう",description:"安全な範囲でいつもと違う道を探索！",exp:25},
+    {type:"ADVENTURE",title:"空の写真を撮ろう",description:"今日の空を見上げて撮影してみよう。",exp:15},
+    {type:"ADVENTURE",title:"近所の公園に行こう",description:"近くの公園で少しのんびり過ごそう。",exp:20},
+    {type:"ADVENTURE",title:"行ったことのない店を探そう",description:"近所に気になるお店がないか探してみよう。",exp:25},
+    {type:"ADVENTURE",title:"夕日を眺めよう",description:"夕方の景色をゆっくり楽しもう。",exp:20},
+    {type:"ADVENTURE",title:"普段と違う場所で休憩",description:"いつもと違う場所で一息ついてみよう。",exp:15},
+    {type:"ADVENTURE",title:"新しい景色を見つけよう",description:"身近な場所で新しい発見をしてみよう。",exp:20},
+    {type:"ADVENTURE",title:"街の看板を3つ観察",description:"面白いデザインや名前を探してみよう。",exp:15},
+    {type:"ADVENTURE",title:"行きたい場所を一つ決めよう",description:"次の休日に行きたい場所を探してみよう。",exp:15},
+
+    // LIFE
+    {type:"LIFE",title:"スマホの写真を10枚整理",description:"不要な写真を整理してスッキリ！",exp:15},
+    {type:"LIFE",title:"いつもより早く寝よう",description:"今日は少し早めに休んでみよう。",exp:25},
+    {type:"LIFE",title:"自撮りをLineグループに送ろう",description:"とびっきりの自分を見せて！",exp:15},
+    {type:"LIFE",title:"今日の良かったことを3つ書こう",description:"小さなことでもOK。良かったことを振り返ろう。",exp:20},
+    {type:"LIFE",title:"スマホを15分置いてみよう",description:"画面から離れて自分の時間を過ごそう。",exp:20},
+    {type:"LIFE",title:"明日の予定を立てよう",description:"明日やりたいことを3つ決めよう。",exp:15},
+
+    // CREATIVE
+    {type:"CREATIVE",title:"絵を一枚描こう",description:"上手さは気にせず自由に描いてみよう。",exp:25},
+    {type:"CREATIVE",title:"写真を一枚おしゃれに撮ろう",description:"身近なものを被写体にして撮影！",exp:20},
+    {type:"CREATIVE",title:"オリジナルキャラクターを考えよう",description:"名前や性格、見た目を考えてみよう。",exp:25},
+    {type:"CREATIVE",title:"短い物語を作ろう",description:"3行だけでもいいので物語を書いてみよう。",exp:25},
+    {type:"CREATIVE",title:"スマホの壁紙を変えよう",description:"お気に入りの壁紙を探してみよう。",exp:15},
+    {type:"CREATIVE",title:"新しいニックネームを考えよう",description:"自分や友達に合う名前を考えてみよう。",exp:15},
+    {type:"CREATIVE",title:"好きな曲を5曲選ぼう",description:"今の気分に合うプレイリストを作ろう。",exp:20},
+    {type:"CREATIVE",title:"自分だけのロゴを考えよう",description:"紙やスマホにオリジナルロゴを描いてみよう。",exp:25},
+    {type:"CREATIVE",title:"身近なものを違う角度で撮影",description:"いつも見ているものを新鮮な視点で撮ろう。",exp:20},
+
+    // SOCIAL
+    {type:"SOCIAL",title:"誰かを一人褒めよう",description:"相手の良いところを言葉にして伝えよう。",exp:20},
+    {type:"SOCIAL",title:"久しぶりの友達に連絡しよう",description:"最近どうしているか聞いてみよう。",exp:25},
+    {type:"SOCIAL",title:"家族にありがとうを伝えよう",description:"普段なかなか言えない感謝を伝えよう。",exp:20},
+    {type:"SOCIAL",title:"友達におすすめを聞こう",description:"映画・音楽・食べ物などを聞いてみよう。",exp:15},
+    {type:"SOCIAL",title:"面白かったことを共有しよう",description:"最近あった楽しい出来事を誰かに話そう。",exp:15},
+    {type:"SOCIAL",title:"一緒に写真を撮ろう",description:"友達や家族との思い出を残そう。",exp:20},
+    {type:"SOCIAL",title:"誰かにおすすめの曲を送ろう",description:"自分の好きな曲を一曲紹介してみよう。",exp:15},
+];
+
+
+const defaultState = {
+    exp: 0,
+    streak: 0,
+    lastCompletedDate: null,
+    dailyDate: null,
+    dailyIndex: 0,
+    dailyCompleted: false,
+    history: [],
+    completedRandomIds: []
+};
+
+let state = loadState();
+let randomMission = null;
+
+function todayString() {
+    const d = new Date();
+    return d.getFullYear() + "-" +
+        String(d.getMonth() + 1).padStart(2, "0") + "-" +
+        String(d.getDate()).padStart(2, "0");
+}
+
+function dateOffset(dateString, offset) {
+    const d = new Date(dateString + "T12:00:00");
+    d.setDate(d.getDate() + offset);
+    return todayStringFromDate(d);
+}
+
+function todayStringFromDate(d) {
+    return d.getFullYear() + "-" +
+        String(d.getMonth() + 1).padStart(2, "0") + "-" +
+        String(d.getDate()).padStart(2, "0");
+}
+
+function loadState() {
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return structuredClone(defaultState);
+
+        const parsed = JSON.parse(saved);
+
+        if (
+            !parsed ||
+            typeof parsed !== "object" ||
+            !Number.isFinite(parsed.exp) ||
+            parsed.exp < 0 ||
+            !Array.isArray(parsed.history)
+        ) {
+            return structuredClone(defaultState);
+        }
+
+        return {
+            ...structuredClone(defaultState),
+            ...parsed,
+            exp: parsed.exp,
+            streak: Number.isInteger(parsed.streak) && parsed.streak >= 0 ? parsed.streak : 0,
+            history: parsed.history.slice(0, 100),
+            completedRandomIds: Array.isArray(parsed.completedRandomIds) ? parsed.completedRandomIds : []
+        };
+    } catch {
+        return structuredClone(defaultState);
+    }
+}
+
+function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function getLevel() {
+    return Math.floor(state.exp / 100) + 1;
+}
+
+function getLevelName(level) {
+    if (level >= 20) return "LEGEND";
+    if (level >= 15) return "MASTER";
+    if (level >= 10) return "EXPERT";
+    if (level >= 5) return "ADVANCED";
+    if (level >= 3) return "INTERMEDIATE";
+    return "BEGINNER";
+}
+
+function renderStatus() {
+    const level = getLevel();
+    const currentExp = state.exp % 100;
+
+    document.getElementById("level").textContent = level;
+    document.getElementById("totalExp").textContent = state.exp;
+    document.getElementById("streak").textContent = state.streak;
+    document.getElementById("levelName").textContent = getLevelName(level);
+    document.getElementById("expText").textContent = currentExp + " / 100 EXP";
+    document.getElementById("progressBar").style.width = currentExp + "%";
+}
+
+function setupDailyMission() {
+    const today = todayString();
+
+    if (state.dailyDate !== today) {
+        state.dailyDate = today;
+        state.dailyIndex = Math.floor(Math.random() * missions.length);
+        state.dailyCompleted = false;
+        randomMission = null;
+        saveState();
+    }
+
+    const mission = missions[state.dailyIndex];
+
+    document.getElementById("dailyType").textContent = mission.type + " / DAILY MISSION";
+    document.getElementById("dailyTitle").textContent = mission.title;
+    document.getElementById("dailyDescription").textContent = mission.description;
+    document.getElementById("dailyExp").textContent = "+" + mission.exp + " EXP";
+
+    const button = document.getElementById("dailyComplete");
+    button.disabled = state.dailyCompleted;
+    button.textContent = state.dailyCompleted ? "COMPLETED ✓" : "COMPLETE";
+}
+
+function drawRandomMission() {
+    const available = missions
+        .map((mission, index) => ({...mission, id:index}))
+        .filter(mission => !state.completedRandomIds.includes(mission.id));
+
+    if (available.length === 0) {
+        showToast("すべてのランダムミッションを達成！");
+        return;
+    }
+
+    randomMission = available[Math.floor(Math.random() * available.length)];
+
+    document.getElementById("randomCard").style.display = "block";
+    document.getElementById("randomTitle").textContent = randomMission.title;
+    document.getElementById("randomDescription").textContent = randomMission.description;
+    document.getElementById("randomExp").textContent = "+" + randomMission.exp + " EXP";
+
+    document.getElementById("randomComplete").disabled = false;
+    document.getElementById("randomComplete").textContent = "COMPLETE";
+
+    document.getElementById("randomCard").scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+    });
+}
+
+function completeMission(kind) {
+    const today = todayString();
+
+    if (kind === "daily") {
+        if (state.dailyCompleted) return;
+
+        const mission = missions[state.dailyIndex];
+
+        state.dailyCompleted = true;
+        addExp(mission.exp);
+        updateStreak(today);
+
+        state.history.unshift({
+            title:mission.title,
+            date:today,
+            exp:mission.exp,
+            type:"DAILY"
+        });
+
+    } else {
+        if (!randomMission) return;
+        if (state.completedRandomIds.includes(randomMission.id)) return;
+
+        state.completedRandomIds.push(randomMission.id);
+        addExp(randomMission.exp);
+        updateStreak(today);
+
+        state.history.unshift({
+            title:randomMission.title,
+            date:today,
+            exp:randomMission.exp,
+            type:"RANDOM"
+        });
+
+        randomMission = null;
+        document.getElementById("randomCard").style.display = "none";
+    }
+
+    state.history = state.history.slice(0, 100);
+
+    saveState();
+    renderAll();
+    showToast("MISSION COMPLETE! EXPを獲得！");
+}
+
+function addExp(amount) {
+    const before = getLevel();
+    state.exp += amount;
+    const after = getLevel();
+
+    if (after > before) {
+        setTimeout(() => showToast("LEVEL UP! LEVEL " + after), 500);
+    }
+}
+
+function updateStreak(today) {
+    if (state.lastCompletedDate === today) return;
+
+    if (state.lastCompletedDate === dateOffset(today, -1)) {
+        state.streak++;
+    } else {
+        state.streak = 1;
+    }
+
+    state.lastCompletedDate = today;
+}
+
+function renderHistory() {
+    const list = document.getElementById("historyList");
+
+    if (state.history.length === 0) {
+        list.innerHTML = '<div class="empty">まだ達成履歴がありません。</div>';
+        return;
+    }
+
+    list.replaceChildren();
+
+    state.history.slice(0, 10).forEach(item => {
+        const row = document.createElement("div");
+        row.className = "history-item";
+
+        const info = document.createElement("div");
+        const title = document.createElement("div");
+        title.className = "history-title";
+        title.textContent = item.title;
+
+        const date = document.createElement("div");
+        date.className = "history-date";
+        date.textContent = item.date + " / " + item.type;
+
+        info.append(title, date);
+
+        const exp = document.createElement("div");
+        exp.className = "history-exp";
+        exp.textContent = "+" + item.exp + " EXP";
+
+        row.append(info, exp);
+        list.appendChild(row);
+    });
+}
+
+function renderAll() {
+    renderStatus();
+    setupDailyMission();
+    renderHistory();
+}
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(showToast.timer);
+    showToast.timer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2500);
+}
+
+function exportData() {
+    const data = JSON.stringify(state, null, 2);
+    const blob = new Blob([data], {type:"application/json"});
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "daily-challenge-data.json";
+    link.click();
+
+    URL.revokeObjectURL(url);
+    showToast("データを書き出しました！");
+}
+
+function importData(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+        try {
+            const data = JSON.parse(reader.result);
+
+            if (
+                !data ||
+                typeof data !== "object" ||
+                !Number.isFinite(data.exp) ||
+                data.exp < 0 ||
+                !Number.isInteger(data.streak) ||
+                data.streak < 0 ||
+                !Array.isArray(data.history) ||
+                !Array.isArray(data.completedRandomIds) ||
+                !Number.isInteger(data.dailyIndex) ||
+                data.dailyIndex < 0 ||
+                data.dailyIndex >= missions.length ||
+                typeof data.dailyCompleted !== "boolean" ||
+                typeof data.dailyDate !== "string" ||
+                (data.lastCompletedDate !== null &&
+                    typeof data.lastCompletedDate !== "string") ||
+                !data.history.every(item =>
+                    item &&
+                    typeof item.title === "string" &&
+                    typeof item.date === "string" &&
+                    Number.isFinite(item.exp) &&
+                    item.exp >= 0 &&
+                    (item.type === "DAILY" || item.type === "RANDOM")
+                ) ||
+                !data.completedRandomIds.every(id =>
+                    Number.isInteger(id) && id >= 0 && id < missions.length
+                )
+            ) {
+                throw new Error("Invalid data");
+            }
+
+            if (!confirm("現在のデータを読み込んだデータで上書きしますか？")) {
+                event.target.value = "";
+                return;
+            }
+
+            state = {
+                ...structuredClone(defaultState),
+                ...data,
+                history:data.history.slice(0, 100)
+            };
+
+            saveState();
+            randomMission = null;
+            renderAll();
+
+            document.getElementById("randomCard").style.display = "none";
+            showToast("データを引き継ぎました！");
+        } catch {
+            alert("読み込みに失敗しました。正しいJSONファイルを選択してください。");
+        }
+
+        event.target.value = "";
+    };
+
+    reader.readAsText(file);
+}
+
+renderAll();
+</script>
+
+</body>
+</html>
