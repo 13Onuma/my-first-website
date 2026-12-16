@@ -183,6 +183,22 @@
             color: #38bdf8;
         }
 
+        nav a.games-nav-link {
+            color: #00eaff;
+            border: 1px solid #00eaff88;
+            padding: 9px 14px;
+            border-radius: 5px;
+            box-shadow: 0 0 12px #00eaff22;
+            transition: .3s;
+        }
+
+        nav a.games-nav-link:hover {
+            color: #fff;
+            background: #0284c7;
+            border-color: #00eaff;
+            box-shadow: 0 0 22px #00eaff66;
+        }
+
         /* HERO */
 
         .hero {
@@ -224,6 +240,15 @@
             margin-bottom: 35px;
         }
 
+        /* HERO BUTTONS */
+
+        .hero-buttons {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
         .button {
             display: inline-block;
             padding: 15px 30px;
@@ -238,6 +263,54 @@
             background: #0284c7;
             color: white;
             box-shadow: 0 0 30px #0ea5e9;
+        }
+
+        /* GAMES BUTTON */
+
+        .games-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            padding: 11px 19px;
+            min-height: 50px;
+            border: 1px solid #00eaff99;
+            border-radius: 5px;
+            color: #00eaff;
+            background: linear-gradient(135deg, #00eaff12, #0284c722);
+            text-decoration: none;
+            transition: .3s ease;
+            box-shadow: 0 0 12px #00eaff18;
+        }
+
+        .games-button:hover {
+            transform: translateY(-3px);
+            border-color: #00eaff;
+            background: #0284c755;
+            box-shadow: 0 0 22px #00eaff55;
+            color: #fff;
+        }
+
+        .games-button-icon {
+            font-size: 21px;
+            line-height: 1;
+        }
+
+        .games-button-text {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .games-button-title {
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+        }
+
+        .games-button-sub {
+            color: #7dd3fc;
+            font-size: 9px;
+            letter-spacing: 1.5px;
         }
 
         .profile-area {
@@ -563,12 +636,17 @@
                 grid-row: 2;
                 display: flex;
                 justify-content: center;
-                gap: 20px;
+                gap: 14px;
+                flex-wrap: wrap;
             }
 
             nav a {
                 margin-left: 0;
-                font-size: 11px;
+                font-size: 10px;
+            }
+
+            nav a.games-nav-link {
+                padding: 6px 9px;
             }
 
             .digital-clock {
@@ -579,6 +657,10 @@
                 flex-direction: column-reverse;
                 text-align: center;
                 padding-top: 140px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
             }
 
             .profile-area {
@@ -596,6 +678,21 @@
 
             .grid-background {
                 background-size: 40px 40px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .hero-buttons {
+                gap: 10px;
+            }
+
+            .button {
+                padding: 13px 18px;
+                font-size: 13px;
+            }
+
+            .games-button {
+                padding: 9px 14px;
             }
         }
 
@@ -888,6 +985,7 @@
         <nav>
             <a href="#about">ABOUT</a>
             <a href="#hobby">HOBBY</a>
+            <a href="games.html" class="games-nav-link">GAMES</a>
             <a href="#career">CAREER</a>
             <a href="#sns">SNS</a>
         </nav>
@@ -911,14 +1009,27 @@
                     Technology, Creativity & Challenge.
                 </p>
 
-                <a href="#about" class="button">
-                    EXPLORE MY WORLD →
-                </a>
+                <div class="hero-buttons">
+
+                    <a href="#about" class="button">
+                        EXPLORE MY WORLD →
+                    </a>
+
+                    <a href="games.html" class="games-button">
+                        <span class="games-button-icon">🎮</span>
+
+                        <span class="games-button-text">
+                            <span class="games-button-title">PLAY GAMES ↗</span>
+                            <span class="games-button-sub">6 MINI GAMES</span>
+                        </span>
+                    </a>
+
+                </div>
             </div>
 
             <div class="profile-area">
                 <img
-                    src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgvp55UmaxLv-21rrgu8mwRs-TSW19aWL39UWr_bDTpRbXvszpUIGj_TceIhOy529RDQ6i1yfjJPMoNTmkBAkkBkoed9pEVedTG9LouftQxwEnYUnNoWW-1Y-UtyHeYBZhX0I9bE4yXDwk/s400/syokuji_imotare_man.png"
+                    src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgvp55UmaxLv-21rrgu8mwRs-TSW19aWL39UWr_bDTpRbXvszpUIGj_TceIhOy529RDQ6i1yfjJPMoNTmkBAkkBkoed9pEVTG9LouftQxwEnYUnNoWW-1Y-UtyHeYBZhX0I9bE4yXDwk/s400/syokuji_imotare_man.png"
                     alt="プロフィール写真"
                     onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#075985,#2563eb,#050816)';">
             </div>
@@ -1010,92 +1121,6 @@
             <a href="https://www.instagram.com/22knt" target="_blank">Instagram ↗</a>
             <a href="https://github.com/13onuma" target="_blank">GitHub ↗</a>
         </div>
-    </section>
-
-    <!-- GAME SELECT -->
-    <section id="game-section" class="game-section reveal">
-
-        <p class="game-sub">SPECIAL CONTENT</p>
-
-        <h2>READY TO <span>PLAY?</span></h2>
-
-        <p class="game-description">
-            僕が作ったゲームになります<br>
-            好きなコンテンツを選んで楽しんでください！
-        </p>
-
-        <div class="game-list">
-
-            <!-- NEON DODGE -->
-            <div class="game-item">
-                <div class="game-title">GAME DODGE</div>
-
-                <p>
-                    障害物を避けて最高スコアを目指せ！
-                </p>
-
-                <a href="game.html" class="game-button">
-                    PLAY GAME <span>→</span>
-                </a>
-            </div>
-
-            <!-- NEON 2048 -->
-            <div class="game-item">
-                <div class="game-title">GAME 2048</div>
-
-                <p>
-                    数字を合体させて2048を目指せ！
-                </p>
-
-                <a href="2048.html" class="game-button">
-                    PLAY GAME <span>→</span>
-                </a>
-            </div>
-
-            <!-- PERSONALITY TEST -->
-            <div class="game-item">
-                <div class="game-title">PERSONALITY</div>
-
-                <p>
-                    10個の質問に答えて、自分の性格タイプを診断しよう！
-                </p>
-
-                <a href="personality.html" class="game-button">
-                    START TEST <span>→</span>
-                </a>
-            </div>
-
-            <!-- NEON REACTION -->
-            <div class="game-item">
-                <div class="game-title">GAME REACTION</div>
-
-                <p>
-                    あなたの反射神経は何ミリ秒？反応速度の限界に挑戦！
-                </p>
-
-                <a href="reaction.html" class="game-button">
-                    START GAME <span>→</span>
-                </a>
-            </div>
-
-            <!-- FUTURE PREDICTOR -->
-            <div class="game-item">
-                <div class="game-title">FUTURE PREDICTOR</div>
-
-                <p>
-                    あなたの未来をAI風システムが予測。
-                    仕事・恋愛・金運、そして予想外の運命を診断！
-                </p>
-
-                <a href="future.html" class="game-button">
-                    START PREDICTION <span>→</span>
-                </a>
-            </div>
-
-        </div>
-
-        <p class="game-note">CHOOSE YOUR CONTENT</p>
-
     </section>
 
     <!-- FOOTER -->
