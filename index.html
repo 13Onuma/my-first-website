@@ -55,13 +55,8 @@
         }
 
         @keyframes gridMove {
-            from {
-                background-position: 0 0;
-            }
-
-            to {
-                background-position: 0 55px;
-            }
+            from { background-position: 0 0; }
+            to { background-position: 0 55px; }
         }
 
         .light-orb {
@@ -88,23 +83,13 @@
         }
 
         @keyframes orbMove1 {
-            from {
-                transform: translate(0, 0);
-            }
-
-            to {
-                transform: translate(180px, 180px);
-            }
+            from { transform: translate(0, 0); }
+            to { transform: translate(180px, 180px); }
         }
 
         @keyframes orbMove2 {
-            from {
-                transform: translate(0, 0);
-            }
-
-            to {
-                transform: translate(-180px, -150px);
-            }
+            from { transform: translate(0, 0); }
+            to { transform: translate(-180px, -150px); }
         }
 
         body::before {
@@ -133,15 +118,7 @@
                 transform: translateY(110vh);
                 opacity: 0;
             }
-
-            10% {
-                opacity: 1;
-            }
-
-            90% {
-                opacity: 1;
-            }
-
+            10%, 90% { opacity: 1; }
             to {
                 transform: translateY(-10vh);
                 opacity: 0;
@@ -154,7 +131,7 @@
             position: fixed;
             top: 0;
             width: 100%;
-            padding: 22px 8%;
+            padding: 15px 7%;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -165,7 +142,7 @@
         }
 
         .logo {
-            font-size: 23px;
+            font-size: 20px;
             font-weight: bold;
             color: #38bdf8;
             letter-spacing: 3px;
@@ -174,8 +151,8 @@
         nav a {
             color: #cbd5e1;
             text-decoration: none;
-            margin-left: 25px;
-            font-size: 13px;
+            margin-left: 18px;
+            font-size: 12px;
             transition: .3s;
         }
 
@@ -189,7 +166,6 @@
             padding: 9px 14px;
             border-radius: 5px;
             box-shadow: 0 0 12px #00eaff22;
-            transition: .3s;
         }
 
         nav a.games-nav-link:hover {
@@ -202,12 +178,12 @@
         /* HERO */
 
         .hero {
-            min-height: 100vh;
-            padding: 140px 10% 80px;
+            min-height: 90vh;
+            padding: 120px 9% 60px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 50px;
+            gap: 35px;
         }
 
         .hero-text {
@@ -219,11 +195,11 @@
             color: #38bdf8;
             letter-spacing: 5px;
             font-size: 13px;
-            margin-bottom: 25px;
+            margin-bottom: 18px;
         }
 
         h1 {
-            font-size: clamp(48px, 8vw, 90px);
+            font-size: clamp(42px, 7vw, 75px);
             line-height: 1.1;
             margin-bottom: 25px;
         }
@@ -236,11 +212,9 @@
         .description {
             color: #94a3b8;
             line-height: 2;
-            font-size: 16px;
-            margin-bottom: 35px;
+            font-size: 14px;
+            margin-bottom: 25px;
         }
-
-        /* HERO BUTTONS */
 
         .hero-buttons {
             display: flex;
@@ -264,8 +238,6 @@
             color: white;
             box-shadow: 0 0 30px #0ea5e9;
         }
-
-        /* GAMES BUTTON */
 
         .games-button {
             display: inline-flex;
@@ -314,8 +286,8 @@
         }
 
         .profile-area {
-            width: 280px;
-            height: 280px;
+            width: 240px;
+            height: 240px;
             flex-shrink: 0;
             border-radius: 50%;
             border: 2px solid #38bdf8;
@@ -336,11 +308,11 @@
         /* SECTIONS */
 
         section {
-            padding: 100px 10%;
+            padding: 75px 9%;
         }
 
         .section-title {
-            font-size: 34px;
+            font-size: 29px;
             color: #38bdf8;
             margin-bottom: 15px;
         }
@@ -349,7 +321,7 @@
             color: #64748b;
             letter-spacing: 3px;
             font-size: 12px;
-            margin-bottom: 40px;
+            margin-bottom: 28px;
         }
 
         .about-text {
@@ -358,12 +330,12 @@
             max-width: 750px;
         }
 
-        /* CARDS */
+        /* HOBBY CARDS */
 
         .cards {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 25px;
+            gap: 18px;
         }
 
         .card-link {
@@ -377,7 +349,7 @@
             height: 100%;
             background: #101a35dd;
             border: 1px solid #1e4770;
-            padding: 30px;
+            padding: 24px;
             border-radius: 12px;
             transform-style: preserve-3d;
             transition: transform .2s ease, box-shadow .3s ease;
@@ -392,189 +364,377 @@
         }
 
         .card-icon {
-            font-size: 30px;
-            margin-bottom: 20px;
+            font-size: 26px;
+            margin-bottom: 15px;
         }
 
         .card h3 {
             color: #38bdf8;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
         }
 
         .card p {
             color: #94a3b8;
             line-height: 1.8;
+            font-size: 13px;
+        }
+
+        /* PROJECTS */
+
+        .projects-section {
+            position: relative;
+            background: linear-gradient(
+                180deg,
+                transparent,
+                #06204455,
+                transparent
+            );
+            border-top: 1px solid #38bdf833;
+            border-bottom: 1px solid #38bdf833;
+        }
+
+        .projects-intro {
+            color: #94a3b8;
+            line-height: 2;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            position: relative;
+            display: block;
+            min-width: 0;
+            overflow: hidden;
+            color: inherit;
+            text-decoration: none;
+            cursor: pointer;
+            background: linear-gradient(145deg, #101a35ee, #07152dee);
+            border: 1px solid #1e4770;
+            border-radius: 15px;
+            transition: .35s ease;
+            transform-style: preserve-3d;
+            backdrop-filter: blur(10px);
+        }
+
+        .project-card:hover {
+            border-color: #00eaff;
+            box-shadow:
+                0 0 28px #0284c755,
+                inset 0 0 25px #00eaff0c;
+        }
+
+        .project-preview {
+            position: relative;
+            height: 175px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 50% 50%, #07598599, transparent 65%),
+                linear-gradient(135deg, #07152d, #030713);
+            border-bottom: 1px solid #1e4770;
+        }
+
+        .project-preview::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(#00eaff12 1px, transparent 1px),
+                linear-gradient(90deg, #00eaff12 1px, transparent 1px);
+            background-size: 25px 25px;
+            transform: perspective(350px) rotateX(55deg) scale(1.5);
+            transform-origin: center bottom;
+            opacity: .6;
+        }
+
+        .preview-window {
+            position: relative;
+            z-index: 1;
+            width: 78%;
+            height: 125px;
+            border: 1px solid #38bdf888;
+            border-radius: 8px;
+            background: #08152eee;
+            box-shadow: 0 0 25px #00eaff33;
+            overflow: hidden;
+            transition: .4s ease;
+        }
+
+        .project-card:hover .preview-window {
+            transform: scale(1.04) translateY(-4px);
+            box-shadow: 0 0 35px #00eaff66;
+        }
+
+        .preview-top {
+            height: 22px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 0 9px;
+            background: #142642;
+            border-bottom: 1px solid #1e4770;
+        }
+
+        .preview-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #00eaff;
+            opacity: .8;
+        }
+
+        .preview-content {
+            padding: 12px;
+        }
+
+        .preview-label {
+            color: #38bdf8;
+            font-size: 8px;
+            letter-spacing: 2px;
+            margin-bottom: 7px;
+        }
+
+        .preview-heading {
+            color: #fff;
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .preview-lines {
+            display: flex;
+            gap: 7px;
+        }
+
+        .preview-lines span {
+            display: block;
+            height: 17px;
+            flex: 1;
+            border: 1px solid #1e4770;
+            border-radius: 3px;
+            background: #0c2440;
+        }
+
+        .project-number {
+            position: absolute;
+            top: 15px;
+            right: 17px;
+            z-index: 2;
+            color: #7dd3fc;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+
+        .project-category {
+            color: #00eaff;
+            font-size: 10px;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .project-info h3 {
+            color: #38bdf8;
+            font-size: 20px;
+            letter-spacing: 2px;
+            margin-bottom: 9px;
+        }
+
+        .project-info > p {
+            color: #94a3b8;
+            font-size: 12px;
+            line-height: 1.9;
+            min-height: 44px;
+            margin-bottom: 14px;
+        }
+
+        .project-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 15px;
+        }
+
+        .project-features span {
+            color: #7dd3fc;
+            font-size: 9px;
+            padding: 5px 8px;
+            border: 1px solid #1e4770;
+            border-radius: 4px;
+            background: #0284c715;
+        }
+
+        .project-tech {
+            color: #64748b;
+            font-size: 10px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .project-button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #00eaff99;
+            border-radius: 5px;
+            color: #00eaff;
+            background: linear-gradient(135deg, #00eaff12, #0284c722);
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            transition: .3s ease;
+            pointer-events: none;
+        }
+
+        .project-card:hover .project-button {
+            background: #0284c7;
+            color: white;
+            border-color: #00eaff;
+            box-shadow: 0 0 20px #00eaff55;
+        }
+
+        .project-card:focus-visible {
+            outline: 2px solid #00eaff;
+            outline-offset: 5px;
+        }
+
+        /* CONTACT */
+
+        .contact-section {
+            position: relative;
+            text-align: center;
+            padding: 75px 9%;
+            background: linear-gradient(
+                180deg,
+                transparent,
+                #06204455,
+                transparent
+            );
+            border-top: 1px solid #38bdf833;
+            border-bottom: 1px solid #38bdf833;
+        }
+
+        .contact-heading {
+            color: #38bdf8;
+            font-size: 12px;
+            letter-spacing: 6px;
+            margin-bottom: 18px;
+        }
+
+        .contact-title {
+            font-size: 48px;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px #0284c7;
+        }
+
+        .contact-description {
+            color: #94a3b8;
+            line-height: 2;
+            margin-bottom: 30px;
             font-size: 14px;
         }
 
-        /* SNS */
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            max-width: 850px;
+            margin: 0 auto;
+        }
 
-        .socials {
+        .contact-card {
+            position: relative;
             display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .socials a {
-            color: #38bdf8;
-            text-decoration: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 175px;
+            padding: 22px 15px;
+            background: linear-gradient(145deg, #101a35ee, #07152dee);
             border: 1px solid #1e4770;
-            padding: 14px 25px;
-            border-radius: 6px;
-            transition: .3s;
-        }
-
-        .socials a:hover {
-            background: #0284c7;
+            border-radius: 14px;
+            text-decoration: none;
             color: white;
-            box-shadow: 0 0 20px #0284c7;
+            overflow: hidden;
+            transition: .35s ease;
         }
 
-/* CONTACT */
+        .contact-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, #00eaff22, transparent 70%);
+            opacity: 0;
+            transition: .35s;
+        }
 
-.contact-section {
-    position: relative;
-    text-align: center;
-    padding: 110px 10%;
-    background: linear-gradient(
-        180deg,
-        transparent,
-        #06204455,
-        transparent
-    );
-    border-top: 1px solid #38bdf833;
-    border-bottom: 1px solid #38bdf833;
-}
+        .contact-card:hover {
+            transform: translateY(-10px);
+            border-color: #00eaff;
+            box-shadow: 0 0 25px #0284c766, inset 0 0 25px #00eaff11;
+        }
 
-.contact-heading {
-    color: #38bdf8;
-    font-size: 12px;
-    letter-spacing: 6px;
-    margin-bottom: 18px;
-}
+        .contact-card:hover::before {
+            opacity: 1;
+        }
 
-.contact-title {
-    font-size: clamp(38px, 6vw, 65px);
-    letter-spacing: 5px;
-    margin-bottom: 20px;
-    text-shadow: 0 0 20px #0284c7;
-}
+        .contact-icon {
+            font-size: 30px;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 0 10px #00eaff88);
+            position: relative;
+        }
 
-.contact-description {
-    color: #94a3b8;
-    line-height: 2;
-    margin-bottom: 45px;
-}
+        .contact-card h3 {
+            color: #38bdf8;
+            font-size: 16px;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+            position: relative;
+        }
 
-.contact-cards {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
-    max-width: 950px;
-    margin: 0 auto;
-}
+        .contact-card p {
+            color: #94a3b8;
+            font-size: 12px;
+            line-height: 1.8;
+            word-break: break-word;
+            position: relative;
+        }
 
-.contact-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 210px;
-    padding: 30px 18px;
-    background: linear-gradient(145deg, #101a35ee, #07152dee);
-    border: 1px solid #1e4770;
-    border-radius: 14px;
-    text-decoration: none;
-    color: white;
-    overflow: hidden;
-    transition: .35s ease;
-}
+        .contact-action {
+            color: #00eaff !important;
+            font-size: 10px !important;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-top: 17px;
+            position: relative;
+        }
 
-.contact-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-        circle at center,
-        #00eaff22,
-        transparent 70%
-    );
-    opacity: 0;
-    transition: .35s;
-}
-
-.contact-card:hover {
-    transform: translateY(-10px);
-    border-color: #00eaff;
-    box-shadow:
-        0 0 25px #0284c766,
-        inset 0 0 25px #00eaff11;
-}
-
-.contact-card:hover::before {
-    opacity: 1;
-}
-
-.contact-icon {
-    font-size: 38px;
-    margin-bottom: 18px;
-    filter: drop-shadow(0 0 10px #00eaff88);
-    position: relative;
-}
-
-.contact-card h3 {
-    color: #38bdf8;
-    font-size: 18px;
-    letter-spacing: 3px;
-    margin-bottom: 12px;
-    position: relative;
-}
-
-.contact-card p {
-    color: #94a3b8;
-    font-size: 12px;
-    line-height: 1.8;
-    word-break: break-word;
-    position: relative;
-}
-
-.contact-action {
-    color: #00eaff !important;
-    font-size: 10px !important;
-    font-weight: bold;
-    letter-spacing: 2px;
-    margin-top: 17px;
-    position: relative;
-}
-
-.contact-thanks {
-    margin-top: 55px;
-    color: #64748b;
-    font-size: 11px;
-    letter-spacing: 5px;
-}
-
-/* CONTACT MOBILE */
-
-@media (max-width: 700px) {
-    .contact-section {
-        padding: 80px 7%;
-    }
-
-    .contact-cards {
-        grid-template-columns: 1fr;
-        gap: 15px;
-    }
-
-    .contact-card {
-        min-height: 175px;
-    }
-
-    .contact-title {
-        letter-spacing: 3px;
-    }
-}
+        .contact-thanks {
+            margin-top: 35px;
+            color: #64748b;
+            font-size: 11px;
+            letter-spacing: 5px;
+        }
 
         /* FOOTER */
 
@@ -588,48 +748,43 @@
 
         /* SCROLL REVEAL */
 
-        .reveal {
-            opacity: 0;
-            transform: translateY(45px);
-            transition: opacity .8s ease, transform .8s ease;
-        }
-
-        .reveal.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
+        .reveal,
         .card-reveal {
             opacity: 0;
-            transform: translateY(45px);
-            transition: opacity .8s ease, transform .8s ease;
+            transform: translateY(55px) scale(.96);
+            transition:
+                opacity .7s ease,
+                transform .7s cubic-bezier(.22, 1, .36, 1);
+            will-change: opacity, transform;
         }
 
+        .reveal.show,
         .card-reveal.show {
             opacity: 1;
-            transform: translateY(0);
+            transform: translateY(0) scale(1);
         }
 
-        .card-reveal:nth-child(2) {
+        .cards > .card-link:nth-child(2) .card-reveal,
+        .cards > .card-reveal:nth-child(2),
+        .contact-cards > .card-reveal:nth-child(2) {
+            transition-delay: .12s;
+        }
+
+        .cards > .card-link:nth-child(3) .card-reveal,
+        .cards > .card-reveal:nth-child(3),
+        .contact-cards > .card-reveal:nth-child(3) {
+            transition-delay: .24s;
+        }
+
+        .project-grid > .project-card:nth-child(2) {
             transition-delay: .15s;
-        }
-
-        .card-reveal:nth-child(3) {
-            transition-delay: .3s;
         }
 
         /* ANIMATIONS */
 
         @keyframes floating {
-
-            0%,
-            100% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-18px);
-            }
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-18px); }
         }
 
         @keyframes slideIn {
@@ -637,14 +792,13 @@
                 opacity: 0;
                 transform: translateX(-40px);
             }
-
             to {
                 opacity: 1;
                 transform: translateX(0);
             }
         }
 
-        /* CUSTOM CURSOR */
+        /* CURSOR */
 
         .cursor-ring {
             position: fixed;
@@ -657,18 +811,11 @@
             pointer-events: none;
             z-index: 100001;
             transform: translate(-50%, -50%);
-            box-shadow:
-                0 0 10px #00f7ff,
-                0 0 25px #008cff,
-                inset 0 0 12px #00f7ff;
+            box-shadow: 0 0 10px #00f7ff, 0 0 25px #008cff, inset 0 0 12px #00f7ff;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition:
-                width .2s ease,
-                height .2s ease,
-                border-color .2s ease,
-                box-shadow .2s ease;
+            transition: width .2s ease, height .2s ease, border-color .2s ease, box-shadow .2s ease;
         }
 
         .cursor-dot {
@@ -691,11 +838,8 @@
         .cursor-ring.hover {
             width: 75px;
             height: 75px;
-            border-color: #ffffff;
-            box-shadow:
-                0 0 15px #00f7ff,
-                0 0 40px #008cff,
-                0 0 65px #0055ff;
+            border-color: #fff;
+            box-shadow: 0 0 15px #00f7ff, 0 0 40px #008cff, 0 0 65px #0055ff;
         }
 
         .mouse-glow {
@@ -703,10 +847,7 @@
             width: 350px;
             height: 350px;
             border-radius: 50%;
-            background: radial-gradient(circle,
-                    rgba(0, 217, 255, .18),
-                    rgba(0, 85, 255, .09) 40%,
-                    transparent 70%);
+            background: radial-gradient(circle, rgba(0,217,255,.18), rgba(0,85,255,.09) 40%, transparent 70%);
             pointer-events: none;
             transform: translate(-50%, -50%);
             z-index: 9998;
@@ -731,144 +872,9 @@
                 opacity: 1;
                 transform: scale(1);
             }
-
             100% {
                 opacity: 0;
                 transform: scale(0) translateY(-20px);
-            }
-        }
-
-        /* PC */
-
-        @media (hover: hover) and (pointer: fine) {
-
-            body,
-            a,
-            button {
-                cursor: none;
-            }
-        }
-
-        /* MOBILE */
-
-        @media (hover: none),
-        (pointer: coarse) {
-
-            .cursor-ring,
-            .mouse-glow {
-                display: none;
-            }
-        }
-
-        /* MOBILE LAYOUT */
-
-        @media (max-width: 700px) {
-
-            header {
-                padding: 15px 5%;
-                display: grid;
-                grid-template-columns: 1fr auto;
-                grid-template-rows: auto auto;
-                gap: 12px;
-            }
-
-            .logo {
-                font-size: 17px;
-                letter-spacing: 2px;
-            }
-
-            nav {
-                grid-column: 1 / 3;
-                grid-row: 2;
-                display: flex;
-                justify-content: center;
-                gap: 14px;
-                flex-wrap: wrap;
-            }
-
-            nav a {
-                margin-left: 0;
-                font-size: 10px;
-            }
-
-            nav a.games-nav-link {
-                padding: 6px 9px;
-            }
-
-            .digital-clock {
-                display: none;
-            }
-
-            .hero {
-                flex-direction: column-reverse;
-                text-align: center;
-                padding-top: 140px;
-            }
-
-            .hero-buttons {
-                justify-content: center;
-            }
-
-            .profile-area {
-                width: 190px;
-                height: 190px;
-            }
-
-            section {
-                padding: 75px 7%;
-            }
-
-            .cards {
-                grid-template-columns: 1fr;
-            }
-
-            .grid-background {
-                background-size: 40px 40px;
-            }
-        }
-
-        @media (max-width: 420px) {
-            .hero-buttons {
-                gap: 10px;
-            }
-
-            .button {
-                padding: 13px 18px;
-                font-size: 13px;
-            }
-
-            .games-button {
-                padding: 9px 14px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-
-            .reveal,
-            .card-reveal {
-                opacity: 1;
-                transform: none;
-                transition: none;
-            }
-        }
-
-        /* PAGE FADE IN */
-
-        @keyframes pageFadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(15px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            body {
-                animation: none;
             }
         }
 
@@ -932,13 +938,8 @@
         }
 
         @keyframes loadingProgress {
-            from {
-                width: 0%;
-            }
-
-            to {
-                width: 100%;
-            }
+            from { width: 0%; }
+            to { width: 100%; }
         }
 
         .loading-screen.hide {
@@ -978,329 +979,179 @@
             margin-top: 5px;
         }
 
-        /* GAME SELECT */
+        /* BUTTON ANIMATION */
 
-        .game-list {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 25px;
-            max-width: 1100px;
-            margin: 0 auto;
+        button, .btn, a.btn {
+            position: relative;
+            overflow: hidden;
+            transition: transform .12s ease-out, box-shadow .12s ease-out, filter .12s ease-out;
         }
 
-        .game-item {
-            padding: 35px 20px;
-            background: #101a35dd;
-            border: 1px solid #1e4770;
-            border-radius: 12px;
-            transition: .3s;
+        button:hover, .btn:hover, a.btn:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 0 8px rgba(0,234,255,.8), 0 0 22px rgba(0,234,255,.5), 0 0 40px rgba(0,234,255,.2);
+            filter: brightness(1.25);
         }
 
-        .game-item:hover {
-            transform: translateY(-8px);
-            border-color: #00eaff;
-            box-shadow: 0 0 30px #00eaff44;
+        button:active, .btn:active, a.btn:active {
+            transform: scale(.94);
         }
 
-        .game-item .game-title {
-            font-size: clamp(20px, 2.5vw, 30px);
-            letter-spacing: 3px;
-            margin: 25px 0;
+        button::after, .btn::after, a.btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(110deg, transparent, rgba(255,255,255,.35), transparent);
+            transform: skewX(-20deg);
+            pointer-events: none;
         }
 
-        .game-item p {
-            color: #94a3b8;
-            font-size: 13px;
-            line-height: 1.8;
-            min-height: 48px;
-            margin-bottom: 25px;
+        button:hover::after, .btn:hover::after, a.btn:hover::after {
+            animation: buttonShine .55s ease;
         }
 
-        .game-section {
-            text-align: center;
-            padding: 110px 10%;
-            margin: 30px 0;
-            background: linear-gradient(180deg, transparent, #06204488, transparent);
-            border-top: 1px solid #38bdf833;
-            border-bottom: 1px solid #38bdf833;
+        @keyframes buttonShine {
+            from { left: -120%; }
+            to { left: 150%; }
         }
 
-        .game-sub {
-            color: #38bdf8;
-            font-size: 12px;
-            letter-spacing: 6px;
-            margin-bottom: 20px;
+        /* RESPONSIVE */
+
+        @media (hover: hover) and (pointer: fine) {
+            body, a, button {
+                cursor: none;
+            }
         }
 
-        .game-section h2 {
-            font-size: clamp(35px, 6vw, 65px);
-            letter-spacing: 4px;
-            margin-bottom: 20px;
-        }
-
-        .game-section h2 span {
-            color: #38bdf8;
-            text-shadow: 0 0 20px #0ea5e9;
-        }
-
-        .game-description {
-            color: #94a3b8;
-            line-height: 2;
-            margin-bottom: 30px;
-        }
-
-        .game-title {
-            font-size: clamp(25px, 5vw, 45px);
-            font-weight: bold;
-            letter-spacing: 8px;
-            color: #00eaff;
-            text-shadow: 0 0 15px #00eaff, 0 0 35px #008cff;
-            margin-bottom: 35px;
-        }
-
-        .game-button {
-            display: inline-block;
-            padding: 18px 25px;
-            border: 1px solid #00eaff;
-            border-radius: 5px;
-            color: #00eaff;
-            text-decoration: none;
-            font-weight: bold;
-            letter-spacing: 2px;
-            background: #0284c722;
-            box-shadow: 0 0 20px #00eaff55;
-            transition: .3s;
-        }
-
-        .game-button:hover {
-            background: #0284c7;
-            color: white;
-            box-shadow: 0 0 35px #00eaff;
-            transform: translateY(-5px);
-        }
-
-        .game-button span {
-            margin-left: 10px;
-        }
-
-        .game-note {
-            color: #475569;
-            font-size: 10px;
-            letter-spacing: 5px;
-            margin-top: 25px;
+        @media (hover: none), (pointer: coarse) {
+            .cursor-ring, .mouse-glow {
+                display: none;
+            }
         }
 
         @media (max-width: 700px) {
-            .game-list {
+            header {
+                padding: 15px 5%;
+                display: grid;
+                grid-template-columns: 1fr auto;
+                grid-template-rows: auto auto;
+                gap: 12px;
+            }
+
+            .logo {
+                font-size: 17px;
+                letter-spacing: 2px;
+            }
+
+            nav {
+                grid-column: 1 / 3;
+                grid-row: 2;
+                display: flex;
+                justify-content: center;
+                gap: 14px;
+                flex-wrap: wrap;
+            }
+
+            nav a {
+                margin-left: 0;
+                font-size: 10px;
+            }
+
+            nav a.games-nav-link {
+                padding: 6px 9px;
+            }
+
+            .digital-clock {
+                display: none;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                min-height: auto;
+                padding: 150px 7% 65px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+                gap: 10px;
+            }
+
+            .button {
+                padding: 13px 18px;
+                font-size: 13px;
+            }
+
+            .games-button {
+                padding: 9px 14px;
+            }
+
+            .profile-area {
+                width: 170px;
+                height: 170px;
+            }
+
+            section {
+                padding: 60px 7%;
+            }
+
+            .cards {
                 grid-template-columns: 1fr;
             }
 
-            .game-item .game-title {
-                font-size: 30px;
+            .project-grid {
+                grid-template-columns: 1fr;
+                max-width: 450px;
+            }
+
+            .project-preview {
+                height: 175px;
+            }
+
+            .contact-section {
+                padding: 60px 7%;
+            }
+
+            .contact-cards {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .contact-card {
+                min-height: 175px;
+            }
+
+            .contact-title {
+                font-size: 38px;
+                letter-spacing: 3px;
+            }
+
+            .game-list {
+                grid-template-columns: 1fr;
             }
         }
-/* COMPACT DESIGN */
 
-header {
-    padding: 15px 7%;
-}
+        @media (prefers-reduced-motion: reduce) {
+            .reveal, .card-reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
 
-.logo {
-    font-size: 20px;
-}
-
-nav a {
-    margin-left: 18px;
-    font-size: 12px;
-}
-
-.hero {
-    min-height: 90vh;
-    padding: 120px 9% 60px;
-    gap: 35px;
-}
-
-h1 {
-    font-size: clamp(42px, 7vw, 75px);
-}
-
-.tag {
-    margin-bottom: 18px;
-}
-
-.description {
-    font-size: 14px;
-    margin-bottom: 25px;
-}
-
-.profile-area {
-    width: 240px;
-    height: 240px;
-}
-
-section {
-    padding: 75px 9%;
-}
-
-.section-title {
-    font-size: 29px;
-}
-
-.section-sub {
-    margin-bottom: 28px;
-}
-
-.cards {
-    gap: 18px;
-}
-
-.card {
-    padding: 24px;
-}
-
-.card-icon {
-    font-size: 26px;
-    margin-bottom: 15px;
-}
-
-.card h3 {
-    margin-bottom: 10px;
-}
-
-.card p {
-    font-size: 13px;
-}
-
-.contact-section {
-    padding: 75px 9%;
-}
-
-.contact-title {
-    font-size: 48px;
-}
-
-.contact-description {
-    margin-bottom: 30px;
-    font-size: 14px;
-}
-
-.contact-cards {
-    max-width: 850px;
-    gap: 16px;
-}
-
-.contact-card {
-    min-height: 175px;
-    padding: 22px 15px;
-}
-
-.contact-icon {
-    font-size: 30px;
-    margin-bottom: 12px;
-}
-
-.contact-card h3 {
-    font-size: 16px;
-    margin-bottom: 8px;
-}
-
-.contact-thanks {
-    margin-top: 35px;
-}
-
-@media (max-width: 700px) {
-    .hero {
-        min-height: auto;
-        padding: 150px 7% 65px;
-    }
-
-    .profile-area {
-        width: 170px;
-        height: 170px;
-    }
-
-    section {
-        padding: 60px 7%;
-    }
-
-    .contact-section {
-        padding: 60px 7%;
-    }
-}
-/* ========================================
-   FAST BUTTON ANIMATION
-======================================== */
-
-button,
-.btn,
-a.btn {
-    position: relative;
-    overflow: hidden;
-    transition:
-        transform 0.12s ease-out,
-        box-shadow 0.12s ease-out,
-        filter 0.12s ease-out;
-}
-
-/* ホバー */
-button:hover,
-.btn:hover,
-a.btn:hover {
-    transform: translateY(-4px) scale(1.04);
-    box-shadow:
-        0 0 8px rgba(0, 234, 255, 0.8),
-        0 0 22px rgba(0, 234, 255, 0.5),
-        0 0 40px rgba(0, 234, 255, 0.2);
-    filter: brightness(1.25);
-}
-
-/* クリック */
-button:active,
-.btn:active,
-a.btn:active {
-    transform: scale(0.94);
-}
-
-/* 光が横切るアニメーション */
-button::after,
-.btn::after,
-a.btn::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -120%;
-    width: 60%;
-    height: 100%;
-    background: linear-gradient(
-        110deg,
-        transparent,
-        rgba(255,255,255,0.35),
-        transparent
-    );
-    transform: skewX(-20deg);
-    pointer-events: none;
-}
-
-button:hover::after,
-.btn:hover::after,
-a.btn:hover::after {
-    animation: buttonShine 0.55s ease;
-}
-
-@keyframes buttonShine {
-    from {
-        left: -120%;
-    }
-    to {
-        left: 150%;
-    }
-}
+            body {
+                animation: none;
+            }
+        }
     </style>
 </head>
 
 <body>
 
     <!-- LOADING SCREEN -->
+
     <div class="loading-screen">
         <div class="loading-content">
             <p class="loading-sub">WELCOME TO MY WORLD</p>
@@ -1313,12 +1164,15 @@ a.btn:hover::after {
     </div>
 
     <!-- BACKGROUND -->
+
     <div class="future-background">
         <div class="grid-background"></div>
         <div class="light-orb orb1"></div>
         <div class="light-orb orb2"></div>
         <div class="particles"></div>
     </div>
+
+    <!-- HEADER -->
 
     <header>
         <div class="logo">ONUMA KANATA</div>
@@ -1327,19 +1181,20 @@ a.btn:hover::after {
             <a href="#about">ABOUT</a>
             <a href="#hobby">HOBBY</a>
             <a href="games.html" class="games-nav-link">GAMES</a>
-            <a href="#career">CAREER</a>
+            <a href="#projects">PROJECTS</a>
             <a href="#sns">CONTACT</a>
         </nav>
 
         <div class="digital-clock">
             <div id="clock-time">00:00:00</div>
-            <div id="clock-date">2026.12.15</div>
+            <div id="clock-date">2026.12.18</div>
         </div>
     </header>
 
     <main>
-        <div class="hero">
+        <!-- HERO -->
 
+        <div class="hero">
             <div class="hero-text">
                 <p class="tag">WELCOME TO MY PORTFOLIO</p>
 
@@ -1351,20 +1206,17 @@ a.btn:hover::after {
                 </p>
 
                 <div class="hero-buttons">
-
                     <a href="#about" class="button">
                         EXPLORE MY WORLD →
                     </a>
 
                     <a href="games.html" class="games-button">
                         <span class="games-button-icon">🎮</span>
-
                         <span class="games-button-text">
                             <span class="games-button-title">PLAY GAMES ↗</span>
                             <span class="games-button-sub">6 MINI GAMES</span>
                         </span>
                     </a>
-
                 </div>
             </div>
 
@@ -1374,11 +1226,11 @@ a.btn:hover::after {
                     alt="プロフィール写真"
                     onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#075985,#2563eb,#050816)';">
             </div>
-
         </div>
     </main>
 
     <!-- ABOUT -->
+
     <section id="about" class="reveal">
         <h2 class="section-title">ABOUT ME</h2>
         <p class="section-sub">WHO I AM</p>
@@ -1391,12 +1243,12 @@ a.btn:hover::after {
     </section>
 
     <!-- HOBBIES -->
+
     <section id="hobby">
         <h2 class="section-title reveal">MY HOBBIES</h2>
         <p class="section-sub reveal">WHAT I LOVE</p>
 
         <div class="cards">
-
             <a href="football.html" class="card-link">
                 <div class="card card-reveal">
                     <div class="card-icon">⚽</div>
@@ -1420,127 +1272,206 @@ a.btn:hover::after {
                     <p>いろいろなラーメンを食べ歩くのが好き。お気に入りのお店を探すのが楽しみです。</p>
                 </div>
             </a>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+
+    <section id="projects" class="projects-section reveal">
+
+        <h2 class="section-title">MY PROJECTS</h2>
+        <p class="section-sub">WHAT I HAVE CREATED</p>
+
+        <p class="projects-intro">
+            これまでに制作したWebアプリケーションを紹介します。
+        </p>
+
+        <div class="project-grid">
+
+            <!-- EVENT HUB -->
+
+            <a href="https://storied-swan-8ff11e.netlify.app"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="project-card">
+
+                <div class="project-preview">
+                    <span class="project-number">PROJECT 01</span>
+
+                    <div class="preview-window">
+                        <div class="preview-top">
+                            <span class="preview-dot"></span>
+                            <span class="preview-dot"></span>
+                            <span class="preview-dot"></span>
+                        </div>
+
+                        <div class="preview-content">
+                            <p class="preview-label">EVENT HUB</p>
+                            <h3 class="preview-heading">社内イベント日程</h3>
+                            <div class="preview-lines">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-info">
+                    <p class="project-category">SCHEDULE MANAGEMENT</p>
+                    <h3>EVENT HUB</h3>
+
+                    <p>
+                        社内イベントの日程を一元管理し、
+                        イベント同士の重複を防ぐスケジュール管理システム。
+                    </p>
+
+                    <div class="project-features">
+                        <span>イベント管理</span>
+                        <span>カレンダー表示</span>
+                        <span>日程重複チェック</span>
+                    </div>
+
+                    <p class="project-tech">
+                        HTML / CSS / JavaScript / Supabase
+                    </p>
+
+                    <span class="project-button">
+                        VISIT WEBSITE ↗
+                    </span>
+                </div>
+            </a>
+
+            <!-- DINNER PICK -->
+
+            <a href="https://13onuma.github.io/dinner-pick/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="project-card">
+
+                <div class="project-preview">
+                    <span class="project-number">PROJECT 02</span>
+
+                    <div class="preview-window">
+                        <div class="preview-top">
+                            <span class="preview-dot"></span>
+                            <span class="preview-dot"></span>
+                            <span class="preview-dot"></span>
+                        </div>
+
+                        <div class="preview-content">
+                            <p class="preview-label">DINNER PICK</p>
+                            <h3 class="preview-heading">今日の夕食は？</h3>
+                            <div class="preview-lines">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-info">
+                    <p class="project-category">DINNER SELECTOR</p>
+                    <h3>DINNER PICK</h3>
+
+                    <p>
+                        今日の夕食に迷ったとき、
+                        登録された料理からランダムにメニューを選んでくれるサイト。
+                    </p>
+
+                    <div class="project-features">
+                        <span>料理ランダム選択</span>
+                        <span>豊富なメニュー</span>
+                        <span>夕食決め</span>
+                    </div>
+
+                    <p class="project-tech">
+                        HTML / CSS / JavaScript
+                    </p>
+
+                    <span class="project-button">
+                        VISIT WEBSITE ↗
+                    </span>
+                </div>
+            </a>
 
         </div>
     </section>
 
-    <!-- CAREER -->
-    <section id="career">
-        <h2 class="section-title reveal">MY JOURNEY</h2>
-        <p class="section-sub reveal">GROWTH & CHALLENGE</p>
+    <!-- CONTACT -->
 
-        <div class="cards">
+    <section id="sns" class="contact-section">
 
-            <div class="card card-reveal">
-                <div class="card-icon">⚽</div>
-                <h3>FOOTBALL</h3>
-                <p>大学サッカー部で副キャプテンを経験。チームで目標に挑戦しました。</p>
-            </div>
+        <p class="contact-heading reveal">LET'S CONNECT</p>
 
-            <div class="card card-reveal">
-                <div class="card-icon">☁️</div>
-                <h3>AWS</h3>
-                <p>クラウド技術を学び、AWSの知識を身につけるため勉強中。</p>
-            </div>
+        <h2 class="contact-title reveal">CONTACT</h2>
 
-            <div class="card card-reveal">
-                <div class="card-icon">🚀</div>
-                <h3>FUTURE</h3>
-                <p>技術力と人間力を磨き、信頼されるエンジニアを目指します。</p>
-            </div>
+        <p class="contact-description reveal">
+            ご覧いただきありがとうございます。<br>
+            GitHub・Instagram・Emailからお気軽につながってください。
+        </p>
+
+        <div class="contact-cards">
+
+            <!-- GITHUB -->
+
+            <a
+                href="https://github.com/13onuma"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-card card-reveal">
+
+                <div class="contact-icon">⌨️</div>
+                <h3>GITHUB</h3>
+                <p>13onuma</p>
+                <p class="contact-action">VIEW PROFILE ↗</p>
+            </a>
+
+            <!-- INSTAGRAM -->
+
+            <a
+                href="https://www.instagram.com/22knt/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-card card-reveal">
+
+                <div class="contact-icon">📷</div>
+                <h3>INSTAGRAM</h3>
+                <p>@22knt</p>
+                <p class="contact-action">VIEW ACCOUNT ↗</p>
+            </a>
+
+            <!-- EMAIL -->
+
+            <a
+                href="mailto:kanata20030605@gmail.com"
+                class="contact-card card-reveal">
+
+                <div class="contact-icon">✉️</div>
+                <h3>EMAIL</h3>
+                <p>kanata20030605@gmail.com</p>
+                <p class="contact-action">SEND MESSAGE ↗</p>
+            </a>
 
         </div>
+
+        <p class="contact-thanks reveal">
+            THANK YOU FOR VISITING MY PORTFOLIO
+        </p>
+
     </section>
-
-   
-<!-- CONTACT -->
-
-<section id="sns" class="contact-section">
-
-    <p class="contact-heading reveal">LET'S CONNECT</p>
-
-    <h2 class="contact-title reveal">CONTACT</h2>
-
-    <p class="contact-description reveal">
-        ご覧いただきありがとうございます。<br>
-        GitHub・Instagram・Emailからお気軽につながってください。
-    </p>
-
-    <div class="contact-cards">
-
-        <!-- GITHUB -->
-
-        <a
-            href="https://github.com/13onuma"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="contact-card card-reveal">
-
-            <div class="contact-icon">⌨️</div>
-
-            <h3>GITHUB</h3>
-
-            <p>13onuma</p>
-
-            <p class="contact-action">
-                VIEW PROFILE ↗
-            </p>
-
-        </a>
-
-        <!-- INSTAGRAM -->
-
-        <a
-            href="https://www.instagram.com/22knt/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="contact-card card-reveal">
-
-            <div class="contact-icon">📷</div>
-
-            <h3>INSTAGRAM</h3>
-
-            <p>@22knt</p>
-
-            <p class="contact-action">
-                VIEW ACCOUNT ↗
-            </p>
-
-        </a>
-
-        <!-- EMAIL -->
-
-        <a
-            href="mailto:kanata20030605@gmail.com"
-            class="contact-card card-reveal">
-
-            <div class="contact-icon">✉️</div>
-
-            <h3>EMAIL</h3>
-
-            <p>kanata20030605@gmail.com</p>
-
-            <p class="contact-action">
-                SEND MESSAGE ↗
-            </p>
-
-        </a>
-
-    </div>
-
-    <p class="contact-thanks reveal">
-        THANK YOU FOR VISITING MY PORTFOLIO
-    </p>
-
-</section>
-
 
     <!-- FOOTER -->
+
     <footer>
         © 2026 13ONUMA. ALL RIGHTS RESERVED.
     </footer>
 
     <!-- CURSOR -->
+
     <div class="mouse-glow"></div>
 
     <div class="cursor-ring">
@@ -1556,11 +1487,13 @@ a.btn:hover::after {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add("show");
-                    observer.unobserve(entry.target);
+                } else {
+                    entry.target.classList.remove("show");
                 }
             });
         }, {
-            threshold: 0.15
+            threshold: 0.12,
+            rootMargin: "0px 0px -40px 0px"
         });
 
         document.querySelectorAll(".reveal, .card-reveal").forEach(element => {
@@ -1576,7 +1509,6 @@ a.btn:hover::after {
             const particle = document.createElement("div");
 
             particle.className = "background-particle";
-
             particle.style.left = Math.random() * 100 + "%";
             particle.style.animationDuration = (8 + Math.random() * 15) + "s";
             particle.style.animationDelay = (-Math.random() * 20) + "s";
@@ -1592,13 +1524,11 @@ a.btn:hover::after {
         const glow = document.querySelector(".mouse-glow");
 
         document.addEventListener("mousemove", (e) => {
-
             ring.style.left = e.clientX + "px";
             ring.style.top = e.clientY + "px";
 
             glow.style.left = e.clientX + "px";
             glow.style.top = e.clientY + "px";
-
         });
 
 
@@ -1607,13 +1537,11 @@ a.btn:hover::after {
         let particleCounter = 0;
 
         document.addEventListener("mousemove", (e) => {
-
             particleCounter++;
 
             if (particleCounter % 2 !== 0) return;
 
             const particle = document.createElement("div");
-
             particle.className = "cursor-particle";
 
             particle.style.left =
@@ -1625,18 +1553,16 @@ a.btn:hover::after {
             document.body.appendChild(particle);
 
             setTimeout(() => particle.remove(), 650);
-
         });
 
 
         /* HOVER CURSOR */
 
         const hoverTargets = document.querySelectorAll(
-            "a, button, .card, .profile-area, .game-item"
+            "a, button, .card, .project-card, .profile-area"
         );
 
         hoverTargets.forEach(target => {
-
             target.addEventListener("mouseenter", () => {
                 ring.classList.add("hover");
             });
@@ -1644,18 +1570,15 @@ a.btn:hover::after {
             target.addEventListener("mouseleave", () => {
                 ring.classList.remove("hover");
             });
-
         });
 
 
         /* 3D CARD EFFECT */
 
-        const cards = document.querySelectorAll(".card");
+        const cards = document.querySelectorAll(".card, .project-card");
 
         cards.forEach(card => {
-
             card.addEventListener("mousemove", (e) => {
-
                 const rect = card.getBoundingClientRect();
 
                 const x = e.clientX - rect.left;
@@ -1664,21 +1587,17 @@ a.btn:hover::after {
                 const centerX = rect.width / 2;
                 const centerY = rect.height / 2;
 
-                const rotateX = (centerY - y) / 20;
-                const rotateY = (x - centerX) / 20;
+                const rotateX = (centerY - y) / 30;
+                const rotateY = (x - centerX) / 30;
 
                 card.style.transform =
-                    `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
-
+                    `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
             });
 
             card.addEventListener("mouseleave", () => {
-
                 card.style.transform =
                     "perspective(1000px) rotateX(0) rotateY(0)";
-
             });
-
         });
 
 
@@ -1687,28 +1606,21 @@ a.btn:hover::after {
         const loadingScreen = document.querySelector(".loading-screen");
 
         if (sessionStorage.getItem("hasVisitedHome")) {
-
             loadingScreen.classList.add("hide");
-
         } else {
-
             sessionStorage.setItem("hasVisitedHome", "true");
 
             window.addEventListener("load", () => {
-
                 setTimeout(() => {
                     loadingScreen.classList.add("hide");
                 }, 2000);
-
             });
-
         }
 
 
         /* DIGITAL CLOCK */
 
         function updateClock() {
-
             const now = new Date();
 
             const hours = String(now.getHours()).padStart(2, "0");
@@ -1724,15 +1636,12 @@ a.btn:hover::after {
 
             document.getElementById("clock-date").textContent =
                 `${year}.${month}.${day}`;
-
         }
 
         updateClock();
-
         setInterval(updateClock, 1000);
 
     </script>
 
 </body>
-
 </html>
