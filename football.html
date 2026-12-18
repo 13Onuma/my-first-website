@@ -537,6 +537,31 @@ footer {
         animation: none;
     }
 }
+/* BACKGROUND MUSIC */
+
+.music-control {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 9999;
+    padding: 12px 18px;
+    border: 1px solid #38bdf8;
+    border-radius: 30px;
+    background: rgba(5, 16, 38, 0.9);
+    color: #38bdf8;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: none !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 15px #38bdf833;
+    transition: .3s;
+}
+
+.music-control:hover {
+    background: #0c2b4d;
+    box-shadow: 0 0 25px #38bdf877;
+    transform: translateY(-3px);
+}
 </style>
 </head>
 
@@ -781,6 +806,62 @@ cards.forEach(card => {
 });
 
 </script>
+<audio id="portfolio-bgm" loop preload="auto">
+    <source src="music/bgm.mp3" type="audio/mpeg">
+</audio>
 
+<button id="music-control" class="music-control">
+    ♫ MUSIC OFF
+</button>
+<script>
+(() => {
+    const audio = document.getElementById("portfolio-bgm");
+    const button = document.getElementById("music-control");
+
+    if (!audio || !button) return;
+
+    const savedTime = sessionStorage.getItem("portfolioMusicTime");
+    const musicEnabled = localStorage.getItem("portfolioMusicEnabled");
+
+    audio.volume = 0.3;
+
+    if (savedTime) {
+        audio.addEventListener("loadedmetadata", () => {
+            audio.currentTime = Number(savedTime) || 0;
+        }, { once: true });
+    }
+
+    if (musicEnabled !== "false") {
+        audio.play().then(() => {
+            button.textContent = "♫ MUSIC ON";
+        }).catch(() => {
+            button.textContent = "♫ PLAY MUSIC";
+        });
+    }
+
+    button.addEventListener("click", async () => {
+        if (audio.paused) {
+            try {
+                await audio.play();
+                localStorage.setItem("portfolioMusicEnabled", "true");
+                button.textContent = "♫ MUSIC ON";
+            } catch {
+                button.textContent = "♫ PLAY MUSIC";
+            }
+        } else {
+            audio.pause();
+            localStorage.setItem("portfolioMusicEnabled", "false");
+            button.textContent = "♫ MUSIC OFF";
+        }
+    });
+
+    window.addEventListener("pagehide", () => {
+        sessionStorage.setItem(
+            "portfolioMusicTime",
+            String(audio.currentTime)
+        );
+    });
+})();
+</script>
 </body>
 </html>
